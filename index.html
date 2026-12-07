@@ -1,0 +1,3584 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>曼谷五日誌 · Dec 22–27, 2026</title>
+  <style>
+    /* =========================================================================
+       1. EDITORIAL DESIGN TOKENS (LOW-SATURATION WINTER JOURNAL)
+       ========================================================================= */
+    :root {
+      --bg-paper: #F6F3EC;
+      --bg-card: #FCFBF8;
+      --bg-pure: #FFFFFF;
+      --bg-parchment: #F5F0E3;
+      --hairline: rgba(30, 57, 50, 0.10);
+      --hairline-strong: rgba(30, 57, 50, 0.18);
+      --pine: #1E3932;
+      --pine-soft: rgba(30, 57, 50, 0.08);
+      --gold: #A68246;
+      --gold-soft: rgba(166, 130, 70, 0.12);
+      --terra: #9E5544;
+      --terra-soft: rgba(158, 85, 68, 0.11);
+      --slate: #4B6B7C;
+      --slate-soft: rgba(75, 107, 124, 0.11);
+      --ink: #202522;
+      --muted: #646B66;
+      --tabs-h: 48px;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 2px 10px rgba(30, 57, 50, 0.04);
+      --shadow-float: 0 8px 24px rgba(30, 57, 50, 0.08);
+      --font-sans: "PingFang HK", "Noto Sans TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* CRITICAL FOR iOS SAFARI STICKY: No overflow:hidden on html/body */
+    html {
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. MINIMAL SINGLE-ROW HEADER
+       ========================================================================= */
+    .brand-header {
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mascot {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      color: var(--pine);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .util-pill:hover { border-color: var(--pine); }
+
+    .util-pill.hotel {
+      background: var(--pine);
+      color: var(--bg-card);
+      border-color: var(--pine);
+    }
+
+    /* =========================================================================
+       3. STICKY NAVIGATION TABS BAR (SOFT EDGE FADE)
+       ========================================================================= */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tabs-fade-wrap {
+      position: relative;
+    }
+
+    .tabs-fade-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(246, 243, 236, 0), rgba(246, 243, 236, 0.96));
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 18px 7px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      height: 33px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--pine); }
+
+    .tab-btn.active {
+      background: var(--pine);
+      color: var(--bg-card);
+      border-color: var(--pine);
+    }
+
+    .tab-btn.game-tab { color: var(--terra); }
+    .tab-btn.game-tab.active {
+      background: var(--terra);
+      color: var(--bg-card);
+      border-color: var(--terra);
+    }
+
+    /* =========================================================================
+       4. MAIN SPLIT LAYOUT & STICKY HAND-DRAWN MAP
+       ========================================================================= */
+    .main-wrap {
+      padding: 14px 0 56px;
+    }
+
+    .split-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .map-sticky-col {
+      position: sticky;
+      top: var(--tabs-h);
+      z-index: 40;
+      margin: 0 -16px;
+      padding: 0 16px 8px;
+      background: linear-gradient(180deg, var(--bg-paper) 88%, rgba(246, 243, 236, 0) 100%);
+    }
+
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-card);
+    }
+
+    .map-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--pine);
+      color: var(--bg-card);
+    }
+
+    .ctrl-pill {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 265px;
+      background: var(--bg-parchment);
+      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .map-card.size-expanded .map-viewport { height: 390px; }
+
+    .map-card.size-collapsed .map-header,
+    .map-card.size-collapsed .map-viewport { display: none; }
+
+    .map-card.size-collapsed .map-footer-bar {
+      border-top: none;
+      height: 44px;
+    }
+
+    .svg-host {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .svg-host svg { width: 100%; height: 100%; display: block; }
+
+    .gmap-host { width: 100%; height: 100%; background: var(--bg-paper); }
+    .gmap-host iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .map-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      min-height: 42px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg-card);
+      font-size: 12px;
+    }
+
+    .status-spot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .map-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .mini-link.primary {
+      background: var(--pine);
+      color: var(--bg-card);
+      border-color: var(--pine);
+    }
+
+    .mini-link.expand-btn {
+      display: none;
+      background: var(--gold-soft);
+      border-color: rgba(166, 130, 70, 0.35);
+      color: #7A5C28;
+    }
+
+    .map-card.size-collapsed .mini-link.expand-btn { display: inline-flex; }
+
+    /* Desktop >= 1024px: 44% Sticky Map + 56% Itinerary Stream */
+    @media (min-width: 1024px) {
+      .container { padding: 0 28px; }
+      .main-wrap { padding: 24px 0 64px; }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: 28px;
+        align-items: start;
+      }
+      .map-sticky-col {
+        position: sticky;
+        top: calc(var(--tabs-h) + 18px);
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      .map-viewport { height: 370px; }
+      .map-card.size-expanded .map-viewport { height: 470px; }
+      .size-toggle-btn { display: none; }
+    }
+
+    /* SVG Map Animations */
+    .kuchi-walker {
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    @keyframes kuchiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .kuchi-bob { animation: kuchiBob 2.3s ease-in-out infinite; }
+    .map-pin-group { cursor: pointer; }
+    .map-pin-group:hover .pin-circle { filter: brightness(0.92); }
+
+    /* =========================================================================
+       5. TIMELINE & ACCORDION CARDS (CLEAN EDITORIAL BREATHING ROOM)
+       ========================================================================= */
+    .content-col { min-width: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    /* Timeline Track */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+    }
+
+    .rail-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+      transition: transform 0.18s ease;
+    }
+
+    .rail-dot.terra { background: var(--terra); }
+    .rail-dot.gold { background: var(--gold); }
+    .rail-dot.slate { background: var(--slate); }
+
+    .timeline-row.is-active .rail-dot { transform: scale(1.1); }
+
+    .rail-line {
+      width: 1.5px;
+      flex: 1;
+      background: var(--hairline-strong);
+      margin-top: 6px;
+    }
+
+    .timeline-row:last-child .rail-line { display: none; }
+
+    .timeline-content {
+      min-width: 0;
+      padding-bottom: 10px;
+    }
+
+    .timeline-row:last-child .timeline-content { padding-bottom: 0; }
+
+    .transit-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 0 4px 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(30, 57, 50, 0.045);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      line-height: 1.4;
+    }
+
+    /* Accordion Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .card.is-confirmed { border-color: rgba(158, 85, 68, 0.36); }
+    .card.is-active {
+      border-color: rgba(30, 57, 50, 0.38);
+      box-shadow: var(--shadow-float);
+    }
+    .card.is-active.is-confirmed { border-color: var(--terra); }
+    .card.is-done { opacity: 0.58; }
+
+    .stop-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stop-main { flex: 1; min-width: 0; }
+
+    .stop-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: 0.02em;
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-paper);
+      color: var(--muted);
+    }
+
+    .cat-badge.confirmed { background: var(--terra-soft); color: var(--terra); }
+    .cat-badge.coffee { background: var(--pine-soft); color: var(--pine); }
+    .cat-badge.grab { background: var(--gold-soft); color: #7A5C28; }
+    .cat-badge.art { background: var(--slate-soft); color: var(--slate); }
+
+    .stop-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 5px;
+      line-height: 1.38;
+    }
+
+    .card.is-done .stop-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .stop-summary {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 2px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--pine);
+    }
+
+    .accordion-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+    .card.is-open .accordion-wrap { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+
+    .stop-body {
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tip-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .tip-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tip-bullets li::before {
+      content: '·';
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover { border-color: var(--pine); }
+    .action-btn.primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--bg-card);
+    }
+    .action-btn.taxi {
+      background: var(--gold-soft);
+      border-color: rgba(166, 130, 70, 0.32);
+      color: #6E5020;
+    }
+
+    .stop-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding: 4px 2px;
+    }
+
+    .done-toggle.checked { color: var(--pine); }
+
+    .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      background: var(--bg-pure);
+    }
+
+    .done-toggle.checked .check-circle {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--bg-pure);
+    }
+
+    .note-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .note-input:focus {
+      background: var(--bg-pure);
+      border-color: var(--pine);
+    }
+
+    /* =========================================================================
+       6. OVERVIEW & CHECKLIST STYLING
+       ========================================================================= */
+    .overview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .two-col-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .booking-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-card);
+      background: var(--bg-card);
+      border: 1px solid rgba(158, 85, 68, 0.32);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .cluster-jump-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.15s ease;
+    }
+    .cluster-jump-btn:hover { border-color: var(--pine); }
+
+    .checklist-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stat-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    .bean-bag-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bean-bag-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rest-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .rest-pill.resting { background: var(--gold-soft); color: #7A5C28; }
+    .rest-pill.peak { background: var(--pine-soft); color: var(--pine); }
+
+    .del-btn {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .del-btn:hover { color: var(--terra); background: var(--terra-soft); }
+
+    .pack-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+    }
+
+    /* =========================================================================
+       7. MODALS: FULL-SCREEN TAXI CARD & TOOLS DRAWER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(24, 30, 27, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+
+    .taxi-modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-card);
+      border-radius: 22px 22px 0 0;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      padding: 20px 18px 28px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 640px) { .taxi-modal { border-radius: 22px; } }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .taxi-thai-box {
+      background: var(--bg-pure);
+      border: 1.5px solid var(--pine);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .taxi-thai-name {
+      font-size: clamp(23px, 6.2vw, 30px);
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .taxi-thai-addr {
+      font-size: clamp(15.5px, 4vw, 18.5px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .taxi-en-block {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-paper);
+      border-radius: 22px 22px 0 0;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) { .drawer-sheet { border-radius: 22px; } }
+
+    .drawer-top {
+      background: var(--bg-card);
+      padding: 16px 18px 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 10px;
+      scrollbar-width: none;
+    }
+    .drawer-tabs::-webkit-scrollbar { display: none; }
+
+    .drawer-body {
+      padding: 16px 18px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phrase-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.15s ease;
+    }
+    .phrase-card:hover { border-color: var(--pine); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       8. MINI-GAME TAB (🎮 打嘴仔 · SIDE CHA YEN + 2S AUTO-DEFLATE)
+       ========================================================================= */
+    .game-wrap { max-width: 500px; margin: 0 auto; }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .game-hud {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .score-block {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .score-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .combo-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--terra-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rank-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7A5C28;
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .game-stage {
+      position: relative;
+      background: var(--bg-parchment);
+      background-image: radial-gradient(rgba(166, 130, 70, 0.2) 1px, transparent 1px);
+      background-size: 18px 18px;
+      padding: 18px 16px 20px;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .speech-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: var(--bg-pure);
+      border: 2px solid #1E497C;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 90%;
+      line-height: 1.45;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: var(--bg-pure);
+      border-right: 2px solid #1E497C;
+      border-bottom: 2px solid #1E497C;
+    }
+
+    /* Subtle 2s Auto-Deflate Corner Pill */
+    .auto-deflate-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 15;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pine);
+      background: rgba(252, 251, 248, 0.9);
+      border: 1px solid var(--hairline-strong);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .auto-deflate-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Side Cha Yen Button (Right Edge of Stage) */
+    .chayen-side-btn {
+      position: absolute;
+      right: 10px;
+      top: 56%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 9px 7px;
+      border-radius: 16px;
+      background: rgba(252, 251, 248, 0.94);
+      border: 1.5px solid rgba(201, 114, 46, 0.45);
+      box-shadow: 0 4px 14px rgba(30, 57, 50, 0.10);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .chayen-side-btn:hover { border-color: #C9722E; }
+    .chayen-side-btn:active { transform: translateY(-50%) scale(0.93); }
+
+    .chayen-side-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9A4E1A;
+      line-height: 1;
+    }
+
+    .kuchi-stage-svg-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 360 / 320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #gameKuchiRig {
+      transform-origin: 180px 215px;
+      transition: transform 0.13s cubic-bezier(0.18, 1.45, 0.36, 1);
+    }
+
+    #gameHatGroup {
+      transform-origin: 180px 72px;
+      transition: transform 0.18s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    #gameLipsGroup {
+      transform-origin: 180px 168px;
+      transition: transform 0.12s cubic-bezier(0.2, 1.7, 0.35, 1);
+    }
+
+    @keyframes stage3Tremble {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.8px, 0.8px); }
+      75% { transform: translate(1.8px, -0.8px); }
+    }
+    .trembling { animation: stage3Tremble 0.16s linear infinite; }
+
+    @keyframes dizzySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .dizzy-l { transform-origin: 136px 122px; animation: dizzySpin 0.85s linear infinite; }
+    .dizzy-r { transform-origin: 224px 122px; animation: dizzySpin 0.85s linear infinite reverse; }
+
+    @keyframes starOrbit {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(12deg); }
+    }
+    .orbit-stars { animation: starOrbit 1.1s ease-in-out infinite; }
+
+    /* Cha Yen Drinking Animation */
+    @keyframes chaYenSip {
+      0% { opacity: 0; transform: translate(55px, 24px) rotate(18deg) scale(0.85); }
+      22% { opacity: 1; transform: translate(0px, 0px) rotate(-6deg) scale(1); }
+      76% { opacity: 1; transform: translate(-2px, -3px) rotate(-10deg) scale(1.03); }
+      100% { opacity: 0; transform: translate(36px, 18px) rotate(12deg) scale(0.88); }
+    }
+    .chayen-anim {
+      transform-origin: 245px 210px;
+      animation: chaYenSip 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes happySparkle {
+      0% { opacity: 0; transform: translateY(8px) scale(0.6); }
+      30% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-18px) scale(0.85); }
+    }
+    .sparkle-anim { animation: happySparkle 1.15s ease-out forwards; }
+
+    .swell-panel {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .swell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .swell-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pure);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .swell-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #9DC33E, #D59B75, #C74C54);
+      transition: width 0.14s ease;
+    }
+
+    .game-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+
+    @keyframes floatPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      24% { opacity: 1; transform: translate(-50%, -95%) scale(1.18); }
+      100% { opacity: 0; transform: translate(-50%, -185%) scale(0.92); }
+    }
+    .fx-pop {
+      position: absolute;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+      60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15) rotate(14deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(22deg); }
+    }
+    .fx-spark {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      animation: sparkBurst 0.34s ease-out forwards;
+    }
+
+    @keyframes scoreBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .score-bump { animation: scoreBump 0.17s ease-out; }
+
+    @keyframes bubblePop { 0% { transform: translateY(4px) scale(0.94); opacity: 0.6; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .bubble-pop { animation: bubblePop 0.16s ease-out; }
+
+    /* =========================================================================
+       9. FOOTER & TOAST
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 18px 0 32px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(30, 57, 50, 0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. MINIMAL SINGLE-ROW HEADER
+       ======================================================================= -->
+  <header class="brand-header">
+    <div class="container">
+      <div class="brand-inner">
+        <div class="brand-left">
+          <div id="headerMascot" class="brand-mascot" aria-hidden="true"></div>
+          <div style="min-width: 0;">
+            <h1 class="brand-title">曼谷五日誌</h1>
+            <p class="brand-sub tnum">12.22–12.27 · Oakwood Soi 36</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="hotelTaxiBtn" type="button" class="util-pill hotel">🏠 回酒店</button>
+          <button id="openToolsBtn" type="button" class="util-pill">🛠️ 工具</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. STICKY TABS BAR
+       ======================================================================= -->
+  <nav id="tabsBar" class="tabs-bar" aria-label="行程分頁">
+    <div class="container">
+      <div class="tabs-fade-wrap">
+        <div id="tabList" class="tabs-scroll"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       3. MAIN CONTENT
+       ======================================================================= -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- SPLIT VIEW: Overview & D1–D5 -->
+      <div id="splitView" class="split-layout">
+        <aside class="map-sticky-col">
+          <div id="mapCard" class="map-card">
+            <div class="map-header">
+              <div id="mapHeading" class="map-heading">曼谷三大板塊總覽</div>
+              <div class="map-controls">
+                <button id="sizeToggleBtn" type="button" class="ctrl-pill size-toggle-btn">放大</button>
+                <div class="seg-toggle" role="tablist" aria-label="地圖模式">
+                  <button id="modeSvgBtn" type="button" class="seg-btn active" data-map-mode="svg">手繪</button>
+                  <button id="modeGmapBtn" type="button" class="seg-btn" data-map-mode="gmap">Google</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-viewport">
+              <div id="svgHost" class="svg-host"></div>
+              <div id="gmapHost" class="gmap-host hidden">
+                <iframe
+                  id="gmapIframe"
+                  title="Google 地圖實時定位"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Oakwood+Studios+Sukhumvit+Bangkok&hl=zh-HK&z=15&output=embed"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="map-footer-bar">
+              <div class="status-spot">
+                <span class="status-dot"></span>
+                <span id="statusLabel">Oakwood Studios (Soi 36)</span>
+              </div>
+              <div class="map-quick-links">
+                <button id="expandCollapsedBtn" type="button" class="mini-link expand-btn">展開地圖</button>
+                <button id="barTaxiBtn" type="button" class="mini-link">司機卡</button>
+                <a id="barNavLink" href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="mini-link primary">導航 ↗</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section id="contentCol" class="content-col"></section>
+      </div>
+
+      <!-- CHECKLIST VIEW: 買豆清單 -->
+      <section id="checklistView" class="checklist-wrap hidden"></section>
+
+      <!-- MINI-GAME VIEW: 🎮 打嘴仔 -->
+      <section id="gameView" class="game-wrap hidden">
+        <div class="game-card">
+          <div class="game-hud">
+            <div class="score-block">
+              <span id="gameScore" class="score-num tnum">0</span>
+              <span id="gameCombo" class="combo-pill tnum hidden">x2</span>
+            </div>
+            <div class="hud-right">
+              <span id="gameRank" class="rank-pill">手沖新手</span>
+              <button id="gameMuteBtn" type="button" class="ctrl-pill" aria-label="開關音效">🔊</button>
+              <button id="gameResetBtn" type="button" class="ctrl-pill">重設</button>
+            </div>
+          </div>
+
+          <div id="gameStage" class="game-stage">
+            <!-- 2s Auto-Deflate Corner Hint -->
+            <div id="autoDeflateBadge" class="auto-deflate-badge">2秒無打・自動消腫中…</div>
+
+            <!-- Floating Right-Edge Cha Yen Button -->
+            <button id="chaYenBtn" type="button" class="chayen-side-btn" aria-label="飲泰奶消腫">
+              <svg viewBox="0 0 44 54" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+                <!-- Green Straw -->
+                <path d="M 27 4 L 22 17" stroke="#2D7A4D" stroke-width="3.6" stroke-linecap="round" />
+                <!-- Dome Lid -->
+                <path d="M 8 18 C 8 9, 36 9, 36 18 Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#1E497C" stroke-width="2" />
+                <!-- Cup Body -->
+                <polygon points="9,18 35,18 31,49 13,49" fill="#FFFDF9" stroke="#1E497C" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Orange Thai Tea Liquid -->
+                <polygon points="10.5,24 33.5,24 30.2,48 13.8,48" fill="#D9722E" />
+                <!-- Condensed Milk Foam Top -->
+                <rect x="10.5" y="21.5" width="23" height="4" rx="2" fill="#F4E3C1" />
+                <!-- Ice Cubes -->
+                <rect x="14" y="27" width="6" height="6" rx="1.2" fill="#FFFDF9" fill-opacity="0.55" transform="rotate(-10 17 30)" />
+                <rect x="23" y="29" width="6" height="6" rx="1.2" fill="#FFFDF9" fill-opacity="0.55" transform="rotate(12 26 32)" />
+                <rect x="18" y="36" width="5.5" height="5.5" rx="1.2" fill="#FFFDF9" fill-opacity="0.45" transform="rotate(6 21 39)" />
+              </svg>
+              <span class="chayen-side-label">飲泰奶</span>
+            </button>
+
+            <div class="speech-wrap">
+              <div id="gameBubble" class="speech-bubble">
+                <span id="gameSpeech">快啲打我個嘴啦！一陣仲要去飲手沖㗎！</span>
+              </div>
+            </div>
+
+            <div id="gameTapArea" class="kuchi-stage-svg-box" role="button" tabindex="0" aria-label="拍打 Kuchipatchi 嘴唇">
+              <svg id="gameKuchiSvg" viewBox="0 0 360 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="180" cy="292" rx="88" ry="15" fill="#1E497C" fill-opacity="0.13" />
+                <g id="gameKuchiRig">
+                  <g id="gameTrembleWrap">
+                    <!-- Feet -->
+                    <path d="M 122 256 C 122 290, 168 290, 168 256" fill="#9DC33E" stroke="#1E497C" stroke-width="10" stroke-linecap="round" />
+                    <path d="M 192 256 C 192 290, 238 290, 238 256" fill="#9DC33E" stroke="#1E497C" stroke-width="10" stroke-linecap="round" />
+                    <!-- Arms -->
+                    <path d="M 92 184 C 54 192, 54 228, 86 232 C 100 234, 102 216, 98 202" fill="#9DC33E" stroke="#1E497C" stroke-width="10" stroke-linecap="round" />
+                    <path d="M 268 184 C 306 192, 306 228, 274 232 C 260 234, 258 216, 262 202" fill="#9DC33E" stroke="#1E497C" stroke-width="10" stroke-linecap="round" />
+                    <!-- Pear Body -->
+                    <path d="M 180 68 C 238 68, 266 108, 266 158 C 266 188, 278 218, 265 244 C 250 270, 218 274, 180 274 C 142 274, 110 270, 95 244 C 82 218, 94 188, 94 158 C 94 108, 122 68, 180 68 Z"
+                      fill="#9DC33E" stroke="#1E497C" stroke-width="10.5" stroke-linejoin="round" />
+                    <!-- Yellow Cheeks -->
+                    <circle id="cheekL" cx="118" cy="176" r="22" fill="#EBE049" />
+                    <circle id="cheekR" cx="242" cy="176" r="22" fill="#EBE049" />
+                    <g id="gameCheekFlush" opacity="0" stroke="#C7545B" stroke-width="3.2" stroke-linecap="round">
+                      <line x1="106" y1="181" x2="112" y2="171" /><line x1="115" y1="181" x2="121" y2="171" /><line x1="124" y1="181" x2="130" y2="171" />
+                      <line x1="230" y1="181" x2="236" y2="171" /><line x1="239" y1="181" x2="245" y2="171" /><line x1="248" y1="181" x2="254" y2="171" />
+                    </g>
+                    <!-- Christmas Hat -->
+                    <g id="gameHatGroup">
+                      <g transform="translate(180, 62) rotate(-7)">
+                        <path d="M -42 12 C -28 -30, 22 -42, 54 -10 L 62 8 C 28 2, -10 5, -42 12 Z" fill="#9E5544" stroke="#1E497C" stroke-width="7.5" stroke-linejoin="round" />
+                        <rect x="-48" y="3" width="96" height="20" rx="10" fill="#FFFDF9" stroke="#1E497C" stroke-width="7" />
+                        <circle cx="66" cy="2" r="13" fill="#FFFDF9" stroke="#1E497C" stroke-width="7" />
+                      </g>
+                    </g>
+                    <!-- Eyes States -->
+                    <g id="eyesNormal"><circle cx="136" cy="122" r="11.5" fill="#1E497C" /><circle cx="224" cy="122" r="11.5" fill="#1E497C" /></g>
+                    <g id="eyesHappy" class="hidden" fill="none" stroke="#1E497C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M 122 128 Q 136 110 150 128" />
+                      <path d="M 210 128 Q 224 110 238 128" />
+                    </g>
+                    <g id="eyesSurprised" class="hidden">
+                      <circle cx="136" cy="122" r="15" fill="#FFFDF9" stroke="#1E497C" stroke-width="6.5" /><circle cx="137" cy="122" r="5" fill="#1E497C" />
+                      <circle cx="224" cy="122" r="15" fill="#FFFDF9" stroke="#1E497C" stroke-width="6.5" /><circle cx="223" cy="122" r="5" fill="#1E497C" />
+                    </g>
+                    <g id="eyesWince" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="122,112 146,122 122,133" /><polyline points="238,112 214,122 238,133" />
+                    </g>
+                    <g id="eyesPout" class="hidden" fill="none" stroke="#1E497C" stroke-width="8" stroke-linecap="round">
+                      <line x1="120" y1="104" x2="146" y2="112" /><line x1="122" y1="124" x2="148" y2="124" />
+                      <line x1="240" y1="104" x2="214" y2="112" /><line x1="212" y1="124" x2="238" y2="124" />
+                    </g>
+                    <g id="eyesDizzy" class="hidden" fill="none" stroke="#1E497C" stroke-width="5.2" stroke-linecap="round">
+                      <g class="dizzy-l"><path d="M 136 122 m 0 -2 a 4 4 0 1 1 -4 4 a 8 8 0 1 1 8 -8 a 12 12 0 1 1 -12 12" /></g>
+                      <g class="dizzy-r"><path d="M 224 122 m 0 -2 a 4 4 0 1 1 -4 4 a 8 8 0 1 1 8 -8 a 12 12 0 1 1 -12 12" /></g>
+                    </g>
+                    <!-- Dizzy Stars -->
+                    <g id="gameDizzyStars" class="hidden orbit-stars">
+                      <polygon points="84,74 88,83 98,84 90,90 92,100 84,95 76,100 78,90 70,84 80,83" fill="#EBE049" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                      <polygon points="276,78 280,86 289,87 282,92 284,101 276,96 268,101 270,92 263,87 272,86" fill="#EBE049" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                    </g>
+                    <!-- Sweat -->
+                    <g id="gameSweat" opacity="0">
+                      <path d="M 278 106 C 287 119, 289 128, 279 130 C 269 132, 269 120, 278 106 Z" fill="#A3C6C9" stroke="#1E497C" stroke-width="3.8" />
+                    </g>
+                    <!-- Official Matching Green Lips -->
+                    <g id="gameLipsGroup">
+                      <rect id="lipUpper" x="132" y="138" width="96" height="31" rx="15.5" fill="#9DC33E" stroke="#1E497C" stroke-width="9.5" />
+                      <rect id="lipLower" x="132" y="167" width="96" height="31" rx="15.5" fill="#9DC33E" stroke="#1E497C" stroke-width="9.5" />
+                      <g id="lipGloss" opacity="0">
+                        <path d="M 150 148 Q 170 144 190 148" fill="none" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" opacity="0.72" />
+                        <path d="M 152 177 Q 172 173 192 177" fill="none" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+                      </g>
+                    </g>
+                    <!-- Cha Yen Drinking Cup Overlay -->
+                    <g id="gameChaYenCup" class="hidden">
+                      <!-- Green Straw reaching lips -->
+                      <path d="M 204 168 L 246 196" stroke="#2D7A4D" stroke-width="7.5" stroke-linecap="round" />
+                      <g transform="translate(226, 186) rotate(-8)">
+                        <path d="M 6 16 C 6 2, 54 2, 54 16 Z" fill="#FFFFFF" fill-opacity="0.76" stroke="#1E497C" stroke-width="3.5" />
+                        <polygon points="8,16 52,16 46,72 14,72" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                        <polygon points="10.5,26 49.5,26 44.5,70 15.5,70" fill="#D9722E" />
+                        <rect x="10.5" y="21" width="39" height="7" rx="3.5" fill="#F4E3C1" />
+                        <rect x="18" y="32" width="9" height="9" rx="2" fill="#FFFDF9" fill-opacity="0.55" transform="rotate(-12 22 36)" />
+                        <rect x="32" y="38" width="9" height="9" rx="2" fill="#FFFDF9" fill-opacity="0.55" transform="rotate(14 36 42)" />
+                      </g>
+                    </g>
+                    <!-- Happy Sparkles Overlay -->
+                    <g id="gameHappySparkles" class="hidden">
+                      <path d="M 88 102 L 92 90 L 96 102 L 108 106 L 96 110 L 92 122 L 88 110 L 76 106 Z" fill="#EBE049" stroke="#1E497C" stroke-width="2" />
+                      <path d="M 270 96 L 273 87 L 276 96 L 285 99 L 276 102 L 273 111 L 270 102 L 261 99 Z" fill="#D9722E" stroke="#1E497C" stroke-width="2" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="swell-panel">
+              <div class="swell-head">
+                <span style="color:var(--muted);">嘴唇腫脹度</span>
+                <span id="swellStageText" style="color:var(--pine);">正常 Q 彈</span>
+              </div>
+              <div class="swell-track"><div id="swellFill" class="swell-fill"></div></div>
+              <div class="game-meta-bar tnum">
+                <span>最高連擊 <strong id="gameBestCombo" style="color:var(--pine);">0</strong> · 累積 <strong id="gameTotal" style="color:var(--gold);">0</strong></span>
+                <span>2 秒唔打自動消腫</span>
+              </div>
+            </div>
+            <div id="gameFxLayer" class="fx-layer"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>曼谷五日誌 · Dec 22–27, 2026</span>
+        <button id="resetTripBtn" type="button" style="text-decoration:underline; color:var(--muted); font-size:12px;">重設預設行程</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       FULL-SCREEN THAI TAXI / PHRASE MODAL
+       ======================================================================= -->
+  <div id="taxiModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="泰文司機卡">
+    <div class="taxi-modal">
+      <div class="modal-head">
+        <div>
+          <div id="taxiModalKicker" class="section-kicker">THAI TAXI CARD</div>
+          <div id="taxiModalSub" style="font-size:13.5px; font-weight:700; color:var(--pine);">直接出示給司機睇</div>
+        </div>
+        <button id="closeTaxiModal" type="button" class="modal-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="taxi-thai-box">
+        <div id="taxiThaiName" class="taxi-thai-name"></div>
+        <div id="taxiThaiAddr" class="taxi-thai-addr"></div>
+      </div>
+      <div id="taxiEnBlock" class="taxi-en-block">
+        <div id="taxiEnName" style="font-weight:700; color:var(--ink);"></div>
+        <div id="taxiEnAddr" style="color:var(--muted); margin-top:2px;"></div>
+        <div id="taxiTransitHint" style="color:var(--pine); font-weight:600; margin-top:6px;"></div>
+      </div>
+      <div id="taxiBtnRow" class="action-row">
+        <button id="copyTaxiAddrBtn" type="button" class="action-btn primary" style="flex:1;">📋 複製泰文地址</button>
+        <a id="taxiGmapBtn" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       UTILITY BOTTOM-SHEET DRAWER (🛠️ 工具)
+       ======================================================================= -->
+  <div id="toolsBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="實用工具">
+    <div class="drawer-sheet">
+      <div class="drawer-top">
+        <div class="modal-head" style="margin-bottom:0;">
+          <div>
+            <div class="section-kicker">TOOLKIT</div>
+            <div style="font-size:16px; font-weight:700; color:var(--pine);">旅途實用工具</div>
+          </div>
+          <button id="closeToolsBtn" type="button" class="modal-close" aria-label="關閉">✕</button>
+        </div>
+        <div id="drawerTabBar" class="drawer-tabs">
+          <button type="button" class="tab-btn active" data-drawer-tab="fx">匯率換算</button>
+          <button type="button" class="tab-btn" data-drawer-tab="thai">泰文點單卡</button>
+          <button type="button" class="tab-btn" data-drawer-tab="grab">Grab 小抄</button>
+          <button type="button" class="tab-btn" data-drawer-tab="backup">備份還原</button>
+        </div>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. CONCISE HK TRAVEL COPY, TAXI DATA & DEFAULT STATE
+       ========================================================================= */
+    const STORAGE_KEY = 'bkk_xmas_trip_v7';
+    const GAME_KEY = 'bkk_kuchi_slap_v3';
+
+    const HOTEL_TAXI = {
+      title: 'Oakwood Studios Sukhumvit Bangkok (Soi 36)',
+      thaiName: 'โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36)',
+      thaiAddr: '28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110',
+      enAddr: '28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110',
+      transit: 'BTS Thong Lo (ทองหล่อ) 2 號出口行 5 分鐘',
+      query: 'Oakwood Studios Sukhumvit Bangkok'
+    };
+
+    const THAI_PHRASES = [
+      { th: 'เอาเป็นเมล็ดครับ ไม่ต้องบด', yue: 'Ao pen ma-let khrap, mai tong bot', zh: '只要原豆，唔好磨粉（買豆必用）' },
+      { th: 'ดริปเย็น ไม่ใส่น้ำตาล', yue: 'Drip yen, mai sai nam-taan', zh: '冰手沖，唔加糖' },
+      { th: 'น้ำแข็งน้อย', yue: 'Nam-khaeng noi', zh: '少冰' },
+      { th: 'เผ็ดน้อย', yue: 'Phet noi', zh: '微辣' },
+      { th: 'ไม่ใส่ผักชี', yue: 'Mai sai phak-chi', zh: '唔要芫茜' },
+      { th: 'เช็คบิลครับ', yue: 'Check bin khrap', zh: '埋單' }
+    ];
+
+    const TABS = [
+      { id: 'overview', label: '總覽' },
+      { id: 'day1', label: 'D1 12/23' },
+      { id: 'day2', label: 'D2 12/24' },
+      { id: 'day3', label: 'D3 12/25' },
+      { id: 'day4', label: 'D4 12/26' },
+      { id: 'day5', label: 'D5 12/27' },
+      { id: 'checklist', label: '買豆清單' },
+      { id: 'game', label: '🎮 打嘴仔' }
+    ];
+
+    const OVERVIEW_CLUSTERS = [
+      {
+        id: 'cluster-west', targetDay: 'day4',
+        title: '西線・吞武里與舊城', sub: 'D4 · Harudot / Kunsthalle / 唐人街',
+        x: 185, y: 158, color: '#4B6B7C',
+        taxi: {
+          title: 'Harudot Thonburi by Nana Coffee Roasters',
+          thaiName: 'ฮารุดอท ธนบุรี บาย นานา คอฟฟี่ โรสเตอร์ส',
+          thaiAddr: 'ถนนพรานนก-พุทธมณฑลสาย 4 แขวงบางพรม เขตตลิ่งชัน กรุงเทพฯ',
+          enAddr: 'Phran Nok - Phutthamonthon Sai 4 Rd, Taling Chan, Bangkok',
+          transit: 'MRT 藍線到 Fai Chai 站再轉 Grab 約 10 分鐘',
+          query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok'
+        }
+      },
+      {
+        id: 'cluster-central', targetDay: 'day1',
+        title: '市中心 BTS 走廊', sub: 'D1 · Siam BACC / Phloen Chit / Asok',
+        x: 398, y: 118, color: '#4A7C59',
+        taxi: {
+          title: 'Gallery Drip Coffee (BACC 1F)',
+          thaiName: 'แกลเลอรี่ ดริป คอฟฟี่ (หอศิลปกรุงเทพฯ ชั้น 1)',
+          thaiAddr: '939 ถนนพระรามที่ 1 แขวงวังใหม่ เขตปทุมวัน กรุงเทพฯ 10330',
+          enAddr: '1F BACC, 939 Rama I Rd, Pathum Wan, Bangkok 10330',
+          transit: 'BTS National Stadium 3 號出口天橋直入',
+          query: 'Gallery Drip Coffee BACC Bangkok'
+        }
+      },
+      {
+        id: 'cluster-sukhumvit', targetDay: 'day2',
+        title: 'Sukhumvit 核心主場', sub: 'D2·3·5 · Oakwood / BELL / IODE',
+        x: 552, y: 318, color: '#1E3932',
+        taxi: HOTEL_TAXI
+      }
+    ];
+
+    const DEFAULT_TRIP = {
+      days: {
+        day1: {
+          id: 'day1', code: 'D1 · 12/23 (三)', title: '市中心 BTS 咖啡線',
+          mapHeading: 'Day 1 · Siam – Phloen Chit – Asok',
+          stops: [
+            {
+              id: 'd1-1', time: '09:30', tag: 'Grab', confirmed: false, done: false,
+              title: 'Oakwood 放行李 + Grab Holey 酸種', short: 'Oakwood · 酸種',
+              summary: 'Soi 36 寄存行李，Grab 叫酸種包做早餐',
+              tips: ['落機直去 Oakwood Soi 36 放行李。', '用 Grab 叫 Holey Artisan Bakery (Soi 31) 酸種包同牛角包，唔使親身去排。'],
+              transitToNext: 'BTS Thong Lo 往 Phloen Chit · 約 15 分鐘',
+              taxi: HOTEL_TAXI, x: 600, y: 315, lp: 'left', note: ''
+            },
+            {
+              id: 'd1-2', time: '13:00', tag: '買豆', confirmed: false, done: false,
+              title: 'Rise Coffee (Phloen Chit)', short: 'Rise Coffee',
+              summary: 'BTS 站行 2 分鐘，果香乾淨淺焙',
+              tips: ['Mahatun Plaza 地面，BTS Phloen Chit 2 號出口行 2 分鐘。', '淺焙果香調性乾淨，適合做旅程第一杯。'],
+              transitToNext: 'BTS 往 National Stadium 天橋直入 BACC · 約 10 分鐘',
+              taxi: {
+                title: 'Rise Coffee (Mahatun Plaza)',
+                thaiName: 'ไรส์ คอฟฟี่ (อาคารมหาทุนพลาซ่า)',
+                thaiAddr: '888 ถนนเพลินจิต แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330',
+                enAddr: 'Mahatun Plaza, 888 Phloen Chit Rd, Lumphini, Bangkok',
+                transit: 'BTS Phloen Chit 2 號出口行 2 分鐘',
+                query: 'Rise Coffee Mahatun Plaza Bangkok'
+              }, x: 350, y: 232, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd1-3', time: '14:30', tag: '買豆', confirmed: false, done: false,
+              title: 'Gallery Drip Coffee (BACC 1F)', short: 'Gallery Drip',
+              summary: '100% 泰國本土小農手沖，順行 BACC 展覽',
+              tips: ['全店只做手沖，專注泰北高山小農豆。', '買豆記得用泰文卡講「原豆唔磨粉」，飲完免費行埋 BACC。'],
+              transitToNext: 'BTS 到 Asok 轉 1 個站 MRT 往 Phetchaburi · 約 18 分鐘',
+              taxi: {
+                title: 'Gallery Drip Coffee (BACC 1F)',
+                thaiName: 'แกลเลอรี่ ดริป คอฟฟี่ (หอศิลปกรุงเทพฯ ชั้น 1)',
+                thaiAddr: '939 ถนนพระรามที่ 1 แขวงวังใหม่ เขตปทุมวัน กรุงเทพฯ 10330',
+                enAddr: '1F BACC, 939 Rama I Rd, Pathum Wan, Bangkok 10330',
+                transit: 'BTS National Stadium 天橋直入',
+                query: 'Gallery Drip Coffee BACC Bangkok'
+              }, x: 132, y: 225, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd1-4', time: '16:15', tag: '買豆', confirmed: false, done: false,
+              title: 'Fika & Co. Coffee Roasters', short: 'Fika & Co.',
+              summary: 'Singha Complex 內，MRT 出口直達',
+              tips: ['MRT Phetchaburi 2 號出口直達商場，全程室內冷氣。', '可順手試豆同記低烘焙日期。'],
+              transitToNext: '往 Victory Monument 露天炭燒區 · 約 20 分鐘',
+              taxi: {
+                title: 'Fika & Co. Coffee Roasters (Singha Complex)',
+                thaiName: 'ฟิก้า แอนด์ โค คอฟฟี่ โรสเตอร์ส (สิงห์ คอมเพล็กซ์)',
+                thaiAddr: '1788 ถนนเพชรบุรีตัดใหม่ แขวงบางกะปิ เขตห้วยขวาง กรุงเทพฯ 10310',
+                enAddr: 'Singha Complex, 1788 New Petchaburi Rd, Huai Khwang, Bangkok',
+                transit: 'MRT Phetchaburi 2 號出口直達',
+                query: 'Fika & Co. Coffee Roasters Singha Complex Bangkok'
+              }, x: 486, y: 126, lp: 'top', note: ''
+            },
+            {
+              id: 'd1-5', time: '19:00', tag: '美食', confirmed: false, done: false,
+              title: 'Mookata 泰式炭燒火鍋', short: 'Mookata 火鍋',
+              summary: '12 月晚間微涼，食露天炭燒最啱',
+              tips: ['Victory Monument 一帶（如 Pla Thong Mookata）本地人多、氣氛最地道。', '12 月乾爽唔悶熱，食完搭 BTS 返酒店。'],
+              transitToNext: '',
+              taxi: {
+                title: 'Pla Thong Mookata (Victory Monument)',
+                thaiName: 'ปลาทองหมูกระทะ (อนุสาวรีย์ชัยสมรภูมิ)',
+                thaiAddr: 'ซอยราชวิถี 11 แขวงถนนพญาไท เขตราชเทวี กรุงเทพฯ 10400',
+                enAddr: 'Ratchawithi Soi 11, Victory Monument, Ratchathewi, Bangkok',
+                transit: 'BTS Victory Monument 行約 5 分鐘',
+                query: 'Pla Thong Mookata Victory Monument Bangkok'
+              }, x: 222, y: 92, lp: 'right', note: ''
+            }
+          ]
+        },
+        day2: {
+          id: 'day2', code: 'D2 · 12/24 (四)', title: '平安夜 · Phrom Phong 街區',
+          mapHeading: 'Day 2 · Phrom Phong – Thong Lo',
+          stops: [
+            {
+              id: 'd2-1', time: '08:30', tag: '美食', confirmed: false, done: false,
+              title: '榮泰魚蛋粉 Rung Reung (Soi 26)', short: '榮泰魚蛋粉',
+              summary: '早到免排隊，食冬蔭功豬肉碎魚蛋粉',
+              tips: ['08:00 開門，08:30 到基本唔使等。', '食完行 BTS 天橋過對面北側，唔好搭車 U-turn。'],
+              transitToNext: '過 BTS 天橋往北側 Soi 39 · 步行 8 分鐘',
+              taxi: {
+                title: 'Rung Reung Pork Noodle (榮泰 Soi 26)',
+                thaiName: 'ก๋วยเตี๋ยวหมูรุ่งเรือง (สุขุมวิท 26)',
+                thaiAddr: '10/3 ซอยสุขุมวิท 26 แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110',
+                enAddr: '10/3 Sukhumvit Soi 26, Khlong Tan, Khlong Toei, Bangkok 10110',
+                transit: 'BTS Phrom Phong 4 號出口行 3 分鐘',
+                query: 'Rung Reung Pork Noodle Sukhumvit 26 Bangkok'
+              }, x: 225, y: 332, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd2-2', time: '10:00', tag: '★ 已預約', confirmed: true, done: false,
+              title: 'BELL otonagami salon (Soi 39)', short: 'BELL 整頭 ★',
+              summary: '已確認 10:00 平安夜朝早整頭',
+              tips: ['已確認預約，建議 09:45 抵達。', '整完頭直接行 6 分鐘去隔離 Soi 35 食泰北菜。'],
+              transitToNext: '同屬北側街區，步行往 Soi 35 · 約 6 分鐘',
+              taxi: {
+                title: 'BELL otonagami salon (Soi 39)',
+                thaiName: 'ร้านทำผม BELL otonagami salon (สุขุมวิท 39)',
+                thaiAddr: 'ซอยสุขุมวิท 39 (พร้อมพงษ์) แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: 'Sukhumvit Soi 39, Khlong Tan Nuea, Watthana, Bangkok 10110',
+                transit: 'BTS Phrom Phong 3 號出口行 8 分鐘',
+                query: 'BELL otonagami salon Bangkok'
+              }, x: 365, y: 112, lp: 'top', note: ''
+            },
+            {
+              id: 'd2-3', time: '13:00', tag: '美食', confirmed: false, done: false,
+              title: '泰北菜 Gedhawa (Soi 35)', short: 'Gedhawa',
+              summary: 'Soi 35 隱世泰北菜，必點咖喱金麵',
+              tips: ['午市約 14:00 落場，整完頭即行過去啱啱好。', '必點泰北咖喱金麵 Khao Soi 同泰北香腸。'],
+              transitToNext: 'BTS 往 Thong Lo 轉短程車入 Soi 17 · 約 12 分鐘',
+              taxi: {
+                title: 'Gedhawa Restaurant (Soi 35)',
+                thaiName: 'ร้านอาหารเหนือ เกดหวา (สุขุมวิท 35)',
+                thaiAddr: '78/2 ซอยสุขุมวิท 35 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '78/2 Sukhumvit Soi 35, Khlong Tan Nuea, Watthana, Bangkok 10110',
+                transit: 'BTS Phrom Phong 3 號出口行 6 分鐘',
+                query: 'Gedhawa Restaurant Sukhumvit 35 Bangkok'
+              }, x: 225, y: 162, lp: 'left', note: ''
+            },
+            {
+              id: 'd2-4', time: '15:30', tag: '買豆', confirmed: false, done: false,
+              title: 'Roots Coffee (The Commons)', short: 'Roots Coffee',
+              summary: '100% 泰國莊園豆，平安夜午後慢飲',
+              tips: ['平安夜 16:00 後路面塞爆，去 CentralWorld 睇燈飾請全程搭 BTS。', '留喺 The Commons Thonglor 坐低飲手沖最舒服。'],
+              transitToNext: '返 Oakwood 休息，Grab 叫 Here Hai 避人潮',
+              taxi: {
+                title: 'Roots at theCOMMONS Thonglor',
+                thaiName: 'รูทส์ คอฟฟี่ เดอะคอมมอนส์ ทองหล่อ (ซอย 17)',
+                thaiAddr: '335 ซอยทองหล่อ 17 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '335 Thonglor Soi 17, Khlong Tan Nuea, Watthana, Bangkok 10110',
+                transit: 'BTS Thong Lo 轉短程車約 6 分鐘',
+                query: 'Roots at theCOMMONS Thonglor Bangkok'
+              }, x: 545, y: 120, lp: 'top', note: ''
+            },
+            {
+              id: 'd2-5', time: '19:00', tag: 'Grab', confirmed: false, done: false,
+              title: 'Grab Here Hai 蟹肉炒飯', short: 'Here Hai 外賣',
+              summary: '平安夜免排長龍，直送酒店嘆蟹肉炒飯',
+              tips: ['店喺 Ekkamai，送去 Oakwood Soi 36 約 10 分鐘車程。', '必點蒜香蟹肉炒飯 (Kao Pad Pu) 同脆皮燒肉炒芥蘭。'],
+              transitToNext: '',
+              taxi: {
+                title: 'Here Hai (Ekkamai)',
+                thaiName: 'เฮียให้ (เอกมัย)',
+                thaiAddr: '112/1 ถนนเอกมัย (ซอยสุขุมวิท 63) แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ',
+                enAddr: '112/1 Ekkamai Rd (between Soi 10 & 12), Watthana, Bangkok',
+                transit: '直接 Grab 外賣直送 Oakwood Soi 36',
+                query: 'Here Hai Ekkamai Bangkok'
+              }, x: 520, y: 332, lp: 'bottom', note: ''
+            }
+          ]
+        },
+        day3: {
+          id: 'day3', code: 'D3 · 12/25 (五)', title: '聖誕節 · Ekkamai & Thong Lo',
+          mapHeading: 'Day 3 · Ekkamai – Thong Lo',
+          stops: [
+            {
+              id: 'd3-1', time: '10:30', tag: '買豆', confirmed: false, done: false,
+              title: 'Phil Coffee Company (Soi 61)', short: 'Phil Coffee',
+              summary: '靜巷木屋烘焙店，買泰北微批次原豆',
+              tips: ['BTS Ekkamai 1 號出口行 8 分鐘，環境清靜。', '烘焙乾淨平衡無加味豆，聖誕日出發前先望下 IG 營業時間。'],
+              transitToNext: '午間彈性休息或 Grab 補給',
+              taxi: {
+                title: 'Phil Coffee Company (Soi 61)',
+                thaiName: 'ฟิล คอฟฟี่ คอมพานี (ซอยสุขุมวิท 61)',
+                thaiAddr: '21 ซอยสุขุมวิท 61 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '21 Sukhumvit Soi 61, Khlong Tan Nuea, Watthana, Bangkok 10110',
+                transit: 'BTS Ekkamai 1 號出口行 8 分鐘',
+                query: 'Phil Coffee Company Sukhumvit 61 Bangkok'
+              }, x: 425, y: 155, lp: 'top', note: ''
+            },
+            {
+              id: 'd3-2', time: '14:00', tag: 'Grab', confirmed: false, done: false,
+              title: '午餐彈性（Grab Here Hai / Holey）', short: '午間休息',
+              summary: '聖誕午後放慢腳步，留肚食晚飯',
+              tips: ['可喺酒店叫 Grab 輕食，或者再去 The Commons 飲杯冷萃。'],
+              transitToNext: 'BTS 往 Ekkamai 轉短程車入 Soi 10 · 約 12 分鐘',
+              taxi: HOTEL_TAXI, x: 195, y: 338, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd3-3', time: '17:30', tag: '美食', confirmed: false, done: false,
+              title: 'Mikkeller Bar Bangkok (Ekkamai 10)', short: 'Mikkeller 生啤',
+              summary: '庭園老屋 30 支生啤，聖誕開胃酒',
+              tips: ['17:30 嘆一兩杯手工啤啱啱好。', '19:15 準備搭 1 個 BTS 站返 Thong Lo，切勿搭的士。'],
+              transitToNext: 'BTS 返 Thong Lo 行入 Soi 38 · 全程約 15 分鐘',
+              taxi: {
+                title: 'Mikkeller Bar Bangkok (Ekkamai Soi 10)',
+                thaiName: 'มิกเคลเลอร์ บาร์ กรุงเทพฯ (เอกมัย ซอย 10)',
+                thaiAddr: '26 ซอยเอกมัย 10 แยก 2 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '26 Ekkamai Soi 10 Yaek 2, Khlong Tan Nuea, Watthana, Bangkok',
+                transit: 'BTS Ekkamai 轉短程車約 6 分鐘',
+                query: 'Mikkeller Bangkok Ekkamai 10'
+              }, x: 590, y: 145, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd3-4', time: '20:00', tag: '★ 已預約', confirmed: true, done: false,
+              title: 'IODE 聖誕晚餐 (Soi 38)', short: 'IODE 晚餐 ★',
+              summary: '酒店隔離條巷，步行 4 分鐘直達',
+              tips: ['已確認 20:00 預約，就喺 Oakwood Soi 36 隔離條巷。', '步行 3–5 分鐘直達，完全唔受聖誕夜塞車影響。'],
+              transitToNext: '',
+              taxi: {
+                title: 'IODE (Sukhumvit Soi 38)',
+                thaiName: 'ร้านอาหาร IODE (ซอยสุขุมวิท 38)',
+                thaiAddr: 'ซอยสุขุมวิท 38 แขวงพระโขนง เขตคลองเตย กรุงเทพฯ 10110',
+                enAddr: 'Sukhumvit Soi 38, Phra Khanong, Khlong Toei, Bangkok 10110',
+                transit: 'Oakwood Soi 36 步行 4 分鐘',
+                query: 'IODE Sukhumvit 38 Bangkok'
+              }, x: 315, y: 338, lp: 'right', note: ''
+            }
+          ]
+        },
+        day4: {
+          id: 'day4', code: 'D4 · 12/26 (六)', title: '吞武里買豆 · 舊城美術館 · 美食',
+          mapHeading: 'Day 4 · 吞武里 × 舊城區',
+          stops: [
+            {
+              id: 'd4-1', time: '10:00', tag: '買豆', confirmed: false, done: false,
+              title: 'Harudot Thonburi (by Nana Coffee)', short: 'Harudot 買豆',
+              summary: '過河飲手沖兼買 Nana 豆，唔使再去其他分店',
+              tips: ['搭 MRT 藍線過河到 Fai Chai 站再轉 Grab 約 10 分鐘，避開跨河塞車。', '波浪木建築必影，順手買齊 Nana 手沖原豆。'],
+              transitToNext: 'Grab 返 MRT Fai Chai 搭藍線到 Hua Lamphong · 約 25 分鐘',
+              taxi: {
+                title: 'Harudot Thonburi by Nana Coffee Roasters',
+                thaiName: 'ฮารุดอท ธนบุรี บาย นานา คอฟฟี่ โรสเตอร์ส',
+                thaiAddr: 'ถนนพรานนก-พุทธมณฑลสาย 4 แขวงบางพรม เขตตลิ่งชัน กรุงเทพฯ 10170',
+                enAddr: 'Phran Nok - Phutthamonthon Sai 4 Rd, Taling Chan, Bangkok',
+                transit: 'MRT Fai Chai 轉 Grab 約 10 分鐘',
+                query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok'
+              }, x: 108, y: 162, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd4-2', time: '13:30', tag: '美術館', confirmed: false, done: false,
+              title: 'Bangkok Kunsthalle', short: 'Kunsthalle',
+              summary: '舊印刷廠當代藝術館，對標 Dib Bangkok 質感',
+              tips: ['MRT Hua Lamphong 步行約 7 分鐘。', '保留原始混凝土同鋼架結構，主力展大型當代裝置。'],
+              transitToNext: '步行往唐人街耀華力路 · 約 8 分鐘',
+              taxi: {
+                title: 'Bangkok Kunsthalle',
+                thaiName: 'บางกอก คุนสท์ฮัลเลอ (ซอยพันจิตต์)',
+                thaiAddr: '599 ซอยพันจิตต์ แขวงป้อมปราบ เขตป้อมปราบศัตรูพ่าย กรุงเทพฯ 10100',
+                enAddr: '599 Soi Phanchit, Pom Prap Sattru Phai, Bangkok 10100',
+                transit: 'MRT Hua Lamphong 行約 7 分鐘',
+                query: 'Bangkok Kunsthalle Bangkok'
+              }, x: 472, y: 175, lp: 'top', note: ''
+            },
+            {
+              id: 'd4-3', time: '15:30', tag: '美食', confirmed: false, done: false,
+              title: '脆皮燒腩仔 (陳億粿條 / Mr. Joe)', short: '脆皮燒腩仔',
+              summary: '唐人街胡椒湯粿條配厚切脆皮燒腩仔',
+              tips: ['耀華力路陳億粿條（Nai Ek）最順路。', '想專攻極厚切脆皮亦可轉短程車去 Chan Rd 食 Mr. Joe。'],
+              transitToNext: '往唐人街桌金或 Banthat Thong 海鮮街 · 約 10 分鐘',
+              taxi: {
+                title: 'Nai Ek Roll Noodle (陳億粿條 燒腩仔)',
+                thaiName: 'ก๋วยจั๊บนายเอ็ก (เยาวราช)',
+                thaiAddr: '442 ซอยเยาวราช 9 แขวงสัมพันธวงศ์ เขตสัมพันธวงศ์ กรุงเทพฯ 10100',
+                enAddr: '442 Yaowarat Soi 9, Samphanthawong, Bangkok 10100',
+                transit: 'MRT Wat Mangkon 行約 6 分鐘',
+                query: 'Nai Ek Roll Noodle Yaowarat Bangkok'
+              }, x: 378, y: 274, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd4-4', time: '18:30', tag: '美食', confirmed: false, done: false,
+              title: '桌金 Jok Kitchen / 朱拉隆功海鮮', short: '桌金 / 海鮮',
+              summary: '唐人街私房潮泰菜，或 Banthat Thong 拆肉蟹',
+              tips: ['訂到桌金就留喺唐人街食；未訂位直接去 Banthat Thong 食 Som Som Seafood。'],
+              transitToNext: 'Banthat Thong 沿街步行 · 約 4 分鐘',
+              taxi: {
+                title: 'Som Som Seafood (Banthat Thong)',
+                thaiName: 'สมสมบูรณ์ ซีฟู้ด (บรรทัดทอง)',
+                thaiAddr: 'ถนนบรรทัดทอง แขวงวังใหม่ เขตปทุมวัน กรุงเทพฯ 10330',
+                enAddr: 'Banthat Thong Rd (near Chula Soi 20), Pathum Wan, Bangkok',
+                transit: 'BTS National Stadium / MRT Sam Yan 行 10 分鐘',
+                query: 'Som Som Seafood Banthat Thong Bangkok'
+              }, x: 595, y: 122, lp: 'top', note: ''
+            },
+            {
+              id: 'd4-5', time: '20:30', tag: '美食', confirmed: false, done: false,
+              title: 'Jae Wan (เจ๊วรรณ) 深夜甜品', short: 'Jae Wan 甜品',
+              summary: '薑汁豆花、黑芝麻湯圓配涼粉',
+              tips: ['食完海鮮行幾分鐘即到，開到深夜。', '食完搭 MRT Sam Yan 返 Asok 轉 BTS 返酒店。'],
+              transitToNext: '',
+              taxi: {
+                title: 'Jae Wan (เจ๊วรรณ) Banthat Thong',
+                thaiName: 'เจ๊วรรณ น้ำเต้าหู้ (บรรทัดทอง)',
+                thaiAddr: '1700 ถนนบรรทัดทอง (ซอยจุฬาฯ 22) แขวงวังใหม่ เขตปทุมวัน กรุงเทพฯ',
+                enAddr: '1700 Banthat Thong Rd (Chula Soi 22), Pathum Wan, Bangkok',
+                transit: 'MRT Sam Yan 行約 10 分鐘',
+                query: 'Jae Wan Banthat Thong Bangkok'
+              }, x: 595, y: 266, lp: 'bottom', note: ''
+            }
+          ]
+        },
+        day5: {
+          id: 'day5', code: 'D5 · 12/27 (日)', title: '最後補豆 · 按摩 · 晚機返港',
+          mapHeading: 'Day 5 · Sukhumvit → BKK 機場',
+          stops: [
+            {
+              id: 'd5-1', time: '09:30', tag: 'Grab', confirmed: false, done: false,
+              title: 'Grab Holey 酸種早餐 + 收拾原豆', short: 'Holey 早餐',
+              summary: '最後一次叫酸種包，執好手沖原豆行李',
+              tips: ['手沖原豆建議放手提行李並用密實袋包好，防壓壞排氣閥。'],
+              transitToNext: 'BTS 1 個站往 Ekkamai / Phloen Chit 補貨 · 約 10 分鐘',
+              taxi: {
+                title: 'Holey Artisan Bakery (Soi 31)',
+                thaiName: 'โฮลี่ อาร์ติซาน เบเกอรี่ (สุขุมวิท 31)',
+                thaiAddr: '245/12 ซอยสุขุมวิท 31 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '245/12 Sukhumvit Soi 31, Khlong Tan Nuea, Watthana, Bangkok',
+                transit: 'Grab 外賣直送 Oakwood Soi 36',
+                query: 'Holey Artisan Bakery Sukhumvit 31 Bangkok'
+              }, x: 265, y: 328, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd5-2', time: '11:30', tag: '買豆', confirmed: false, done: false,
+              title: '補買心水咖啡豆 / 市區輕鬆行', short: '最後補豆',
+              summary: '返 Phil / Roots / Rise 補掃新鮮烘焙豆',
+              tips: ['12/27 買豆返港後剛好過完 10–14 日養豆期，元旦開袋最正。'],
+              transitToNext: '往 Asok / Thong Lo 按摩 · 約 12 分鐘',
+              taxi: {
+                title: 'Phil Coffee Company (Soi 61)',
+                thaiName: 'ฟิล คอฟฟี่ คอมพานี (ซอยสุขุมวิท 61)',
+                thaiAddr: '21 ซอยสุขุมวิท 61 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+                enAddr: '21 Sukhumvit Soi 61, Khlong Tan Nuea, Watthana, Bangkok 10110',
+                transit: 'BTS Ekkamai 1 號出口行 8 分鐘',
+                query: 'Phil Coffee Company Sukhumvit 61 Bangkok'
+              }, x: 432, y: 238, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd5-3', time: '14:00', tag: '放鬆', confirmed: false, done: false,
+              title: '泰式按摩回氣 & 返酒店取行李', short: '泰式按摩',
+              summary: '按 2 小時回氣，再返 Soi 36 拎行李',
+              tips: ['揀 Asok 或 Thong Lo 附近按摩店，按完約 17:00 返酒店拎行李。'],
+              transitToNext: '週日傍晚易塞車 · 預留緩衝或搭 ARL 機場快線',
+              taxi: {
+                title: 'Health Land Asoke',
+                thaiName: 'เฮลท์แลนด์ อโศก',
+                thaiAddr: '55/5 ซอยสุขุมวิท 21 (อโศก) แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ',
+                enAddr: '55/5 Sukhumvit Soi 21 (Asoke), Watthana, Bangkok 10110',
+                transit: 'BTS Asok / MRT Sukhumvit 行約 8 分鐘',
+                query: 'Health Land Asoke Bangkok'
+              }, x: 145, y: 238, lp: 'bottom', note: ''
+            },
+            {
+              id: 'd5-4', time: '17:30', tag: '返港', confirmed: false, done: false,
+              title: '出發往 BKK 機場（晚機返港）', short: 'BKK 機場',
+              summary: '提早出發避開週日傍晚高速公路擠塞',
+              tips: ['如路面太塞，可由 MRT Phetchaburi 轉 ARL Makkasan 機場快線（約 25 分鐘）。'],
+              transitToNext: '',
+              taxi: {
+                title: 'Suvarnabhumi Airport (BKK)',
+                thaiName: 'สนามบินสุวรรณภูมิ (ผู้โดยสารขาออก ชั้น 4)',
+                thaiAddr: '999 หมู่ 1 ตำบลหนองปรือ อำเภอบางพลี จังหวัดสมุทรปราการ 10540',
+                enAddr: 'Suvarnabhumi Airport, Departures Level 4, Bangkok',
+                transit: '的士約 45–60 分鐘 ／ ARL 機場快線 25 分鐘',
+                query: 'Suvarnabhumi Airport Bangkok'
+              }, x: 595, y: 118, lp: 'bottom', note: ''
+            }
+          ]
+        }
+      },
+      beanHaul: [
+        { id: 'bh-1', roaster: 'Harudot / Nana Coffee', name: 'Thai Geisha Washed（範例，可刪除）', weight: 200, roastDate: '2026-12-24' }
+      ],
+      grabs: [
+        { id: 'g1', name: 'Here Hai (เฮียให้)', copy: 'Here Hai Ekkamai', tip: '蒜香蟹肉炒飯 (Kao Pad Pu)、脆皮燒肉炒芥蘭 · D2 平安夜直送', done: false },
+        { id: 'g2', name: 'Holey Artisan Bakery', copy: 'Holey Artisan Bakery Sukhumvit 31', tip: 'Sourdough Country Loaf、Almond Croissant · D1 & D5 朝早直送', done: false }
+      ],
+      packing: [
+        { id: 'p1', text: '密實袋（保護手沖原豆防壓漏氣）', done: false },
+        { id: 'p2', text: '薄外套（12 月早晚微涼與商場冷氣）', done: false },
+        { id: 'p3', text: '口罩（防 12 月旱季 PM2.5）', done: false },
+        { id: 'p4', text: 'Grab App 出發前綁定信用卡', done: false }
+      ]
+    };
+
+    let state = loadTrip();
+    let activeTab = 'overview';
+    let mapMode = 'svg';
+    let mapSize = 'standard'; // 'standard' | 'expanded' | 'collapsed'
+    let activeStopId = null;
+    let expandedStopId = null;
+    let activeClusterId = 'cluster-sukhumvit';
+    let drawerTab = 'fx';
+    let fxRate = 4.40;
+    let scrollGuardUntil = 0;
+    let cardObserver = null;
+    let resetArmed = false;
+    let currentTaxiData = HOTEL_TAXI;
+
+    function loadTrip() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.days && Array.isArray(p.beanHaul) && Array.isArray(p.packing)) return p;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TRIP));
+    }
+
+    function saveTrip() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function copyText(text, successMsg = '已複製') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請長按手動複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncTabsHeightVar() {
+      const bar = document.getElementById('tabsBar');
+      if (bar) {
+        document.documentElement.style.setProperty('--tabs-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+      }
+    }
+
+    /* =========================================================================
+       2. OFFICIAL CLASSIC KUCHIPATCHI TOKEN
+       ========================================================================= */
+    function kuchiTokenSvg() {
+      return `
+        <ellipse cx="0" cy="27" rx="16" ry="3.8" fill="#1E497C" fill-opacity="0.15" />
+        <path d="M -11 21 C -11 27, -2 27, -2 21" fill="#9DC33E" stroke="#1E497C" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 2 21 C 2 27, 11 27, 11 21" fill="#9DC33E" stroke="#1E497C" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M -20 4 C -27 6, -27 13, -21 14 C -18 15, -17 11, -18 8" fill="#9DC33E" stroke="#1E497C" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 20 4 C 27 6, 27 13, 21 14 C 18 15, 17 11, 18 8" fill="#9DC33E" stroke="#1E497C" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 0 -24 C 13 -24, 19 -15, 19 -4 C 19 3, 22 10, 19 16 C 16 22, 8 23, 0 23 C -8 23, -16 22, -19 16 C -22 10, -19 3, -19 -4 C -19 -15, -13 -24, 0 -24 Z"
+          fill="#9DC33E" stroke="#1E497C" stroke-width="3.4" stroke-linejoin="round" />
+        <circle cx="-14" cy="-2" r="4.6" fill="#EBE049" />
+        <circle cx="14" cy="-2" r="4.6" fill="#EBE049" />
+        <circle cx="-10.5" cy="-13" r="2.6" fill="#1E497C" />
+        <circle cx="10.5" cy="-13" r="2.6" fill="#1E497C" />
+        <rect x="-10.5" y="-7.5" width="21" height="6.6" rx="3.3" fill="#9DC33E" stroke="#1E497C" stroke-width="2.8" />
+        <rect x="-10.5" y="-1.1" width="21" height="6.6" rx="3.3" fill="#9DC33E" stroke="#1E497C" stroke-width="2.8" />
+        <g transform="translate(0, -25) rotate(-7)">
+          <path d="M -9 3 C -6 -7, 4 -10, 11 -3 L 13 2 C 6 1, -2 1.5, -9 3 Z" fill="#9E5544" stroke="#1E497C" stroke-width="2.2" stroke-linejoin="round" />
+          <rect x="-10.5" y="0.5" width="21" height="4.6" rx="2.3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" />
+          <circle cx="14" cy="0.5" r="3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" />
+        </g>`;
+    }
+
+    /* =========================================================================
+       3. 6 HAND-DRAWN VINTAGE SVG MAPS (viewBox="0 0 720 430")
+       ========================================================================= */
+    function svgFrame(subtitle) {
+      return `
+        <defs>
+          <pattern id="parchGrain" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="0.7" fill="#C4B69C" fill-opacity="0.28" />
+            <circle cx="12" cy="12" r="0.6" fill="#C4B69C" fill-opacity="0.2" />
+          </pattern>
+        </defs>
+        <rect width="720" height="430" fill="#F5F0E3" />
+        <rect width="720" height="430" fill="url(#parchGrain)" />
+        <rect x="8" y="8" width="704" height="414" rx="14" fill="none" stroke="#D8CCB5" stroke-width="1.5" />
+        <text x="692" y="406" font-size="10" font-weight="700" letter-spacing="1.2" fill="#9B8E77" text-anchor="end">${esc(subtitle)}</text>`;
+    }
+
+    function svgCompass(cx, cy) {
+      return `
+        <g transform="translate(${cx}, ${cy})" opacity="0.86">
+          <circle cx="0" cy="0" r="21" fill="#FCFBF8" fill-opacity="0.92" stroke="#CBBCA2" stroke-width="1.3" stroke-dasharray="2.5 2.5" />
+          <polygon points="0,-14 3.4,0 0,-3 -3.4,0" fill="#9E5544" />
+          <polygon points="0,14 3.4,0 0,3 -3.4,0" fill="#4B6B7C" />
+          <polygon points="13,0 0,2.8 2.8,0 0,-2.8" fill="#1E3932" opacity="0.4" />
+          <polygon points="-13,0 0,2.8 -2.8,0 0,-2.8" fill="#1E3932" opacity="0.4" />
+          <text x="0" y="-15.5" font-size="8.5" font-weight="700" fill="#9E5544" text-anchor="middle">N</text>
+        </g>`;
+    }
+
+    function svgPineTree(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})" opacity="0.85">
+          <line x1="0" y1="6" x2="0" y2="12" stroke="#85745C" stroke-width="2.2" stroke-linecap="round" />
+          <polygon points="0,-11 -8,1 8,1" fill="#88A26B" />
+          <polygon points="0,-4 -10,7 10,7" fill="#77935B" />
+        </g>`;
+    }
+
+    function svgStation(x, y, name, type = 'bts', dy = -14) {
+      const col = type === 'mrt' ? '#4B6B7C' : (type === 'arl' ? '#8A6B52' : '#4A7C59');
+      const w = Math.max(58, name.length * 7.8 + 18);
+      return `
+        <g>
+          <circle cx="${x}" cy="${y}" r="4.8" fill="#FCFBF8" stroke="${col}" stroke-width="2.5" />
+          <rect x="${x - w / 2}" y="${y + dy - 11}" width="${w}" height="19" rx="9.5" fill="#FCFBF8" fill-opacity="0.95" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2" />
+          <text x="${x}" y="${y + dy + 2.5}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle">${esc(name)}</text>
+        </g>`;
+    }
+
+    function svgHqStar(x, y, label = 'Oakwood HQ (Soi 36)') {
+      const w = 132;
+      return `
+        <g>
+          <circle cx="${x}" cy="${y}" r="13" fill="#1E3932" stroke="#FCFBF8" stroke-width="2.4" />
+          <polygon points="${x},${y - 7} ${x + 2.2},${y - 2} ${x + 7.2},${y - 1.5} ${x + 3.4},${y + 2} ${x + 4.4},${y + 7} ${x},${y + 4.2} ${x - 4.4},${y + 7} ${x - 3.4},${y + 2} ${x - 7.2},${y - 1.5} ${x - 2.2},${y - 2}" fill="#EBE049" />
+          <rect x="${x - w / 2}" y="${y + 16}" width="${w}" height="21" rx="10.5" fill="#1E3932" fill-opacity="0.94" />
+          <text x="${x}" y="${y + 30}" font-size="10.8" font-weight="700" fill="#FCFBF8" text-anchor="middle">${esc(label)}</text>
+        </g>`;
+    }
+
+    function getKuchiCoords(x, y, lp) {
+      let dx = 36, dy = -28;
+      if (lp === 'right') { dx = -38; dy = -24; }
+      else if (lp === 'top') { dx = 38; dy = -14; }
+      else if (lp === 'left') { dx = 38; dy = -24; }
+      return {
+        kx: Math.max(46, Math.min(674, x + dx)),
+        ky: Math.max(46, Math.min(386, y + dy))
+      };
+    }
+
+    function svgPin(stop, idx, isAct) {
+      const fill = stop.confirmed ? '#9E5544' : (stop.tag === 'Grab' ? '#A68246' : (stop.tag === '美術館' ? '#4B6B7C' : '#1E3932'));
+      const txt = stop.short || stop.title.slice(0, 9);
+      const pw = Math.max(90, txt.length * 12 + 22);
+      const lp = stop.lp || 'bottom';
+
+      let lx = stop.x, ly = stop.y + 32;
+      if (lp === 'top') { lx = stop.x; ly = stop.y - 31; }
+      else if (lp === 'left') { lx = stop.x - pw / 2 - 24; ly = stop.y + 4; }
+      else if (lp === 'right') { lx = stop.x + pw / 2 + 24; ly = stop.y + 4; }
+
+      lx = Math.max(pw / 2 + 16, Math.min(704 - pw / 2, lx));
+      ly = Math.max(28, Math.min(404, ly));
+
+      return `
+        <g class="map-pin-group" data-pin-id="${stop.id}">
+          ${isAct ? `<circle cx="${stop.x}" cy="${stop.y}" r="26" fill="${fill}" fill-opacity="0.16" />` : ''}
+          <circle class="pin-circle" cx="${stop.x}" cy="${stop.y}" r="${isAct ? 18.5 : 16}" fill="${fill}" stroke="#FCFBF8" stroke-width="3" />
+          <text x="${stop.x}" y="${stop.y + 5.2}" font-size="14" font-weight="700" fill="#FCFBF8" text-anchor="middle">${idx + 1}</text>
+          <rect x="${lx - pw / 2}" y="${ly - 13.5}" width="${pw}" height="26" rx="13"
+            fill="${isAct ? fill : '#FCFBF8'}" fill-opacity="0.97"
+            stroke="${isAct ? fill : '#D4C9B4'}" stroke-width="1.5" />
+          <text x="${lx}" y="${ly + 3.8}" font-size="12.5" font-weight="700"
+            fill="${isAct ? '#FCFBF8' : '#202522'}" text-anchor="middle">${esc(txt)}</text>
+        </g>`;
+    }
+
+    function buildOverviewSvg() {
+      const cur = OVERVIEW_CLUSTERS.find(c => c.id === activeClusterId) || OVERVIEW_CLUSTERS[2];
+      const { kx, ky } = getKuchiCoords(cur.x, cur.y, 'top');
+      return `
+        <svg viewBox="0 0 720 430" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${svgFrame('BANGKOK · 3 CORE CLUSTERS')}
+          <path d="M 222 8 C 225 76, 178 134, 194 192 C 208 246, 266 266, 242 328 C 222 378, 186 402, 192 422"
+            fill="none" stroke="#A3C6C9" stroke-width="40" stroke-linecap="round" opacity="0.72" />
+          <path d="M 222 14 C 225 78, 180 134, 195 192 C 209 246, 264 266, 242 328 C 224 376, 190 402, 192 418"
+            fill="none" stroke="#7EAAB0" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.75" />
+          <text x="172" y="302" font-size="11.5" font-weight="600" fill="#4E787C" transform="rotate(-76 172 302)">湄南河 Chao Phraya</text>
+
+          <path d="M 365 238 Q 398 225 418 246 Q 422 276 388 282 Q 360 272 365 238 Z" fill="#C9D6B1" opacity="0.82" />
+          ${svgPineTree(390, 256, 0.95)} ${svgPineTree(472, 250, 0.85)} ${svgPineTree(652, 224, 0.9)}
+
+          <path d="M 96 154 Q 188 168 254 202 L 315 226 L 385 254 Q 474 252 490 205 L 502 108"
+            fill="none" stroke="#4B6B7C" stroke-width="3.8" stroke-dasharray="7 5" stroke-linecap="round" opacity="0.85" />
+          <path d="M 332 168 L 412 184 L 490 205 L 556 226 L 614 246 L 668 265"
+            fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" opacity="0.92" />
+
+          ${svgStation(102, 154, 'Fai Chai', 'mrt', 19)}
+          ${svgStation(274, 212, '唐人街 / 華藍蓬', 'mrt', 21)}
+          ${svgStation(358, 174, 'Siam', 'bts', 19)}
+          ${svgStation(490, 205, 'Asok', 'bts', -15)}
+          ${svgStation(614, 246, 'Thong Lo', 'bts', -15)}
+          ${svgHqStar(596, 276, 'Oakwood HQ (Soi 36)')}
+
+          ${OVERVIEW_CLUSTERS.map(c => {
+            const act = c.id === activeClusterId;
+            return `
+              <g class="map-pin-group" data-cluster-id="${c.id}" data-target-day="${c.targetDay}">
+                <rect x="${c.x - 108}" y="${c.y - 31}" width="216" height="62" rx="16"
+                  fill="${act ? c.color : '#FCFBF8'}" fill-opacity="0.97"
+                  stroke="${c.color}" stroke-width="${act ? 2.6 : 1.7}" />
+                <text x="${c.x}" y="${c.y - 4}" font-size="14.5" font-weight="700"
+                  fill="${act ? '#FCFBF8' : '#202522'}" text-anchor="middle">${esc(c.title)}</text>
+                <text x="${c.x}" y="${c.y + 16}" font-size="11.5" font-weight="600"
+                  fill="${act ? '#E8E3D8' : '#646B66'}" text-anchor="middle">${esc(c.sub)}</text>
+              </g>`;
+          }).join('')}
+
+          ${svgCompass(56, 376)}
+          <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${kx}px, ${ky}px)">
+            <g class="kuchi-bob" transform="scale(1.04)">${kuchiTokenSvg()}</g>
+          </g>
+        </svg>`;
+    }
+
+    function buildDaySvg(day) {
+      const stops = day.stops;
+      const cur = stops.find(s => s.id === activeStopId) || stops[0];
+      const { kx, ky } = getKuchiCoords(cur.x, cur.y, cur.lp);
+      const routeD = stops.length > 1 ? 'M ' + stops.map(s => `${s.x} ${s.y}`).join(' L ') : '';
+      let bg = '';
+
+      if (day.id === 'day1') {
+        bg = `
+          ${svgFrame('DAY 1 · SIAM – PHLOEN CHIT – ASOK')}
+          <path d="M 250 320 Q 296 300 330 326 Q 334 368 286 374 Q 242 364 250 320 Z" fill="#C9D6B1" opacity="0.82" />
+          <text x="290" y="354" font-size="11" fill="#526543" text-anchor="middle">Lumphini Park</text>
+          ${svgPineTree(274, 332, 0.9)} ${svgPineTree(454, 336, 0.85)}
+          <path d="M 55 126 L 670 146" fill="none" stroke="#E4D6C6" stroke-width="9" stroke-linecap="round" />
+          <path d="M 55 222 L 350 232 L 474 265 L 670 308" fill="none" stroke="#E4D6C6" stroke-width="13" stroke-linecap="round" />
+          <path d="M 222 50 L 222 368" fill="none" stroke="#E8D8CA" stroke-width="8" stroke-linecap="round" />
+          <path d="M 488 56 L 474 265 L 392 370" fill="none" stroke="#4B6B7C" stroke-width="3.8" stroke-dasharray="7 5" />
+          <path d="M 222 76 L 222 228 L 132 225" fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" />
+          <path d="M 222 228 L 350 232 L 474 265 L 605 296" fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" />
+          ${svgStation(222, 228, 'Siam', 'bts', -15)}
+          ${svgStation(474, 265, 'Asok / MRT', 'bts', 21)}
+          ${svgStation(605, 296, 'Thong Lo', 'bts', -16)}
+          ${svgCompass(662, 58)}`;
+      } else if (day.id === 'day2') {
+        bg = `
+          ${svgFrame('DAY 2 · PHROM PHONG – THONG LO')}
+          <rect x="116" y="24" width="276" height="25" rx="12.5" fill="#FCFBF8" fill-opacity="0.92" stroke="#DFD4C0" />
+          <text x="254" y="40.5" font-size="11.5" font-weight="700" fill="#646B66" text-anchor="middle">北側單數巷 · Soi 31 / 35 / 39 / Thong Lo</text>
+          <rect x="292" y="384" width="232" height="25" rx="12.5" fill="#FCFBF8" fill-opacity="0.92" stroke="#DFD4C0" />
+          <text x="408" y="400.5" font-size="11.5" font-weight="700" fill="#646B66" text-anchor="middle">南側雙數巷 · Soi 26 / 36 / 38</text>
+          <path d="M 70 272 Q 120 264 136 302 Q 128 336 80 334 Q 54 306 70 272 Z" fill="#C9D6B1" opacity="0.85" />
+          ${svgPineTree(94, 288, 0.9)}
+          <path d="M 134 66 L 134 228 M 225 72 L 225 368 M 365 66 L 365 240 M 545 64 L 545 248 M 520 248 L 520 368" fill="none" stroke="#E8D8CA" stroke-width="7.5" />
+          <path d="M 42 228 L 682 256" fill="none" stroke="#E4D6C6" stroke-width="16" stroke-linecap="round" />
+          <path d="M 42 228 L 682 256" fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" />
+          <rect x="272" y="226" width="122" height="24" rx="12" fill="#FCFBF8" stroke="#4A7C59" stroke-width="1.5" />
+          <text x="333" y="242" font-size="11" font-weight="700" fill="#4A7C59" text-anchor="middle">↕ BTS 天橋過馬路</text>
+          ${svgStation(246, 238, 'Phrom Phong', 'bts', 21)}
+          ${svgStation(560, 250, 'Thong Lo', 'bts', 21)}
+          <path d="M 660 184 Q 624 288 542 328" fill="none" stroke="#A68246" stroke-width="2.4" stroke-dasharray="5 5" />
+          <text x="646" y="174" font-size="11" font-weight="700" fill="#A68246" text-anchor="middle">Grab 直送</text>
+          ${svgCompass(56, 58)}`;
+      } else if (day.id === 'day3') {
+        bg = `
+          ${svgFrame('DAY 3 · THONG LO – EKKAMAI')}
+          ${svgPineTree(355, 188, 1)} ${svgPineTree(640, 202, 0.9)}
+          <path d="M 195 62 L 195 376 M 425 78 L 425 262 M 540 62 L 540 262 M 540 145 L 635 145 M 315 262 L 315 376" fill="none" stroke="#E8D8CA" stroke-width="8" stroke-linecap="round" />
+          <path d="M 48 262 L 672 262" fill="none" stroke="#E4D6C6" stroke-width="16" stroke-linecap="round" />
+          <path d="M 48 262 L 672 262" fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" />
+          ${svgStation(225, 262, 'Thong Lo', 'bts', -16)}
+          ${svgStation(528, 262, 'Ekkamai', 'bts', 21)}
+          ${svgHqStar(195, 338, 'Oakwood HQ (Soi 36)')}
+          <path d="M 218 338 Q 256 310 294 338" fill="none" stroke="#9E5544" stroke-width="2.4" stroke-dasharray="4 4" />
+          <text x="256" y="314" font-size="11" font-weight="700" fill="#9E5544" text-anchor="middle">步行 4 分鐘</text>
+          ${svgCompass(662, 372)}`;
+      } else if (day.id === 'day4') {
+        bg = `
+          ${svgFrame('DAY 4 · THONBURI × OLD CITY')}
+          <path d="M 272 8 C 288 88, 234 158, 254 232 C 274 298, 308 352, 276 422"
+            fill="none" stroke="#A3C6C9" stroke-width="46" stroke-linecap="round" opacity="0.75" />
+          <path d="M 272 16 C 288 90, 236 158, 256 232 C 274 296, 306 352, 276 416"
+            fill="none" stroke="#7EAAB0" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.75" />
+          <text x="232" y="336" font-size="11.5" font-weight="600" fill="#4E787C" transform="rotate(-82 232 336)">湄南河 Chao Phraya</text>
+          <text x="122" y="54" font-size="13" font-weight="700" fill="#9B8E77" text-anchor="middle">河西 · 吞武里</text>
+          <text x="492" y="54" font-size="13" font-weight="700" fill="#9B8E77" text-anchor="middle">舊城 · 唐人街 · 朱拉隆功</text>
+          <path d="M 58 162 L 220 150 M 304 248 L 516 230 M 595 88 L 595 342" fill="none" stroke="#E4D6C6" stroke-width="9" stroke-linecap="round" />
+          <path d="M 184 86 L 184 156 Q 272 204 384 232 L 492 232 L 595 328"
+            fill="none" stroke="#4B6B7C" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" />
+          ${svgStation(184, 148, 'MRT Fai Chai', 'mrt', -16)}
+          ${svgStation(384, 232, 'Wat Mangkon', 'mrt', -15)}
+          ${svgStation(504, 232, 'Hua Lamphong', 'mrt', 21)}
+          ${svgStation(595, 336, 'Sam Yan', 'mrt', 21)}
+          ${svgPineTree(136, 274, 0.9)} ${svgCompass(58, 376)}`;
+      } else {
+        bg = `
+          ${svgFrame('DAY 5 · SUKHUMVIT → BKK AIRPORT')}
+          <path d="M 136 118 L 636 118" fill="none" stroke="#E4D6C6" stroke-width="13" stroke-linecap="round" />
+          <path d="M 265 118 L 595 118" fill="none" stroke="#8A6B52" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round" />
+          <text x="430" y="98" font-size="11.5" font-weight="700" fill="#8A6B52" text-anchor="middle">ARL 機場快線（約 25 分鐘）</text>
+          <path d="M 265 118 L 265 238" fill="none" stroke="#4B6B7C" stroke-width="3.6" stroke-dasharray="6 4" />
+          ${svgStation(265, 118, 'ARL Makkasan', 'arl', -16)}
+          <path d="M 60 238 L 530 238" fill="none" stroke="#E4D6C6" stroke-width="14" stroke-linecap="round" />
+          <path d="M 60 238 L 530 238" fill="none" stroke="#4A7C59" stroke-width="4.4" stroke-linecap="round" />
+          <path d="M 265 238 L 265 356" fill="none" stroke="#E8D8CA" stroke-width="7.5" />
+          ${svgStation(265, 238, 'Thong Lo', 'bts', -15)}
+          ${svgPineTree(516, 306, 0.95)} ${svgCompass(662, 372)}`;
+      }
+
+      return `
+        <svg viewBox="0 0 720 430" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${bg}
+          ${routeD ? `<path d="${routeD}" fill="none" stroke="#9E5544" stroke-width="2.8" stroke-dasharray="7 6" stroke-linecap="round" opacity="0.62" />` : ''}
+          ${stops.map((s, i) => svgPin(s, i, s.id === cur.id)).join('')}
+          <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${kx}px, ${ky}px)">
+            <g class="kuchi-bob" transform="scale(1.04)">${kuchiTokenSvg()}</g>
+          </g>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       4. MAP PANEL RENDERING & SCROLL-SYNC
+       ========================================================================= */
+    function updateGmapFrame(taxiObj, forceReload = false) {
+      currentTaxiData = taxiObj || HOTEL_TAXI;
+      const q = encodeURIComponent(currentTaxiData.query || currentTaxiData.title);
+      document.getElementById('barNavLink').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+
+      if (!forceReload && mapMode !== 'gmap') return;
+      const iframe = document.getElementById('gmapIframe');
+      const nextSrc = `https://maps.google.com/maps?q=${q}&hl=zh-HK&z=15&output=embed`;
+      if (iframe.dataset.src !== nextSrc) {
+        iframe.src = nextSrc;
+        iframe.dataset.src = nextSrc;
+      }
+    }
+
+    function syncMapControlsUi() {
+      const card = document.getElementById('mapCard');
+      card.classList.toggle('size-expanded', mapSize === 'expanded');
+      card.classList.toggle('size-collapsed', mapSize === 'collapsed');
+
+      const sizeBtn = document.getElementById('sizeToggleBtn');
+      sizeBtn.textContent = mapSize === 'standard' ? '放大' : (mapSize === 'expanded' ? '收起' : '標準');
+
+      const isSvg = mapMode === 'svg';
+      document.getElementById('svgHost').classList.toggle('hidden', !isSvg);
+      document.getElementById('gmapHost').classList.toggle('hidden', isSvg);
+      document.getElementById('modeSvgBtn').classList.toggle('active', isSvg);
+      document.getElementById('modeGmapBtn').classList.toggle('active', !isSvg);
+    }
+
+    function renderMapPanel(updateGmap = true) {
+      const host = document.getElementById('svgHost');
+      if (activeTab === 'overview') {
+        document.getElementById('mapHeading').textContent = '曼谷三大板塊總覽';
+        host.innerHTML = buildOverviewSvg();
+        const c = OVERVIEW_CLUSTERS.find(x => x.id === activeClusterId) || OVERVIEW_CLUSTERS[2];
+        document.getElementById('statusLabel').textContent = `${c.title} · ${c.sub}`;
+        if (updateGmap) updateGmapFrame(c.taxi, false);
+      } else if (state.days[activeTab]) {
+        const day = state.days[activeTab];
+        document.getElementById('mapHeading').textContent = day.mapHeading;
+        if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+        host.innerHTML = buildDaySvg(day);
+        const cur = day.stops.find(s => s.id === activeStopId) || day.stops[0];
+        if (cur) {
+          document.getElementById('statusLabel').textContent = `${cur.time} ${cur.short || cur.title}`;
+          if (updateGmap) updateGmapFrame(cur.taxi, false);
+        }
+      }
+      syncMapControlsUi();
+    }
+
+    function glideKuchiToStop(stop, updateGmap = false) {
+      if (!stop || !state.days[activeTab]) return;
+      const oldWalker = document.getElementById('kuchiWalker');
+      const prevTransform = oldWalker ? oldWalker.style.transform : '';
+      const { kx, ky } = getKuchiCoords(stop.x, stop.y, stop.lp);
+
+      renderMapPanel(updateGmap);
+      const newWalker = document.getElementById('kuchiWalker');
+      if (newWalker && prevTransform) {
+        newWalker.style.transition = 'none';
+        newWalker.style.transform = prevTransform;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            newWalker.style.transition = '';
+            newWalker.style.transform = `translate(${kx}px, ${ky}px)`;
+          });
+        });
+      }
+    }
+
+    function setupScrollSync() {
+      if (cardObserver) { cardObserver.disconnect(); cardObserver = null; }
+      if (!state.days[activeTab]) return;
+      const rows = document.querySelectorAll('#contentCol [data-stop-row]');
+      if (!rows.length) return;
+
+      cardObserver = new IntersectionObserver((entries) => {
+        if (Date.now() < scrollGuardUntil) return;
+        const visible = entries
+          .filter(en => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+
+        const sid = visible[0].target.dataset.stopRow;
+        if (sid && sid !== activeStopId) {
+          const stop = state.days[activeTab]?.stops.find(s => s.id === sid);
+          if (stop) {
+            activeStopId = sid;
+            document.querySelectorAll('#contentCol [data-stop-row]').forEach(el => {
+              const act = el.dataset.stopRow === sid;
+              el.classList.toggle('is-active', act);
+              el.querySelector('.card')?.classList.toggle('is-active', act);
+            });
+            glideKuchiToStop(stop, false);
+          }
+        }
+      }, { rootMargin: '-36% 0px -44% 0px', threshold: [0.25, 0.6] });
+
+      rows.forEach(r => cardObserver.observe(r));
+    }
+
+    /* =========================================================================
+       5. RENDER TABS, OVERVIEW, TIMELINE & CHECKLIST
+       ========================================================================= */
+    function renderTabs() {
+      document.getElementById('tabList').innerHTML = TABS.map(t => `
+        <button type="button" data-tab="${t.id}"
+          class="tab-btn tnum ${t.id === 'game' ? 'game-tab' : ''} ${activeTab === t.id ? 'active' : ''}">
+          ${t.label}
+        </button>`).join('');
+    }
+
+    function renderOverviewCol() {
+      const bell = state.days.day2.stops[1];
+      const iode = state.days.day3.stops[3];
+
+      document.getElementById('contentCol').innerHTML = `
+        <div class="overview-stack">
+          <div>
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">BOOKINGS</div>
+                <h2 class="section-title">已確認預約</h2>
+              </div>
+            </div>
+            <div class="two-col-grid">
+              <div class="booking-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="cat-badge confirmed tnum">12/24 (四) · 10:00</span>
+                  <button type="button" class="mini-link" data-jump-day="day2" data-jump-stop="d2-2">行程 →</button>
+                </div>
+                <div style="font-size:15.5px; font-weight:700;">BELL otonagami salon</div>
+                <div style="font-size:13px; color:var(--muted);">Sukhumvit Soi 39 · 平安夜整頭</div>
+                <div class="action-row" style="margin-top:2px;">
+                  <button type="button" class="action-btn taxi" data-open-taxi="day2:d2-2">🚕 司機卡</button>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(bell.taxi.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">導航 ↗</a>
+                </div>
+              </div>
+
+              <div class="booking-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="cat-badge confirmed tnum">12/25 (五) · 20:00</span>
+                  <button type="button" class="mini-link" data-jump-day="day3" data-jump-stop="d3-4">行程 →</button>
+                </div>
+                <div style="font-size:15.5px; font-weight:700;">IODE 聖誕晚餐</div>
+                <div style="font-size:13px; color:var(--muted);">Sukhumvit Soi 38 · 酒店行 4 分鐘</div>
+                <div class="action-row" style="margin-top:2px;">
+                  <button type="button" class="action-btn taxi" data-open-taxi="day3:d3-4">🚕 司機卡</button>
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(iode.taxi.query)}" target="_blank" rel="noopener noreferrer" class="action-btn">導航 ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">CLUSTERS</div>
+                <h2 class="section-title">三大區域速跳</h2>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${OVERVIEW_CLUSTERS.map(c => `
+                <button type="button" class="cluster-jump-btn" data-tab="${c.targetDay}">
+                  <div style="min-width:0;">
+                    <div style="font-size:14.5px; font-weight:700; color:var(--pine);">${esc(c.title)}</div>
+                    <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">${esc(c.sub)}</div>
+                  </div>
+                  <span style="font-size:18px; color:var(--muted);">›</span>
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="section-kicker">TRAFFIC NOTES</div>
+            <h2 class="section-title" style="margin-bottom:10px;">聖誕週交通三原則</h2>
+            <ul class="tip-bullets">
+              <li><strong>BTS / MRT 優先：</strong>12/24–25 傍晚路面塞爆，跨區一律搭鐵路。</li>
+              <li><strong>單雙數巷行天橋：</strong>Sukhumvit 南北過馬路行 BTS 天橋，唔好搭車 U-turn。</li>
+              <li><strong>Here Hai &amp; Holey 用 Grab：</strong>兩間店近酒店，直接叫外賣免排隊。</li>
+            </ul>
+          </div>
+        </div>`;
+    }
+
+    function catClass(tag, confirmed) {
+      if (confirmed || tag.includes('預約')) return 'confirmed';
+      if (tag === '買豆') return 'coffee';
+      if (tag === 'Grab') return 'grab';
+      if (tag === '美術館') return 'art';
+      return '';
+    }
+
+    function renderDayCol(day) {
+      const done = day.stops.filter(s => s.done).length;
+      document.getElementById('contentCol').innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker tnum">${esc(day.code)}</div>
+            <h2 class="section-title">${esc(day.title)}</h2>
+          </div>
+          <span class="tnum" style="font-size:12px; color:var(--muted); font-weight:600;">${done}/${day.stops.length}</span>
+        </div>
+
+        <div class="timeline-list">
+          ${day.stops.map((s, idx) => {
+            const isOpen = expandedStopId === s.id;
+            const isAct = activeStopId === s.id;
+            const q = encodeURIComponent(s.taxi?.query || s.title);
+            const dotCls = s.confirmed ? 'terra' : (s.tag === 'Grab' ? 'gold' : (s.tag === '美術館' ? 'slate' : ''));
+            const transitHtml = (s.transitToNext && idx < day.stops.length - 1)
+              ? `<div class="transit-note">↓ ${esc(s.transitToNext)}</div>`
+              : '';
+
+            return `
+              <div class="timeline-row ${isAct ? 'is-active' : ''}" data-stop-row="${s.id}">
+                <div class="timeline-rail">
+                  <span class="rail-dot tnum ${dotCls}">${idx + 1}</span>
+                  <div class="rail-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <article class="card ${s.confirmed ? 'is-confirmed' : ''} ${isAct ? 'is-active' : ''} ${isOpen ? 'is-open' : ''} ${s.done ? 'is-done' : ''}">
+                    <div class="stop-header" data-toggle-stop="${s.id}">
+                      <div class="stop-main">
+                        <div class="stop-meta">
+                          <span class="time-pill tnum">${esc(s.time)}</span>
+                          <span class="cat-badge ${catClass(s.tag, s.confirmed)}">${esc(s.tag)}</span>
+                        </div>
+                        <h3 class="stop-title">${esc(s.title)}</h3>
+                        <p class="stop-summary">${esc(s.summary)}</p>
+                      </div>
+                      <span class="chevron">▾</span>
+                    </div>
+
+                    <div class="accordion-wrap">
+                      <div class="accordion-inner">
+                        <div class="stop-body">
+                          <ul class="tip-bullets">
+                            ${(s.tips || []).map(t => `<li><span>${esc(t)}</span></li>`).join('')}
+                          </ul>
+                          <div class="action-row">
+                            <button type="button" class="action-btn taxi" data-open-taxi="${day.id}:${s.id}">🚕 司機卡</button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener noreferrer" class="action-btn">📷 店舖相 ↗</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener noreferrer" class="action-btn primary">📍 導航 ↗</a>
+                          </div>
+                          <div class="stop-footer-row">
+                            <button type="button" class="done-toggle ${s.done ? 'checked' : ''}" data-check-stop="${s.id}">
+                              <span class="check-circle">✓</span><span>已完成</span>
+                            </button>
+                            <input type="text" class="note-input stop-note-input" data-day="${day.id}" data-idx="${idx}"
+                              value="${esc(s.note || '')}" placeholder="備註（預約編號 / 想買豆款）..." />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  ${transitHtml}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+
+      setupScrollSync();
+    }
+
+    function calcRestWindow(roastDateStr) {
+      if (!roastDateStr) return { text: '未填烘焙日', status: 'resting', label: '待定' };
+      const [y, m, d] = roastDateStr.split('-').map(Number);
+      const rd = new Date(y, m - 1, d);
+      const d10 = new Date(rd); d10.setDate(d10.getDate() + 10);
+      const d14 = new Date(rd); d14.setDate(d14.getDate() + 14);
+      const fmt = (dt) => `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`;
+      const fmtS = (dt) => `${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`;
+      const isPeak = Math.floor((new Date() - rd) / 86400000) >= 10;
+      return {
+        text: `建議開袋：${fmt(d10)} – ${fmtS(d14)}`,
+        status: isPeak ? 'peak' : 'resting',
+        label: isPeak ? '最佳賞味期' : '排氣中'
+      };
+    }
+
+    function renderChecklistView() {
+      const totalBags = state.beanHaul.length;
+      const totalGrams = state.beanHaul.reduce((acc, b) => acc + (Number(b.weight) || 0), 0);
+
+      document.getElementById('checklistView').innerHTML = `
+        <div class="info-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="section-kicker">BEAN HAUL &amp; RESTING</div>
+              <h2 class="section-title">手沖買豆 &amp; 養豆期計算器</h2>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <span class="stat-chip tnum">${totalBags} 包</span>
+              <span class="stat-chip tnum">${totalGrams}g</span>
+            </div>
+          </div>
+
+          <form id="addBeanForm" class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="bfRoaster">烘焙店</label>
+              <select id="bfRoaster" class="note-input">
+                <option value="Harudot / Nana Coffee">Harudot / Nana Coffee</option>
+                <option value="Phil Coffee Company">Phil Coffee Company</option>
+                <option value="Gallery Drip Coffee">Gallery Drip Coffee</option>
+                <option value="Rise Coffee">Rise Coffee</option>
+                <option value="Roots Coffee">Roots Coffee</option>
+                <option value="Fika &amp; Co.">Fika &amp; Co.</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="bfWeight">重量 (g)</label>
+              <input id="bfWeight" type="number" min="50" step="50" value="200" class="note-input tnum" />
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="bfName">豆款 / 產區 *</label>
+              <input id="bfName" type="text" required class="note-input" placeholder="例如：Chiang Rai Doi Pangkhon Washed" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="bfDate">烘焙日 (Roast Date)</label>
+              <input id="bfDate" type="date" value="2026-12-24" class="note-input tnum" />
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <button type="submit" class="action-btn primary" style="width:100%; height:38px;">+ 記錄豆袋</button>
+            </div>
+          </form>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+            ${state.beanHaul.length ? state.beanHaul.map((b, i) => {
+              const rw = calcRestWindow(b.roastDate);
+              return `
+                <div class="bean-bag-card">
+                  <div class="bean-bag-top">
+                    <div>
+                      <div class="tnum" style="font-size:12px; font-weight:700; color:var(--gold);">${esc(b.roaster)} · ${Number(b.weight) || 200}g</div>
+                      <div style="font-size:14.5px; font-weight:700; color:var(--ink); margin-top:1px;">${esc(b.name)}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span class="rest-pill ${rw.status}">${rw.label}</span>
+                      <button type="button" class="del-btn" data-del-bean="${i}" aria-label="刪除">✕</button>
+                    </div>
+                  </div>
+                  <div class="tnum" style="font-size:12px; color:var(--muted);">
+                    烘焙日：${esc(b.roastDate)} · <strong style="color:var(--pine);">${rw.text}</strong>
+                  </div>
+                </div>`;
+            }).join('') : '<p style="font-size:13px; color:var(--muted); text-align:center; padding:8px 0;">買到心頭好記低烘焙日，自動計養豆期。</p>'}
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="section-kicker">GRAB DELIVERY</div>
+          <h2 class="section-title" style="margin-bottom:10px;">Grab 外賣清單</h2>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${state.grabs.map((g, i) => `
+              <div class="bean-bag-card" style="${g.done ? 'opacity:0.6;' : ''}">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <button type="button" class="done-toggle ${g.done ? 'checked' : ''}" data-grab-toggle="${i}">
+                    <span class="check-circle">✓</span>
+                    <span style="font-size:14px; font-weight:700; color:${g.done ? 'var(--muted)' : 'var(--ink)'}; ${g.done ? 'text-decoration:line-through;' : ''}">${esc(g.name)}</span>
+                  </button>
+                  <button type="button" class="mini-link" data-copy-text="${esc(g.copy)}">複製店名</button>
+                </div>
+                <div style="font-size:12.5px; color:var(--muted); padding-left:24px;">${esc(g.tip)}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="section-kicker">PACKING &amp; MEMO</div>
+          <h2 class="section-title" style="margin-bottom:10px;">行前與自訂備忘</h2>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${state.packing.map((p, i) => `
+              <div class="pack-item" style="${p.done ? 'opacity:0.6;' : ''}">
+                <button type="button" class="done-toggle ${p.done ? 'checked' : ''}" data-pack-toggle="${i}" style="text-align:left;">
+                  <span class="check-circle">✓</span>
+                  <span style="font-size:13.5px; color:${p.done ? 'var(--muted)' : 'var(--ink)'}; ${p.done ? 'text-decoration:line-through;' : ''}">${esc(p.text)}</span>
+                </button>
+                <button type="button" class="del-btn" data-del-pack="${i}" aria-label="刪除">✕</button>
+              </div>`).join('')}
+          </div>
+          <form id="addPackForm" style="display:flex; gap:8px; margin-top:10px;">
+            <input id="packInput" type="text" required class="note-input" placeholder="新增行前項目或備忘..." />
+            <button type="submit" class="action-btn primary" style="flex-shrink:0;">+ 加入</button>
+          </form>
+        </div>`;
+    }
+
+    function renderApp() {
+      renderTabs();
+      const splitEl = document.getElementById('splitView');
+      const checkEl = document.getElementById('checklistView');
+      const gameEl = document.getElementById('gameView');
+
+      splitEl.classList.add('hidden');
+      checkEl.classList.add('hidden');
+      gameEl.classList.add('hidden');
+
+      if (activeTab === 'checklist') {
+        if (cardObserver) cardObserver.disconnect();
+        checkEl.classList.remove('hidden');
+        renderChecklistView();
+        return;
+      }
+
+      if (activeTab === 'game') {
+        if (cardObserver) cardObserver.disconnect();
+        gameEl.classList.remove('hidden');
+        syncGameHud();
+        return;
+      }
+
+      splitEl.classList.remove('hidden');
+      if (activeTab === 'overview') {
+        if (cardObserver) cardObserver.disconnect();
+        renderOverviewCol();
+      } else if (state.days[activeTab]) {
+        const day = state.days[activeTab];
+        if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+        renderDayCol(day);
+      }
+      renderMapPanel(true);
+    }
+
+    /* =========================================================================
+       6. TAXI MODAL & UTILITY DRAWER
+       ========================================================================= */
+    function openTaxiModal(taxiObj, isPhrase = false) {
+      const t = taxiObj || HOTEL_TAXI;
+      document.getElementById('taxiModalKicker').textContent = isPhrase ? 'THAI PHRASE CARD' : 'THAI TAXI CARD';
+      document.getElementById('taxiModalSub').textContent = isPhrase ? t.zh : t.title;
+      document.getElementById('taxiThaiName').textContent = t.thaiName || t.th;
+      document.getElementById('taxiThaiAddr').textContent = isPhrase ? `讀音：${t.yue}` : (t.thaiAddr || '');
+
+      const enBlock = document.getElementById('taxiEnBlock');
+      const btnRow = document.getElementById('taxiBtnRow');
+      if (isPhrase) {
+        enBlock.classList.add('hidden');
+        btnRow.classList.add('hidden');
+      } else {
+        enBlock.classList.remove('hidden');
+        btnRow.classList.remove('hidden');
+        document.getElementById('taxiEnName').textContent = t.title;
+        document.getElementById('taxiEnAddr').textContent = t.enAddr || '';
+        document.getElementById('taxiTransitHint').textContent = t.transit ? `🚆 ${t.transit}` : '';
+        document.getElementById('copyTaxiAddrBtn').dataset.copyAddr = `${t.thaiName} ${t.thaiAddr}`;
+        document.getElementById('taxiGmapBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(t.query || t.title)}`;
+      }
+      document.getElementById('taxiModalBackdrop').classList.remove('hidden');
+    }
+
+    function renderDrawerBody() {
+      document.querySelectorAll('#drawerTabBar [data-drawer-tab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.drawerTab === drawerTab);
+      });
+      const body = document.getElementById('drawerBody');
+
+      if (drawerTab === 'fx') {
+        body.innerHTML = `
+          <div class="info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="section-kicker">THB ⇄ HKD</div>
+              <label class="tnum" style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px;">
+                1 HKD =
+                <input id="fxRateInput" type="number" step="0.05" value="${fxRate.toFixed(2)}" style="width:56px; padding:2px 6px; border:1px solid var(--hairline-strong); border-radius:6px; font-weight:700; color:var(--pine);" />
+                THB
+              </label>
+            </div>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field">
+                <label class="form-label" for="fxThb">泰銖 (THB ฿)</label>
+                <input id="fxThb" type="number" inputmode="decimal" value="250" class="note-input tnum" style="font-size:17px; font-weight:700;" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fxHkd">港幣 (HKD $)</label>
+                <input id="fxHkd" type="number" inputmode="decimal" value="${(250 / fxRate).toFixed(1)}" class="note-input tnum" style="font-size:17px; font-weight:700; color:var(--pine);" />
+              </div>
+            </div>
+            <div class="preset-row">
+              ${[100, 250, 500, 1000, 2000].map(v => `<button type="button" class="ctrl-pill tnum" data-fx-preset="${v}">฿${v.toLocaleString()}</button>`).join('')}
+            </div>
+          </div>`;
+      } else if (drawerTab === 'thai') {
+        body.innerHTML = `
+          <p style="font-size:12.5px; color:var(--muted);">點擊放大全螢幕，直接拎俾咖啡師或店員睇：</p>
+          ${THAI_PHRASES.map((p, i) => `
+            <button type="button" class="phrase-card" data-open-phrase="${i}">
+              <div style="font-size:17px; font-weight:800; color:var(--pine);">${esc(p.th)}</div>
+              <div style="font-size:12px; color:var(--gold); font-weight:600; margin-top:2px;">${esc(p.yue)}</div>
+              <div style="font-size:13px; color:var(--ink); margin-top:2px;">${esc(p.zh)}</div>
+            </button>`).join('')}`;
+      } else if (drawerTab === 'grab') {
+        body.innerHTML = `
+          <div class="info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:15px; color:var(--pine);">Here Hai (เฮียให้)</strong>
+              <button type="button" class="mini-link primary" data-copy-text="Here Hai">複製店名</button>
+            </div>
+            <ul class="tip-bullets" style="margin-top:8px;">
+              <li><strong>Kao Pad Pu (ข้าวผัดปู)</strong> — 招牌蒜香拆肉蟹炒飯</li>
+              <li><strong>Moo Krob Pad Kana</strong> — 脆皮燒肉炒芥蘭</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:15px; color:var(--pine);">Holey Artisan Bakery (Soi 31)</strong>
+              <button type="button" class="mini-link primary" data-copy-text="Holey Artisan Bakery">複製店名</button>
+            </div>
+            <ul class="tip-bullets" style="margin-top:8px;">
+              <li><strong>Sourdough Country Loaf</strong> — 招牌酸種麵包</li>
+              <li><strong>Almond Croissant</strong> — 杏仁牛角包</li>
+            </ul>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="info-card">
+            <div class="section-kicker">JSON BACKUP</div>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">匯出備份碼貼到另一部電話，即可同步備註、進度與買豆紀錄。</p>
+            <button id="exportJsonBtn" type="button" class="action-btn primary" style="width:100%; margin-top:10px;">📋 匯出並複製備份碼</button>
+            <textarea id="restoreJsonInput" rows="4" class="note-input" style="height:auto; padding:10px 12px; margin-top:10px; font-family:monospace; font-size:11.5px;" placeholder="貼上備份碼..."></textarea>
+            <button id="restoreJsonBtn" type="button" class="action-btn" style="width:100%; margin-top:8px;">還原備份</button>
+          </div>`;
+      }
+    }
+
+    /* =========================================================================
+       7. MINI-GAME ENGINE (2s AUTO-DEFLATE + SIDE CHA YEN DRINKING)
+       ========================================================================= */
+    const HIT_QUOTES = [
+      '啪！打完我個嘴仲點飲 Phil Coffee 手沖呀！',
+      '唔好打喇！一陣食唔到 20:00 IODE 㗎！',
+      '腫晒啦！Grab 叫咗 Holey 酸種包都咬唔開呀！',
+      '喂！榮泰魚蛋粉啲湯會辣親我個嘴㗎！',
+      '仲打？！我去 Harudot 買唔到 Nana 豆㗎喇！',
+      'BELL 整完個靚頭，個嘴腫到咁點見人呀！',
+      '救命！Jae Wan 薑汁豆花會由嘴角流晒出嚟呀！',
+      '唔好再拍喇！燒腩仔咁脆我點咬落去呀！',
+      'Mikkeller 杯手工啤飲唔到落肚喇！',
+      'Here Hai 蟹肉炒飯凍晒啦，比條生路行下啦！',
+      'Gallery Drip 手沖好正㗎，打親我個嘴漏晒啦！',
+      'Gedhawa 泰北金麵好辣，我個孖膶腸頂唔順呀！'
+    ];
+
+    const RECOVERY_QUOTES = [
+      '呼…終於消返腫，仲趕得切去食榮泰魚蛋粉！',
+      '呼～個嘴返嚟啦！即刻沖杯手沖壓下驚先！',
+      '終於消腫，可以安心去食 Mookata 喇！'
+    ];
+
+    const CHAYEN_QUOTES = [
+      '咕嚕咕嚕～飲啖凍泰奶即刻消晒腫！',
+      '少甜多冰泰奶最正，個嘴舒服晒，陣間去 IODE 食大餐！',
+      '飲完 Cha Yen 滿血復活，轉頭去 Phil Coffee 買豆！',
+      '冰凍泰奶救我一命，唔好再打我個嘴啦～'
+    ];
+
+    const game = {
+      score: 0, combo: 0, bestCombo: 0, total: 0,
+      swell: 0, muted: false, tilt: 1, lastSlapTime: 0,
+      comboTimer: null, recoverTimer: null, deflateInterval: null,
+      chaYenTimer: null, audioCtx: null
+    };
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(GAME_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          game.bestCombo = Number(p.bestCombo) || 0;
+          game.total = Number(p.total) || 0;
+          game.muted = Boolean(p.muted);
+        }
+      } catch (e) {}
+    }
+
+    function saveGame() {
+      try { localStorage.setItem(GAME_KEY, JSON.stringify({ bestCombo: game.bestCombo, total: game.total, muted: game.muted })); } catch (e) {}
+    }
+
+    function getRank(s) {
+      if (s >= 120) return '曼谷打嘴傳說';
+      if (s >= 70) return '吞武里掌嘴宗師';
+      if (s >= 35) return '孖膶腸製造機';
+      if (s >= 12) return '連打職人';
+      return '手沖新手';
+    }
+
+    function getAudio() {
+      if (game.muted) return null;
+      if (!game.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) game.audioCtx = new AC();
+      }
+      if (game.audioCtx && game.audioCtx.state === 'suspended') game.audioCtx.resume().catch(() => {});
+      return game.audioCtx;
+    }
+
+    function playSlapSfx(combo, milestone) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.045);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1300 + Math.min(combo * 24, 650), now);
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.28, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        src.connect(bp); bp.connect(ng); ng.connect(ctx.destination); src.start(now);
+
+        const osc = ctx.createOscillator(); const og = ctx.createGain();
+        const f = 250 + Math.min(combo * 14, 240);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.85, now + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.88, now + 0.13);
+        og.gain.setValueAtTime(0.16, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(og); og.connect(ctx.destination); osc.start(now); osc.stop(now + 0.145);
+
+        if (milestone) {
+          [587.33, 880].forEach((hz, idx) => {
+            const m = ctx.createOscillator(); const mg = ctx.createGain(); m.type = 'sine';
+            const t = now + idx * 0.075; m.frequency.setValueAtTime(hz, t);
+            mg.gain.setValueAtTime(0.13, t); mg.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            m.connect(mg); mg.connect(ctx.destination); m.start(t); m.stop(t + 0.23);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function playChaYenSfx() {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        // Bubbly sip + cheerful chime
+        [340, 440, 587.33, 880].forEach((hz, idx) => {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = idx < 2 ? 'sine' : 'triangle';
+          const t = now + idx * 0.085;
+          o.frequency.setValueAtTime(hz, t);
+          if (idx < 2) o.frequency.exponentialRampToValueAtTime(hz * 1.35, t + 0.07);
+          g.gain.setValueAtTime(0.12, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function setEyes(id) {
+      ['eyesNormal', 'eyesHappy', 'eyesSurprised', 'eyesWince', 'eyesPout', 'eyesDizzy'].forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.classList.toggle('hidden', k !== id);
+      });
+    }
+
+    function setSpeech(txt) {
+      const b = document.getElementById('gameBubble');
+      document.getElementById('gameSpeech').textContent = txt;
+      b.classList.remove('bubble-pop'); void b.offsetWidth; b.classList.add('bubble-pop');
+    }
+
+    function syncGameHud() {
+      document.getElementById('gameScore').textContent = game.score;
+      document.getElementById('gameBestCombo').textContent = game.bestCombo;
+      document.getElementById('gameTotal').textContent = game.total;
+      document.getElementById('gameRank').textContent = getRank(game.score);
+      document.getElementById('gameMuteBtn').textContent = game.muted ? '🔇' : '🔊';
+      const cEl = document.getElementById('gameCombo');
+      if (game.combo >= 2) { cEl.textContent = `x${game.combo}`; cEl.classList.remove('hidden'); }
+      else cEl.classList.add('hidden');
+    }
+
+    function updateSwellVisuals(hitNow = false) {
+      const s = game.swell;
+      const lips = document.getElementById('gameLipsGroup');
+      const u = document.getElementById('lipUpper');
+      const l = document.getElementById('lipLower');
+      const gloss = document.getElementById('lipGloss');
+      const flush = document.getElementById('gameCheekFlush');
+      const sweat = document.getElementById('gameSweat');
+      const stars = document.getElementById('gameDizzyStars');
+      const tremble = document.getElementById('gameTrembleWrap');
+      const fill = document.getElementById('swellFill');
+      const label = document.getElementById('swellStageText');
+
+      let col = '#9DC33E', scale = 1, stageTxt = '正常 Q 彈', txtCol = 'var(--pine)';
+      if (s >= 75) { col = '#C74C54'; scale = 1.44; stageTxt = '終極香腸嘴！'; txtCol = 'var(--terra)'; }
+      else if (s >= 42) { col = '#D47276'; scale = 1.26; stageTxt = '脹大發熱'; txtCol = 'var(--terra)'; }
+      else if (s >= 15) { col = '#CFA17C'; scale = 1.12; stageTxt = '微紅微腫'; txtCol = 'var(--gold)'; }
+
+      u.setAttribute('fill', col); l.setAttribute('fill', col);
+      gloss.setAttribute('opacity', s >= 40 ? String(Math.min(1, (s - 32) / 50)) : '0');
+      flush.setAttribute('opacity', s >= 20 ? String(Math.min(0.95, (s - 15) / 55)) : '0');
+      sweat.setAttribute('opacity', s >= 32 ? '1' : '0');
+      stars.classList.toggle('hidden', s < 75);
+      tremble.classList.toggle('trembling', s >= 75);
+      fill.style.width = `${Math.round(s)}%`;
+      label.textContent = stageTxt; label.style.color = txtCol;
+
+      if (hitNow) {
+        lips.style.transform = `scale(${(scale * 1.16).toFixed(2)}, ${(scale * 0.78).toFixed(2)}) rotate(${game.tilt * 4}deg)`;
+        setTimeout(() => { lips.style.transform = `scale(${scale.toFixed(2)}, ${(scale * 1.03).toFixed(2)})`; }, 72);
+      } else {
+        lips.style.transform = `scale(${scale.toFixed(2)}, ${scale.toFixed(2)})`;
+      }
+    }
+
+    function spawnTapFx(clientX, clientY, combo) {
+      const stage = document.getElementById('gameStage');
+      const layer = document.getElementById('gameFxLayer');
+      const r = stage.getBoundingClientRect();
+      const x = clientX ? clientX - r.left : r.width / 2;
+      const y = clientY ? clientY - r.top : r.height * 0.52;
+
+      const sp = document.createElement('div');
+      sp.className = 'fx-spark'; sp.style.left = `${x}px`; sp.style.top = `${y}px`;
+      sp.innerHTML = `<svg viewBox="0 0 80 80" width="72" height="72"><polygon points="40,6 47,26 68,18 55,36 75,44 54,50 64,69 44,57 38,76 32,57 12,67 24,49 5,41 25,35 14,16 34,26" fill="#FFFDF9" fill-opacity="0.9" stroke="${combo >= 15 ? '#C74C54' : '#9E5544'}" stroke-width="3.2" stroke-linejoin="round"/></svg>`;
+      layer.appendChild(sp); setTimeout(() => sp.remove(), 360);
+
+      const pop = document.createElement('div');
+      pop.className = 'fx-pop'; pop.style.left = `${x + (Math.random() * 24 - 12)}px`; pop.style.top = `${y - 16}px`;
+      pop.style.fontSize = combo >= 15 ? '21px' : '19px';
+      pop.style.color = combo >= 10 ? '#C74C54' : (combo >= 5 ? '#9E5544' : '#1E3932');
+      pop.textContent = combo % 3 === 0 ? '啪! +1 💥' : '+1';
+      layer.appendChild(pop); setTimeout(() => pop.remove(), 680);
+    }
+
+    /* 2-second idle auto-deflate: step down every 800ms with subtle corner badge */
+    function ensureAutoDeflateLoop() {
+      if (game.deflateInterval) return;
+      game.deflateInterval = setInterval(() => {
+        const badge = document.getElementById('autoDeflateBadge');
+        if (game.swell <= 0) {
+          badge.classList.remove('show');
+          clearInterval(game.deflateInterval);
+          game.deflateInterval = null;
+          return;
+        }
+        if (Date.now() - game.lastSlapTime >= 2000) {
+          badge.classList.add('show');
+          const wasSwollen = game.swell >= 15;
+          game.swell = Math.max(0, game.swell - 25);
+          updateSwellVisuals(false);
+          if (game.swell === 0) {
+            badge.classList.remove('show');
+            setEyes('eyesNormal');
+            if (wasSwollen) setSpeech(RECOVERY_QUOTES[Math.floor(Math.random() * RECOVERY_QUOTES.length)]);
+            clearInterval(game.deflateInterval);
+            game.deflateInterval = null;
+          } else if (game.swell < 42) {
+            setEyes('eyesPout');
+          }
+        } else {
+          badge.classList.remove('show');
+        }
+      }, 800);
+    }
+
+    function onSlap(e) {
+      if (e) e.preventDefault();
+      document.getElementById('autoDeflateBadge').classList.remove('show');
+      game.lastSlapTime = Date.now();
+      game.score += 1; game.total += 1; game.combo += 1;
+      if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+      game.swell = Math.min(100, game.swell + 6.5);
+      game.tilt *= -1;
+      saveGame();
+
+      const milestone = [10, 25, 50, 100, 200].includes(game.score);
+      syncGameHud();
+      const scEl = document.getElementById('gameScore');
+      scEl.classList.remove('score-bump'); void scEl.offsetWidth; scEl.classList.add('score-bump');
+
+      playSlapSfx(game.combo, milestone);
+      spawnTapFx(e ? e.clientX : 0, e ? e.clientY : 0, game.combo);
+
+      const rig = document.getElementById('gameKuchiRig');
+      const hat = document.getElementById('gameHatGroup');
+      rig.style.transform = `translate(${(game.tilt * 8).toFixed(1)}px, 6px) scale(1.07, 0.92) rotate(${(game.tilt * 6.5).toFixed(1)}deg)`;
+      hat.style.transform = `translate(${(-game.tilt * 7).toFixed(1)}px, -9px) rotate(${(-game.tilt * 14).toFixed(1)}deg)`;
+      clearTimeout(game.recoverTimer);
+      game.recoverTimer = setTimeout(() => {
+        rig.style.transform = 'translate(0, 0) scale(1, 1) rotate(0deg)';
+        hat.style.transform = 'translate(0, 0) rotate(0deg)';
+      }, 120);
+
+      if (game.swell >= 75) setEyes(game.combo % 5 === 0 ? 'eyesPout' : 'eyesDizzy');
+      else if (game.swell >= 42) setEyes(game.combo % 4 === 0 ? 'eyesPout' : 'eyesWince');
+      else setEyes('eyesSurprised');
+
+      updateSwellVisuals(true);
+      if (game.combo === 1 || game.combo % 3 === 0 || milestone) {
+        setSpeech(HIT_QUOTES[Math.floor(Math.random() * HIT_QUOTES.length)]);
+      }
+
+      clearTimeout(game.comboTimer);
+      game.comboTimer = setTimeout(() => {
+        game.combo = 0; syncGameHud();
+        if (game.swell >= 42) setEyes('eyesPout');
+      }, 1800);
+
+      ensureAutoDeflateLoop();
+    }
+
+    function drinkChaYen() {
+      playChaYenSfx();
+      document.getElementById('autoDeflateBadge').classList.remove('show');
+      game.swell = 0;
+      game.combo = 0;
+      syncGameHud();
+      updateSwellVisuals(false);
+      setEyes('eyesHappy');
+      setSpeech(CHAYEN_QUOTES[Math.floor(Math.random() * CHAYEN_QUOTES.length)]);
+
+      // Sipping lip pucker + glowing cheeks
+      const lips = document.getElementById('gameLipsGroup');
+      lips.style.transform = 'scale(0.84, 1.08) translateX(6px)';
+      document.getElementById('cheekL').setAttribute('fill', '#F4B852');
+      document.getElementById('cheekR').setAttribute('fill', '#F4B852');
+
+      const cup = document.getElementById('gameChaYenCup');
+      const spk = document.getElementById('gameHappySparkles');
+      cup.classList.remove('hidden', 'chayen-anim'); void cup.offsetWidth; cup.classList.add('chayen-anim');
+      spk.classList.remove('hidden', 'sparkle-anim'); void spk.offsetWidth; spk.classList.add('sparkle-anim');
+
+      clearTimeout(game.chaYenTimer);
+      game.chaYenTimer = setTimeout(() => {
+        cup.classList.add('hidden');
+        spk.classList.add('hidden');
+        lips.style.transform = 'scale(1, 1)';
+        document.getElementById('cheekL').setAttribute('fill', '#EBE049');
+        document.getElementById('cheekR').setAttribute('fill', '#EBE049');
+        if (game.swell === 0) setEyes('eyesNormal');
+      }, 1260);
+    }
+
+    /* =========================================================================
+       8. EVENT DELEGATION & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-tab]');
+      if (tab) {
+        activeTab = tab.dataset.tab;
+        expandedStopId = null;
+        if (state.days[activeTab]) activeStopId = state.days[activeTab].stops[0]?.id || null;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const jump = e.target.closest('[data-jump-day]');
+      if (jump) {
+        activeTab = jump.dataset.jumpDay;
+        activeStopId = jump.dataset.jumpStop;
+        expandedStopId = jump.dataset.jumpStop;
+        scrollGuardUntil = Date.now() + 800;
+        renderApp();
+        setTimeout(() => {
+          document.querySelector(`[data-stop-row="${activeStopId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+        return;
+      }
+
+      const taxiBtn = e.target.closest('[data-open-taxi]');
+      if (taxiBtn) {
+        const [dId, sId] = taxiBtn.dataset.openTaxi.split(':');
+        const stop = state.days[dId]?.stops.find(s => s.id === sId);
+        if (stop) openTaxiModal(stop.taxi, false);
+        return;
+      }
+
+      const modeBtn = e.target.closest('[data-map-mode]');
+      if (modeBtn) {
+        mapMode = modeBtn.dataset.mapMode;
+        syncMapControlsUi();
+        if (mapMode === 'gmap') updateGmapFrame(currentTaxiData, true);
+        return;
+      }
+
+      const cl = e.target.closest('[data-cluster-id]');
+      if (cl && activeTab === 'overview') {
+        const cid = cl.dataset.clusterId;
+        if (activeClusterId === cid) {
+          activeTab = cl.dataset.targetDay;
+          activeStopId = state.days[activeTab].stops[0]?.id || null;
+          expandedStopId = null;
+          renderApp();
+        } else {
+          activeClusterId = cid;
+          renderMapPanel(true);
+          showToast('再按一次進入該區行程');
+        }
+        return;
+      }
+
+      const pin = e.target.closest('[data-pin-id]');
+      if (pin && state.days[activeTab]) {
+        const sid = pin.dataset.pinId;
+        const stop = state.days[activeTab].stops.find(s => s.id === sid);
+        if (stop) {
+          scrollGuardUntil = Date.now() + 750;
+          activeStopId = sid; expandedStopId = sid;
+          renderDayCol(state.days[activeTab]);
+          glideKuchiToStop(stop, true);
+          document.querySelector(`[data-stop-row="${sid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      const chk = e.target.closest('[data-check-stop]');
+      if (chk && state.days[activeTab]) {
+        const stop = state.days[activeTab].stops.find(s => s.id === chk.dataset.checkStop);
+        if (stop) { stop.done = !stop.done; saveTrip(); renderDayCol(state.days[activeTab]); }
+        return;
+      }
+
+      const tog = e.target.closest('[data-toggle-stop]');
+      if (tog && state.days[activeTab]) {
+        const sid = tog.dataset.toggleStop;
+        const stop = state.days[activeTab].stops.find(s => s.id === sid);
+        scrollGuardUntil = Date.now() + 750;
+        expandedStopId = expandedStopId === sid ? null : sid;
+        activeStopId = sid;
+        renderDayCol(state.days[activeTab]);
+        if (stop) glideKuchiToStop(stop, true);
+        return;
+      }
+
+      const delBean = e.target.closest('[data-del-bean]');
+      if (delBean) { state.beanHaul.splice(Number(delBean.dataset.delBean), 1); saveTrip(); renderChecklistView(); return; }
+
+      const gTog = e.target.closest('[data-grab-toggle]');
+      if (gTog) { const i = Number(gTog.dataset.grabToggle); state.grabs[i].done = !state.grabs[i].done; saveTrip(); renderChecklistView(); return; }
+
+      const pTog = e.target.closest('[data-pack-toggle]');
+      if (pTog) { const i = Number(pTog.dataset.packToggle); state.packing[i].done = !state.packing[i].done; saveTrip(); renderChecklistView(); return; }
+
+      const delPack = e.target.closest('[data-del-pack]');
+      if (delPack) { state.packing.splice(Number(delPack.dataset.delPack), 1); saveTrip(); renderChecklistView(); return; }
+
+      const copyBtn = e.target.closest('[data-copy-text]');
+      if (copyBtn) { copyText(copyBtn.dataset.copyText, '已複製，可直接貼上 Grab'); return; }
+
+      const dTab = e.target.closest('[data-drawer-tab]');
+      if (dTab) { drawerTab = dTab.dataset.drawerTab; renderDrawerBody(); return; }
+
+      const fxP = e.target.closest('[data-fx-preset]');
+      if (fxP) {
+        const thb = Number(fxP.dataset.fxPreset);
+        document.getElementById('fxThb').value = thb;
+        document.getElementById('fxHkd').value = (thb / fxRate).toFixed(1);
+        return;
+      }
+
+      const ph = e.target.closest('[data-open-phrase]');
+      if (ph) { const p = THAI_PHRASES[Number(ph.dataset.openPhrase)]; if (p) openTaxiModal(p, true); return; }
+
+      if (e.target.id === 'exportJsonBtn') { copyText(JSON.stringify(state), '已複製備份碼'); return; }
+      if (e.target.id === 'restoreJsonBtn') {
+        try {
+          const parsed = JSON.parse(document.getElementById('restoreJsonInput').value.trim());
+          if (parsed && parsed.days && Array.isArray(parsed.beanHaul)) {
+            state = parsed; saveTrip(); renderApp();
+            document.getElementById('toolsBackdrop').classList.add('hidden');
+            showToast('已還原備份');
+          } else showToast('備份碼格式不正確');
+        } catch (err) { showToast('備份碼格式不正確'); }
+        return;
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'fxThb') {
+        document.getElementById('fxHkd').value = ((parseFloat(e.target.value) || 0) / fxRate).toFixed(1);
+      } else if (e.target.id === 'fxHkd') {
+        document.getElementById('fxThb').value = Math.round((parseFloat(e.target.value) || 0) * fxRate);
+      } else if (e.target.id === 'fxRateInput') {
+        const r = parseFloat(e.target.value);
+        if (r > 0) { fxRate = r; document.getElementById('fxHkd').value = ((parseFloat(document.getElementById('fxThb').value) || 0) / fxRate).toFixed(1); }
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('stop-note-input')) {
+        const d = e.target.dataset.day, i = Number(e.target.dataset.idx);
+        state.days[d].stops[i].note = e.target.value.trim();
+        saveTrip(); showToast('已儲存備註');
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      if (e.target.id === 'addBeanForm') {
+        e.preventDefault();
+        const name = document.getElementById('bfName').value.trim();
+        if (!name) return;
+        state.beanHaul.unshift({
+          id: 'bh-' + Date.now(),
+          roaster: document.getElementById('bfRoaster').value,
+          name,
+          weight: Number(document.getElementById('bfWeight').value) || 200,
+          roastDate: document.getElementById('bfDate').value
+        });
+        saveTrip(); renderChecklistView(); showToast('已記錄豆袋');
+      } else if (e.target.id === 'addPackForm') {
+        e.preventDefault();
+        const txt = document.getElementById('packInput').value.trim();
+        if (!txt) return;
+        state.packing.push({ id: 'p-' + Date.now(), text: txt, done: false });
+        saveTrip(); renderChecklistView(); showToast('已加入備忘');
+      }
+    });
+
+    document.getElementById('hotelTaxiBtn').addEventListener('click', () => openTaxiModal(HOTEL_TAXI, false));
+    document.getElementById('barTaxiBtn').addEventListener('click', () => openTaxiModal(currentTaxiData, false));
+    document.getElementById('closeTaxiModal').addEventListener('click', () => document.getElementById('taxiModalBackdrop').classList.add('hidden'));
+    document.getElementById('taxiModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'taxiModalBackdrop') document.getElementById('taxiModalBackdrop').classList.add('hidden');
+    });
+    document.getElementById('copyTaxiAddrBtn').addEventListener('click', (e) => {
+      copyText(e.currentTarget.dataset.copyAddr || HOTEL_TAXI.thaiName, '已複製泰文地址');
+    });
+
+    document.getElementById('openToolsBtn').addEventListener('click', () => {
+      renderDrawerBody();
+      document.getElementById('toolsBackdrop').classList.remove('hidden');
+    });
+    document.getElementById('closeToolsBtn').addEventListener('click', () => document.getElementById('toolsBackdrop').classList.add('hidden'));
+    document.getElementById('toolsBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'toolsBackdrop') document.getElementById('toolsBackdrop').classList.add('hidden');
+    });
+
+    document.getElementById('sizeToggleBtn').addEventListener('click', () => {
+      mapSize = mapSize === 'standard' ? 'expanded' : (mapSize === 'expanded' ? 'collapsed' : 'standard');
+      syncMapControlsUi();
+    });
+    document.getElementById('expandCollapsedBtn').addEventListener('click', () => { mapSize = 'standard'; syncMapControlsUi(); });
+
+    document.getElementById('resetTripBtn').addEventListener('click', () => {
+      const btn = document.getElementById('resetTripBtn');
+      if (!resetArmed) {
+        resetArmed = true; btn.textContent = '再按一次確認重設'; btn.style.color = 'var(--terra)';
+        setTimeout(() => { resetArmed = false; btn.textContent = '重設預設行程'; btn.style.color = 'var(--muted)'; }, 3000);
+      } else {
+        resetArmed = false; btn.textContent = '重設預設行程'; btn.style.color = 'var(--muted)';
+        state = JSON.parse(JSON.stringify(DEFAULT_TRIP));
+        activeTab = 'overview'; activeStopId = null; expandedStopId = null;
+        saveTrip(); renderApp(); showToast('已重設預設行程');
+      }
+    });
+
+    // Mini-Game Listeners
+    document.getElementById('gameTapArea').addEventListener('pointerdown', onSlap);
+    document.getElementById('chaYenBtn').addEventListener('click', drinkChaYen);
+    document.getElementById('gameMuteBtn').addEventListener('click', () => {
+      game.muted = !game.muted; saveGame(); syncGameHud();
+      showToast(game.muted ? '已靜音' : '已開啟音效');
+    });
+    document.getElementById('gameResetBtn').addEventListener('click', () => {
+      game.score = 0; game.combo = 0; game.swell = 0;
+      document.getElementById('autoDeflateBadge').classList.remove('show');
+      clearTimeout(game.comboTimer); syncGameHud(); updateSwellVisuals(false);
+      setEyes('eyesNormal'); setSpeech('重嚟過！快啲打我個嘴啦！'); showToast('已重設本局分數');
+    });
+
+    window.addEventListener('resize', syncTabsHeightVar);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerMascot').innerHTML = `<svg viewBox="-36 -38 72 72" width="26" height="26">${kuchiTokenSvg()}</svg>`;
+      loadGame();
+      renderApp();
+      syncTabsHeightVar();
+    });
+  </script>
+</body>
+</html>
