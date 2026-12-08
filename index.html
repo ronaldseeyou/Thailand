@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>曼谷聖誕手沖誌 · Dec 22–27, 2026</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — LOW-SATURATION JAPANESE EDITORIAL / VINTAGE TRAVEL ZINE
+       ========================================================================= */
+    :root {
+      --bg-paper: #F6F3EC;
+      --bg-card: #FCFBF8;
+      --bg-pure: #FFFFFF;
+      --bg-parchment: #F5F0E3;
+      --hairline: #E4DDD0;
+      --hairline-strong: #D2C8B4;
+      --pine: #1F3A32;
+      --pine-soft: rgba(31, 58, 50, 0.085);
+      --gold: #A68246;
+      --gold-soft: rgba(166, 130, 70, 0.13);
+      --terra: #9A5B4A;
+      --terra-soft: rgba(154, 91, 74, 0.12);
+      --slate: #345C73;
+      --slate-soft: rgba(52, 92, 115, 0.12);
+      --ink: #202422;
+      --muted: #5F5A50;
+      --tabs-h: 48px;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 2px 10px rgba(31, 58, 50, 0.045);
+      --shadow-float: 0 8px 26px rgba(31, 58, 50, 0.09);
+      --font-sans: "PingFang HK", "Noto Sans TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* iOS Safari Sticky Guard: Never set overflow:hidden on html/body */
+    html {
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.58;
+      font-size: 14.5px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. MINIMAL EDITORIAL HEADER (SINGLE "🏠 回酒店" BUTTON)
+       ========================================================================= */
+    .brand-header {
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mascot {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hotel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--pine);
+      color: var(--bg-card);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .hotel-btn:active { transform: scale(0.96); opacity: 0.9; }
+
+    /* =========================================================================
+       3. STICKY 7-TAB NAVIGATION BAR
+       ========================================================================= */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tabs-fade-wrap { position: relative; }
+    .tabs-fade-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 26px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(246, 243, 236, 0), rgba(246, 243, 236, 0.98));
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 24px 7px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:active { transform: scale(0.96); }
+
+    .tab-btn.active {
+      background: var(--pine);
+      color: var(--bg-card);
+    }
+
+    .tab-btn.game-tab { color: var(--terra); }
+    .tab-btn.game-tab.active {
+      background: var(--terra);
+      color: var(--bg-card);
+    }
+
+    /* =========================================================================
+       4. MAIN LAYOUT & LARGER STICKY MAP (116px BOTTOM CLEARANCE)
+       ========================================================================= */
+    .main-wrap {
+      padding-top: 14px;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    }
+
+    .split-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .map-sticky-col {
+      position: sticky;
+      top: var(--tabs-h);
+      z-index: 40;
+      margin: 0 -16px;
+      padding: 0 16px 8px;
+      background: linear-gradient(180deg, var(--bg-paper) 88%, rgba(246, 243, 236, 0) 100%);
+    }
+
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .map-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--pine);
+      color: var(--bg-card);
+    }
+
+    .ctrl-pill {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      color: var(--pine);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .ctrl-pill:hover { border-color: var(--pine); }
+
+    /* Larger Map Viewport: Mobile 310px / Expanded min(60vh, 450px) / Collapsed 44px */
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: var(--bg-parchment);
+      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .map-card.size-expanded .map-viewport { height: min(60vh, 450px); }
+    .map-card.size-collapsed .map-header,
+    .map-card.size-collapsed .map-viewport { display: none; }
+    .map-card.size-collapsed .map-footer-bar { border-top: none; height: 44px; min-height: 44px; }
+
+    .svg-host {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .svg-host svg { width: 100%; height: 100%; display: block; }
+
+    .gmap-host { width: 100%; height: 100%; background: var(--bg-paper); }
+    .gmap-host iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .map-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      min-height: 44px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg-card);
+      font-size: 12.5px;
+    }
+
+    .status-spot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-weight: 600;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .map-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 29px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .mini-link.primary {
+      background: var(--pine);
+      color: var(--bg-card);
+      border-color: var(--pine);
+    }
+
+    .mini-link.expand-btn {
+      display: none;
+      background: var(--gold-soft);
+      border-color: rgba(166, 130, 70, 0.4);
+      color: #7A5C28;
+    }
+    .map-card.size-collapsed .mini-link.expand-btn { display: inline-flex; }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 28px; }
+      .main-wrap { padding-top: 24px; }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        gap: 28px;
+        align-items: start;
+      }
+      .map-sticky-col {
+        position: sticky;
+        top: calc(var(--tabs-h) + 18px);
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      .map-viewport { height: 440px; }
+      .map-card.size-expanded .map-viewport { height: 540px; }
+    }
+
+    /* 60fps GPU-Accelerated SVG Map Animations */
+    .kuchi-walker {
+      will-change: transform;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    @keyframes kuchiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .kuchi-bob { animation: kuchiBob 2.3s ease-in-out infinite; }
+    .map-pin-group { cursor: pointer; }
+    .map-pin-group .pin-halo {
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .map-pin-group.is-active .pin-halo { opacity: 1; }
+    .map-pin-group .pin-circle { transition: r 0.2s ease, filter 0.15s ease; }
+    .map-pin-group:hover .pin-circle { filter: brightness(0.92); }
+    .ov-callout {
+      will-change: transform;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       5. OVERVIEW & TIMELINE ACCORDION CARDS
+       ========================================================================= */
+    .content-col { min-width: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .overview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .flight-line {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .flight-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.48;
+    }
+
+    .flight-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-soft);
+      color: var(--pine);
+      margin-top: 1px;
+    }
+    .flight-badge.stay { background: var(--gold-soft); color: #7A5C28; }
+
+    /* Confirmed Booking Cards */
+    .confirmed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .confirmed-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .confirmed-jump-card {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(154, 91, 74, 0.4);
+      border-radius: var(--radius-card);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .confirmed-jump-card:hover { border-color: var(--terra); }
+    .confirmed-jump-card:active { transform: scale(0.985); }
+
+    .cj-time { font-size: 11.5px; font-weight: 700; color: var(--terra); }
+    .cj-name { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .cj-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cj-pill {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--terra-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 3 Geographic Wishlist Clusters */
+    .cluster-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .cluster-head {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(31, 58, 50, 0.032);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cluster-title { font-size: 14.5px; font-weight: 700; color: var(--pine); }
+    .cluster-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+    .place-list { display: flex; flex-direction: column; }
+
+    .place-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 0.16s ease;
+    }
+
+    .place-row:last-child { border-bottom: none; }
+    .place-row.is-focused { background: var(--pine-soft); }
+
+    .place-focus-btn {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 2px 0;
+    }
+
+    .place-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+
+    .day-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .day-pill-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--pine-soft);
+      border: 1px solid rgba(31, 58, 50, 0.22);
+      color: var(--pine);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .day-pill-btn:hover { background: var(--pine); color: var(--bg-card); border-color: var(--pine); }
+
+    .unscheduled-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Timeline Accordion Cards */
+    .timeline-list { display: flex; flex-direction: column; }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 17px;
+    }
+
+    .rail-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+      transition: transform 0.18s ease;
+    }
+    .rail-dot.terra { background: var(--terra); }
+    .rail-dot.gold { background: var(--gold); }
+    .rail-dot.open { background: var(--slate); }
+    .timeline-row.is-active .rail-dot { transform: scale(1.12); }
+
+    .rail-line {
+      width: 1.5px;
+      flex: 1;
+      background: var(--hairline-strong);
+      margin-top: 6px;
+    }
+    .timeline-row:last-child .rail-line { display: none; }
+
+    .timeline-content { min-width: 0; padding-bottom: 12px; }
+    .timeline-row:last-child .timeline-content { padding-bottom: 0; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .card.is-confirmed { border-color: rgba(154, 91, 74, 0.45); }
+    .card.is-open-slot { border-style: dashed; border-color: var(--hairline-strong); }
+    .card.is-active {
+      border-color: rgba(31, 58, 50, 0.44);
+      box-shadow: var(--shadow-float);
+    }
+    .card.is-active.is-confirmed { border-color: var(--terra); }
+    .card.is-done { opacity: 0.56; }
+
+    .stop-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stop-main { flex: 1; min-width: 0; }
+
+    .stop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .time-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: 0.02em;
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1.5px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-paper);
+      color: var(--muted);
+    }
+    .cat-badge.confirmed { background: var(--terra-soft); color: var(--terra); }
+    .cat-badge.coffee { background: var(--pine-soft); color: var(--pine); }
+    .cat-badge.grab { background: var(--gold-soft); color: #7A5C28; }
+    .cat-badge.art { background: var(--slate-soft); color: var(--slate); }
+    .cat-badge.warn { background: var(--terra-soft); color: var(--terra); }
+
+    .stop-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .card.is-done .stop-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .stop-summary {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .chevron {
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 2px;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+    }
+    .card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--pine);
+    }
+
+    .accordion-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.is-open .accordion-wrap { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+
+    .stop-body {
+      padding: 13px 16px 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tip-text { font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+
+    .memo-area {
+      width: 100%;
+      min-height: 62px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+      line-height: 1.5;
+    }
+    .memo-area:focus { background: var(--bg-pure); border-color: var(--pine); }
+
+    .stop-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .done-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-checkbox { width: 17px; height: 17px; accent-color: var(--pine); cursor: pointer; }
+
+    .del-custom-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--terra);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .del-custom-btn:hover { background: var(--terra-soft); }
+
+    .nav-full-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+    .nav-full-btn:active { opacity: 0.88; }
+
+    /* Subtle "+ 新增想去地點" Form */
+    .add-stop-wrap { margin-top: 16px; }
+
+    .add-stop-trigger {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-card);
+      border: 1.5px dashed var(--hairline-strong);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(252, 251, 248, 0.55);
+      transition: all 0.15s ease;
+    }
+    .add-stop-trigger:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+      background: var(--bg-card);
+    }
+
+    .add-stop-form {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .add-row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+
+    .form-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .form-input:focus { background: var(--bg-pure); border-color: var(--pine); }
+
+    .form-btns { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-ghost {
+      height: 34px; padding: 0 14px; border-radius: var(--radius-pill);
+      font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--bg-paper);
+    }
+    .btn-solid {
+      height: 34px; padding: 0 16px; border-radius: var(--radius-pill);
+      font-size: 12.5px; font-weight: 700; color: var(--bg-card); background: var(--pine);
+    }
+
+    /* =========================================================================
+       6. CENTERED "🏠 回酒店" MODAL (SMOOTH TRANSITION + NETLIFY CLEARANCE)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(24, 30, 27, 0.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hotel-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      padding: 18px 18px 20px;
+      max-height: 82vh;
+      overflow-y: auto;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-visible .hotel-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thai-box {
+      background: var(--bg-pure);
+      border: 1.5px solid var(--pine);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .thai-name {
+      font-size: clamp(20px, 5.4vw, 25px);
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1.32;
+    }
+
+    .thai-addr {
+      font-size: clamp(14px, 3.7vw, 16.5px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .en-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .modal-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--pine);
+    }
+
+    .modal-btn.primary { background: var(--pine); border-color: var(--pine); color: var(--bg-card); }
+
+    /* =========================================================================
+       7. "🎮 打嘴仔" MINI-GAME (OFFICIAL CLASSIC KUCHIPATCHI WITH CUTE FEET)
+       ========================================================================= */
+    .game-wrap { max-width: 500px; margin: 0 auto; }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .game-hud {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .score-block { display: flex; align-items: baseline; gap: 10px; }
+    .score-num { font-size: 34px; font-weight: 800; color: var(--pine); line-height: 1; display: inline-block; }
+    .total-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .hud-right { display: flex; align-items: center; gap: 6px; }
+
+    .game-stage {
+      position: relative;
+      background: var(--bg-parchment);
+      background-image: radial-gradient(rgba(166, 130, 70, 0.2) 1px, transparent 1px);
+      background-size: 18px 18px;
+      padding: 16px 12px 10px;
+      min-height: 415px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: background-color 0.45s ease;
+    }
+
+    .game-stage.chill-tint { background-color: #EAECE1; }
+
+    .speech-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: var(--bg-pure);
+      border: 2px solid #1E497C;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 92%;
+      line-height: 1.45;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: var(--bg-pure);
+      border-right: 2px solid #1E497C;
+      border-bottom: 2px solid #1E497C;
+    }
+
+    .kuchi-stage-svg-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 365px;
+      aspect-ratio: 340 / 345;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      -webkit-touch-callout: none;
+    }
+
+    #gameKuchiRig {
+      transform-origin: 170px 235px;
+      will-change: transform;
+      transition: transform 0.13s cubic-bezier(0.18, 1.45, 0.36, 1);
+    }
+
+    #gameHatGroup {
+      transform-origin: 170px 66px;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    #gameLipsGroup {
+      transform-origin: 170px 170px;
+      will-change: transform;
+      transition: transform 0.12s cubic-bezier(0.2, 1.7, 0.35, 1);
+    }
+
+    #footL { transform-origin: 125px 270px; transition: transform 0.12s ease-out; }
+    #footR { transform-origin: 215px 270px; transition: transform 0.12s ease-out; }
+    #groundShadow { transform-origin: 170px 312px; transition: transform 0.28s ease, opacity 0.28s ease; }
+
+    @keyframes idleBreath {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.015, 0.985); }
+    }
+    .idle-breath { transform-origin: 170px 298px; animation: idleBreath 3s ease-in-out infinite; }
+
+    @keyframes stageTremble {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 0.8px); }
+      75% { transform: translate(2px, -0.8px); }
+    }
+    .trembling { animation: stageTremble 0.15s linear infinite; }
+
+    @keyframes tiptoeBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-9px) scale(0.98, 1.03); }
+      70% { transform: translateY(-2px) scale(1.02, 0.98); }
+    }
+    .anim-tiptoe { transform-origin: 170px 298px; animation: tiptoeBounce 0.52s ease-in-out 3; }
+
+    @keyframes massageSway {
+      0%, 100% { transform: rotate(0deg) scale(1, 1); }
+      25% { transform: rotate(-5.5deg) scale(1.02, 0.97); }
+      75% { transform: rotate(5.5deg) scale(1.02, 0.97); }
+    }
+    .anim-massage { transform-origin: 170px 285px; animation: massageSway 0.85s ease-in-out 2; }
+
+    @keyframes footWiggleL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg) translateY(-3px); } }
+    @keyframes footWiggleR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg) translateY(-3px); } }
+    .wiggle-l { animation: footWiggleL 0.48s ease-in-out 3; }
+    .wiggle-r { animation: footWiggleR 0.48s ease-in-out 3; animation-delay: 0.22s; }
+
+    @keyframes chillFloat {
+      0%, 100% { transform: translateY(-16px) rotate(-2deg); }
+      50% { transform: translateY(-25px) rotate(2.5deg); }
+    }
+    .anim-chill { transform-origin: 170px 200px; animation: chillFloat 1.55s ease-in-out 1; }
+
+    @keyframes dangleFoot {
+      0%, 100% { transform: rotate(8deg) translateY(3px); }
+      50% { transform: rotate(-10deg) translateY(5px); }
+    }
+    .dangle-l { animation: dangleFoot 0.9s ease-in-out 2; }
+    .dangle-r { animation: dangleFoot 0.9s ease-in-out 2 reverse; }
+
+    @keyframes mangoHop {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35% { transform: translateY(-16px) scale(0.97, 1.04); }
+      70% { transform: translateY(0) scale(1.05, 0.94); }
+    }
+    .anim-mango { transform-origin: 170px 298px; animation: mangoHop 0.46s ease-in-out 3; }
+
+    @keyframes dizzySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .dizzy-l { transform-origin: 120px 120px; animation: dizzySpin 0.85s linear infinite; }
+    .dizzy-r { transform-origin: 220px 120px; animation: dizzySpin 0.85s linear infinite reverse; }
+
+    @keyframes starOrbit {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(12deg); }
+    }
+    .orbit-stars { animation: starOrbit 1.1s ease-in-out infinite; }
+
+    @keyframes propFloatIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+      18% { opacity: 1; transform: translateY(0) scale(1.02); }
+      84% { opacity: 1; transform: translateY(-3px) scale(1); }
+      100% { opacity: 0; transform: translateY(-9px) scale(0.92); }
+    }
+    .prop-anim { animation: propFloatIn 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes hazeDrift {
+      0% { opacity: 0; transform: translateY(14px) scale(0.75); }
+      25% { opacity: 0.78; transform: translateY(-2px) scale(1); }
+      100% { opacity: 0; transform: translateY(-36px) scale(1.35); }
+    }
+    .haze-anim { animation: hazeDrift 1.6s ease-out forwards; }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px 16px 16px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .prop-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--hairline-strong);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--pine);
+      touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .prop-btn:hover { border-color: var(--pine); }
+    .prop-btn:active { transform: scale(0.96); background: var(--pine-soft); }
+
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 25; }
+
+    @keyframes floatPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      24% { opacity: 1; transform: translate(-50%, -95%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -185%) scale(0.92); }
+    }
+    .fx-pop { position: absolute; font-weight: 800; line-height: 1; white-space: nowrap; animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+      60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15) rotate(14deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(22deg); }
+    }
+    .fx-spark { position: absolute; width: 72px; height: 72px; animation: sparkBurst 0.34s ease-out forwards; }
+
+    @keyframes scoreBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .score-bump { animation: scoreBump 0.17s ease-out; }
+
+    @keyframes bubblePop { 0% { transform: translateY(4px) scale(0.94); opacity: 0.6; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .bubble-pop { animation: bubblePop 0.16s ease-out; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(104px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(31, 58, 50, 0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. MINIMAL EDITORIAL HEADER
+       ======================================================================= -->
+  <header class="brand-header">
+    <div class="container">
+      <div class="brand-inner">
+        <div class="brand-left">
+          <div id="headerMascot" class="brand-mascot" aria-hidden="true"></div>
+          <div style="min-width: 0;">
+            <h1 class="brand-title">曼谷聖誕手沖誌</h1>
+            <p class="brand-sub tnum">12.22 晚飛 – 12.27 晚返 · Oakwood Studios (Soi 36)</p>
+          </div>
+        </div>
+        <button id="hotelBtn" type="button" class="hotel-btn">🏠 回酒店</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. STICKY 7-TAB BAR
+       ======================================================================= -->
+  <nav id="tabsBar" class="tabs-bar" aria-label="行程分頁">
+    <div class="container">
+      <div class="tabs-fade-wrap">
+        <div id="tabList" class="tabs-scroll"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       3. MAIN CONTENT
+       ======================================================================= -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- SPLIT VIEW: Overview & D1–D5 -->
+      <div id="splitView" class="split-layout">
+        <aside class="map-sticky-col">
+          <div id="mapCard" class="map-card">
+            <div class="map-header">
+              <div id="mapHeading" class="map-heading">曼谷全區手繪地圖</div>
+              <div class="map-controls">
+                <div class="seg-toggle" role="tablist" aria-label="地圖模式">
+                  <button id="modeSvgBtn" type="button" class="seg-btn active" data-map-mode="svg">手繪</button>
+                  <button id="modeGmapBtn" type="button" class="seg-btn" data-map-mode="gmap">Google</button>
+                </div>
+                <button id="expandToggleBtn" type="button" class="ctrl-pill">放大</button>
+                <button id="collapseBtn" type="button" class="ctrl-pill">收起</button>
+              </div>
+            </div>
+
+            <div class="map-viewport">
+              <div id="svgHost" class="svg-host"></div>
+              <div id="gmapHost" class="gmap-host hidden">
+                <iframe
+                  id="gmapIframe"
+                  title="Google 地圖實時定位"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  data-src=""
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="map-footer-bar">
+              <div class="status-spot">
+                <span class="status-dot"></span>
+                <span id="statusLabel">Oakwood Studios Soi 36</span>
+              </div>
+              <div class="map-quick-links">
+                <button id="expandCollapsedBtn" type="button" class="mini-link expand-btn">展開地圖</button>
+                <a id="barNavLink" href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="mini-link primary">導航 ↗</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section id="contentCol" class="content-col"></section>
+      </div>
+
+      <!-- MINI-GAME VIEW: 🎮 打嘴仔 -->
+      <section id="gameView" class="game-wrap hidden">
+        <div class="game-card">
+          <div class="game-hud">
+            <div class="score-block">
+              <span id="gameScore" class="score-num tnum">0</span>
+              <span class="total-label tnum">累計 <strong id="gameTotal" style="color:var(--pine);">0</strong> 下</span>
+            </div>
+            <div class="hud-right">
+              <button id="gameMuteBtn" type="button" class="ctrl-pill" aria-label="開關音效">🔊</button>
+              <button id="gameResetBtn" type="button" class="ctrl-pill">重設本局</button>
+            </div>
+          </div>
+
+          <div id="gameStage" class="game-stage">
+            <div class="speech-wrap">
+              <div id="gameBubble" class="speech-bubble">
+                <span id="gameSpeech">快啲打我個嘴啦！一陣仲要去飲手沖㗎！</span>
+              </div>
+            </div>
+
+            <div id="gameTapArea" class="kuchi-stage-svg-box" role="button" tabindex="0" aria-label="拍打 Kuchipatchi 嘴唇">
+              <svg id="gameKuchiSvg" viewBox="0 0 340 345" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <ellipse id="groundShadow" cx="170" cy="316" rx="92" ry="14" fill="#1E497C" fill-opacity="0.16" />
+                <g id="gameKuchiRig">
+                  <g id="gameMotionWrap" class="idle-breath">
+                    <g id="gameTrembleWrap">
+                      <!-- Stubby Rounded Lime-Green Feet -->
+                      <g id="footL">
+                        <path d="M 100 264 C 95 292, 106 312, 128 312 C 150 312, 158 294, 154 264 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+                      </g>
+                      <g id="footR">
+                        <path d="M 186 264 C 182 294, 190 312, 212 312 C 234 312, 245 292, 240 264 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+                      </g>
+                      <!-- Side Arms -->
+                      <path d="M 74 176 C 32 184, 30 226, 66 232 C 80 234, 83 214, 79 196"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M 266 176 C 308 184, 310 226, 274 232 C 260 234, 257 214, 261 196"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                      <!-- Pear Body -->
+                      <path d="M 170 60 C 234 60, 266 102, 266 156 C 266 188, 278 220, 264 250 C 248 276, 212 280, 170 280 C 128 280, 92 276, 76 250 C 62 220, 74 188, 74 156 C 74 102, 106 60, 170 60 Z"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11.5" stroke-linejoin="round" />
+                      <!-- Warm Yellow Cheeks -->
+                      <circle id="cheekL" cx="101" cy="176" r="24" fill="#EFE035" />
+                      <circle id="cheekR" cx="239" cy="176" r="24" fill="#EFE035" />
+                      <g id="gameCheekFlush" opacity="0" stroke="#C7545B" stroke-width="3.4" stroke-linecap="round">
+                        <line x1="88" y1="181" x2="94" y2="171" /><line x1="97" y1="181" x2="103" y2="171" /><line x1="106" y1="181" x2="112" y2="171" />
+                        <line x1="226" y1="181" x2="232" y2="171" /><line x1="235" y1="181" x2="241" y2="171" /><line x1="244" y1="181" x2="250" y2="171" />
+                      </g>
+                      <!-- Terracotta Christmas Hat -->
+                      <g id="gameHatGroup">
+                        <g transform="translate(170, 52) rotate(-7)">
+                          <path d="M -46 13 C -30 -32, 24 -44, 58 -10 L 67 9 C 30 2, -11 5, -46 13 Z"
+                            fill="#9A5B4A" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                          <rect x="-52" y="3" width="104" height="21" rx="10.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                          <circle cx="71" cy="2" r="14" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                        </g>
+                      </g>
+                      <!-- 12 Expressions -->
+                      <g id="eyesNormal"><circle cx="120" cy="120" r="12.5" fill="#1E497C" /><circle cx="220" cy="120" r="12.5" fill="#1E497C" /></g>
+                      <g id="eyesBlink" class="hidden" fill="none" stroke="#1E497C" stroke-width="8" stroke-linecap="round">
+                        <line x1="106" y1="120" x2="134" y2="120" /><line x1="206" y1="120" x2="234" y2="120" />
+                      </g>
+                      <g id="eyesSurprised" class="hidden">
+                        <circle cx="120" cy="120" r="16.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="7" /><circle cx="121" cy="120" r="5.5" fill="#1E497C" />
+                        <circle cx="220" cy="120" r="16.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="7" /><circle cx="219" cy="120" r="5.5" fill="#1E497C" />
+                      </g>
+                      <g id="eyesWince" class="hidden" fill="none" stroke="#1E497C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="104,109 130,120 104,131" /><polyline points="236,109 210,120 236,131" />
+                      </g>
+                      <g id="eyesTeary" class="hidden">
+                        <circle cx="120" cy="120" r="14.5" fill="#1E497C" /><circle cx="115" cy="115" r="5" fill="#FFFDF9" />
+                        <circle cx="125" cy="125" r="2.6" fill="#A9D3DE" /><path d="M 109 132 Q 120 144 131 132" fill="#A9D3DE" />
+                        <circle cx="220" cy="120" r="14.5" fill="#1E497C" /><circle cx="215" cy="115" r="5" fill="#FFFDF9" />
+                        <circle cx="225" cy="125" r="2.6" fill="#A9D3DE" /><path d="M 209 132 Q 220 144 231 132" fill="#A9D3DE" />
+                      </g>
+                      <g id="eyesWorried" class="hidden">
+                        <line x1="104" y1="106" x2="132" y2="96" stroke="#1E497C" stroke-width="7.5" stroke-linecap="round" />
+                        <line x1="236" y1="106" x2="208" y2="96" stroke="#1E497C" stroke-width="7.5" stroke-linecap="round" />
+                        <circle cx="120" cy="122" r="11" fill="#1E497C" /><circle cx="220" cy="122" r="11" fill="#1E497C" />
+                      </g>
+                      <g id="eyesPout" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <line x1="102" y1="100" x2="130" y2="108" /><line x1="104" y1="122" x2="132" y2="122" />
+                        <line x1="238" y1="100" x2="210" y2="108" /><line x1="208" y1="122" x2="236" y2="122" />
+                      </g>
+                      <g id="eyesDizzy" class="hidden" fill="none" stroke="#1E497C" stroke-width="5.5" stroke-linecap="round">
+                        <g class="dizzy-l"><path d="M 120 120 m 0 -2 a 4.5 4.5 0 1 1 -4.5 4.5 a 9 9 0 1 1 9 -9 a 13 13 0 1 1 -13 13" /></g>
+                        <g class="dizzy-r"><path d="M 220 120 m 0 -2 a 4.5 4.5 0 1 1 -4.5 4.5 a 9 9 0 1 1 9 -9 a 13 13 0 1 1 -13 13" /></g>
+                      </g>
+                      <g id="eyesHappy" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 126 Q 120 106 136 126" /><path d="M 204 126 Q 220 106 236 126" />
+                      </g>
+                      <g id="eyesBliss" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 114 Q 120 132 136 114" /><path d="M 204 114 Q 220 132 236 114" />
+                      </g>
+                      <g id="eyesChill" class="hidden">
+                        <ellipse cx="120" cy="124" rx="14.5" ry="10.5" fill="#F2C8C8" stroke="#1E497C" stroke-width="5.5" />
+                        <ellipse cx="220" cy="124" rx="14.5" ry="10.5" fill="#F2C8C8" stroke="#1E497C" stroke-width="5.5" />
+                        <circle cx="120" cy="127" r="4.5" fill="#1E497C" /><circle cx="220" cy="127" r="4.5" fill="#1E497C" />
+                        <path d="M 102 117 L 138 120" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" />
+                        <path d="M 202 120 L 238 117" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" />
+                      </g>
+                      <g id="eyesStarry" class="hidden">
+                        <polygon points="120,104 125,115 137,116 128,124 130,136 120,130 110,136 112,124 103,116 115,115" fill="#EFE035" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                        <polygon points="220,104 225,115 237,116 228,124 230,136 220,130 210,136 212,124 203,116 215,115" fill="#EFE035" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                      </g>
+                      <!-- Dizzy Stars & Sweat -->
+                      <g id="gameDizzyStars" class="hidden orbit-stars">
+                        <polygon points="68,68 72,77 82,78 74,84 76,94 68,89 60,94 62,84 54,78 64,77" fill="#EFE035" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="272,72 276,80 285,81 278,86 280,95 272,90 264,95 266,86 259,81 268,80" fill="#EFE035" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                      </g>
+                      <g id="gameSweat" opacity="0">
+                        <path d="M 275 104 C 284 117, 286 126, 276 128 C 266 130, 266 118, 275 104 Z" fill="#A3C6C9" stroke="#1E497C" stroke-width="3.8" />
+                      </g>
+                      <!-- Double Lips -->
+                      <g id="gameLipsGroup">
+                        <rect id="lipUpper" x="118" y="136" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                        <rect id="lipLower" x="118" y="167" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                        <g id="lipGloss" opacity="0">
+                          <path d="M 138 147 Q 160 142 182 147" fill="none" stroke="#FFFDF9" stroke-width="4.8" stroke-linecap="round" opacity="0.72" />
+                          <path d="M 140 178 Q 162 173 184 178" fill="none" stroke="#FFFDF9" stroke-width="4.8" stroke-linecap="round" opacity="0.65" />
+                        </g>
+                      </g>
+                      <!-- 4 Prop Overlays -->
+                      <g id="propChaYen" class="hidden">
+                        <path d="M 196 168 L 244 198" stroke="#2D7A4D" stroke-width="8" stroke-linecap="round" />
+                        <g transform="translate(224, 184) rotate(-8)">
+                          <path d="M 6 16 C 6 2, 54 2, 54 16 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#1E497C" stroke-width="3.5" />
+                          <polygon points="8,16 52,16 46,72 14,72" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                          <polygon points="10.5,26 49.5,26 44.5,70 15.5,70" fill="#D9722E" />
+                          <rect x="10.5" y="21" width="39" height="7" rx="3.5" fill="#F4E3C1" />
+                        </g>
+                        <polygon points="62,102 65,110 73,111 67,116 68,124 62,120 56,124 57,116 51,111 59,110" fill="#EFE035" stroke="#1E497C" stroke-width="2" />
+                        <polygon points="278,108 281,114 287,115 282,119 283,125 278,122 273,125 274,119 269,115 275,114" fill="#EFE035" stroke="#1E497C" stroke-width="2" />
+                      </g>
+                      <g id="propMassage" class="hidden">
+                        <path d="M 52 150 Q 42 130 54 112 Q 64 96 52 80" fill="none" stroke="#D99B78" stroke-width="5" stroke-linecap="round" opacity="0.88" />
+                        <path d="M 288 150 Q 298 130 286 112 Q 276 96 288 80" fill="none" stroke="#D99B78" stroke-width="5" stroke-linecap="round" opacity="0.88" />
+                        <g transform="translate(262, 224)">
+                          <path d="M 0 12 C -14 4, -14 -10, 0 -18 C 14 -10, 14 4, 0 12 Z" fill="#E9B8B0" stroke="#1E497C" stroke-width="3" />
+                          <path d="M -2 12 C -22 10, -28 -2, -16 -12 C -8 -6, -4 4, -2 12 Z" fill="#F4D3CB" stroke="#1E497C" stroke-width="3" />
+                          <path d="M 2 12 C 22 10, 28 -2, 16 -12 C 8 -6, 4 4, 2 12 Z" fill="#F4D3CB" stroke="#1E497C" stroke-width="3" />
+                          <ellipse cx="0" cy="14" rx="22" ry="5" fill="#7CA06B" stroke="#1E497C" stroke-width="2.5" />
+                        </g>
+                        <text x="64" y="96" font-size="22" fill="#9A5B4A">♪</text>
+                        <text x="252" y="92" font-size="20" fill="#A68246">♫</text>
+                      </g>
+                      <g id="propChill" class="hidden">
+                        <g class="haze-anim">
+                          <path d="M 78 68 C 72 56, 86 46, 98 52 C 106 42, 126 46, 126 58 C 136 62, 132 76, 118 76 L 84 76 C 74 76, 72 70, 78 68 Z" fill="#B8C9B5" fill-opacity="0.72" stroke="#6E876C" stroke-width="2.5" />
+                          <path d="M 206 56 C 200 44, 216 34, 230 40 C 240 30, 260 36, 258 48 C 268 52, 264 66, 250 66 L 214 66 C 204 66, 200 60, 206 56 Z" fill="#B8C9B5" fill-opacity="0.68" stroke="#6E876C" stroke-width="2.5" />
+                          <circle cx="80" cy="116" r="6" fill="#B8C9B5" opacity="0.75" /><circle cx="268" cy="104" r="7" fill="#B8C9B5" opacity="0.75" />
+                        </g>
+                        <g transform="translate(262, 204) rotate(12)">
+                          <path d="M 0 26 C -20 16, -22 -6, 0 -22 C 22 -6, 20 16, 0 26 Z" fill="#5D8C5B" stroke="#1E497C" stroke-width="3.8" stroke-linejoin="round" />
+                          <path d="M 0 32 L 0 -14 M 0 8 L -10 -1 M 0 8 L 10 -1" stroke="#1E497C" stroke-width="3.2" stroke-linecap="round" />
+                        </g>
+                      </g>
+                      <g id="propMango" class="hidden">
+                        <g transform="translate(188, 206)">
+                          <ellipse cx="52" cy="44" rx="54" ry="22" fill="#FFFDF9" stroke="#1E497C" stroke-width="4.2" />
+                          <ellipse cx="32" cy="36" rx="24" ry="15" fill="#F6F0DF" stroke="#1E497C" stroke-width="3.4" />
+                          <path d="M 18 32 Q 32 25 46 32" fill="none" stroke="#FFFDF9" stroke-width="4.2" stroke-linecap="round" />
+                          <path d="M 46 34 C 54 14, 86 16, 90 36 C 84 48, 56 48, 46 34 Z" fill="#F2B830" stroke="#1E497C" stroke-width="3.6" />
+                          <path d="M 56 26 L 80 34 M 64 22 L 74 40" stroke="#D98E14" stroke-width="2.5" stroke-linecap="round" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div id="gameFxLayer" class="fx-layer"></div>
+          </div>
+
+          <div class="prop-grid">
+            <button type="button" class="prop-btn" data-prop="chayen">🧋 飲泰奶</button>
+            <button type="button" class="prop-btn" data-prop="massage">💆 揼骨</button>
+            <button type="button" class="prop-btn" data-prop="chill">🌿 隊草</button>
+            <button type="button" class="prop-btn" data-prop="mango">🥭 芒果糯米飯</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       CENTERED "🏠 回酒店" MODAL
+       ======================================================================= -->
+  <div id="hotelModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="回酒店地址卡">
+    <div class="hotel-modal">
+      <div class="modal-head">
+        <div>
+          <div class="section-kicker">HOTEL ADDRESS</div>
+          <div style="font-size:14px; font-weight:700; color:var(--pine);">直接出示給司機睇</div>
+        </div>
+        <button id="closeHotelModal" type="button" class="modal-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="thai-box">
+        <div class="thai-name">โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36)</div>
+        <div class="thai-addr">28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</div>
+      </div>
+      <div class="en-box">
+        <div style="font-weight:700; color:var(--ink);">Oakwood Studios Sukhumvit Bangkok</div>
+        <div style="color:var(--muted); margin-top:2px;">28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110</div>
+        <div style="color:var(--pine); font-weight:600; margin-top:5px;">BTS Thong Lo (ทองหล่อ) 2 號出口行 5 分鐘</div>
+      </div>
+      <div class="modal-btn-grid">
+        <button id="copyHotelBtn" type="button" class="modal-btn">複製泰文地址</button>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="modal-btn primary">Google Maps 導航 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. ITINERARY DATA & GEOGRAPHIC WISHLIST (760x480 COORDINATES)
+       ========================================================================= */
+    const STORAGE_KEY = 'bkk_xmas_zine_v9';
+    const GAME_KEY = 'bkk_kuchi_slap_v5';
+
+    const TABS = [
+      { id: 'overview', label: '總覽' },
+      { id: 'day1', label: 'D1 12/23' },
+      { id: 'day2', label: 'D2 12/24' },
+      { id: 'day3', label: 'D3 12/25' },
+      { id: 'day4', label: 'D4 12/26' },
+      { id: 'day5', label: 'D5 12/27' },
+      { id: 'game', label: '🎮 打嘴仔' }
+    ];
+
+    const OVERVIEW_CLUSTERS = [
+      {
+        id: 'reg-sukhumvit',
+        title: 'Sukhumvit 核心區（酒店周邊）',
+        sub: 'Phrom Phong – Thong Lo – Ekkamai',
+        color: '#1F3A32',
+        places: [
+          { name: 'Oakwood Studios Soi 36', short: 'Oakwood 駐點', tag: '駐點', day: null, query: 'Oakwood Studios Sukhumvit Bangkok', x: 590, y: 316 },
+          { name: 'Here Hai', short: 'Here Hai', tag: 'Grab · D1 朝早', day: 'day1', query: 'Here Hai Ekkamai Bangkok', x: 690, y: 294 },
+          { name: 'Makkha Health & Spa', short: 'Makkha Spa', tag: '未訂', day: 'day1', query: 'Makkha Health and Spa Sukhumvit 24 Bangkok', x: 526, y: 318 },
+          { name: 'Emsphere', short: 'Emsphere', tag: 'D1 晚', day: 'day1', query: 'Emsphere Bangkok', x: 506, y: 278 },
+          { name: 'BELL otonagami salon', short: 'BELL 整頭 ★', tag: '已訂', day: 'day2', confirmed: true, query: 'BELL otonagami salon Bangkok', x: 548, y: 230 },
+          { name: 'IODE', short: 'IODE 晚餐 ★', tag: '已訂', day: 'day3', confirmed: true, query: 'IODE Sukhumvit 38 Bangkok', x: 622, y: 332 },
+          { name: 'Holey Artisan Bakery', short: 'Holey 酸種', tag: 'Grab 酸種', day: null, query: 'Holey Artisan Bakery Sukhumvit 31 Bangkok', x: 500, y: 234 },
+          { name: '榮泰魚蛋粉 (Soi 26)', short: '榮泰魚蛋粉', tag: '早餐', day: null, query: 'Rung Reung Pork Noodle Sukhumvit 26 Bangkok', x: 556, y: 326 },
+          { name: 'Phil Coffee Company (Soi 61)', short: 'Phil Coffee', tag: '買豆', day: null, query: 'Phil Coffee Company Sukhumvit 61 Bangkok', x: 662, y: 256 },
+          { name: 'Roots Coffee (The Commons)', short: 'Roots Coffee', tag: '手沖', day: null, query: 'Roots at theCOMMONS Thonglor Bangkok', x: 608, y: 214 },
+          { name: 'Mikkeller Bar Bangkok (Ekkamai 10)', short: 'Mikkeller', tag: '手工啤', day: null, query: 'Mikkeller Bangkok Ekkamai 10', x: 704, y: 244 }
+        ]
+      },
+      {
+        id: 'reg-central',
+        title: 'Siam – Chit Lom – Asok',
+        sub: 'BTS 淺綠線直達 · 買豆掃手信',
+        color: '#A68246',
+        places: [
+          { name: 'Thong Smith 和牛船麵', short: 'Thong Smith', tag: '船麵', day: null, query: 'Thong Smith CentralWorld Bangkok', x: 392, y: 186 },
+          { name: 'Big C Ratchadamri 椰子糖 (กะละแมรามัญ · 100 THB)', short: 'Big C 椰子糖', tag: '手信', day: null, query: 'Big C Supercenter Ratchadamri Bangkok', x: 416, y: 158 },
+          { name: 'Rise Coffee (Phloen Chit)', short: 'Rise Coffee', tag: '買豆', day: null, query: 'Rise Coffee Mahatun Plaza Bangkok', x: 452, y: 196 },
+          { name: 'Gallery Drip Coffee (BACC)', short: 'Gallery Drip', tag: '泰北豆', day: null, query: 'Gallery Drip Coffee BACC Bangkok', x: 348, y: 174 },
+          { name: 'Fika & Co. (Singha Complex)', short: 'Fika & Co.', tag: '買豆', day: null, query: 'Fika & Co. Coffee Roasters Singha Complex Bangkok', x: 492, y: 172 }
+        ]
+      },
+      {
+        id: 'reg-west',
+        title: '吞武里 – 舊城西線',
+        sub: 'MRT 藍線過河 · 咖啡、美術館與老街',
+        color: '#345C73',
+        places: [
+          { name: 'Harudot Thonburi (Nana Coffee 買豆)', short: 'Harudot 買豆', tag: '買豆', day: null, query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok', x: 96, y: 186 },
+          { name: 'Bangkok Kunsthalle 美術館', short: 'Kunsthalle', tag: '美術館', day: null, query: 'Bangkok Kunsthalle Bangkok', x: 282, y: 234 },
+          { name: '桌金 / 朱拉隆功海鮮', short: '桌金 / 海鮮', tag: '晚餐', day: null, query: 'Som Som Seafood Banthat Thong Bangkok', x: 326, y: 222 },
+          { name: 'Jae Wan 甜品', short: 'Jae Wan 甜品', tag: '宵夜', day: null, query: 'Jae Wan Banthat Thong Bangkok', x: 334, y: 252 }
+        ]
+      }
+    ];
+
+    const DEFAULT_TRIP = {
+      days: {
+        day1: {
+          id: 'day1', code: 'D1 · 12/23 (三)', title: '抵埗休整 · Phrom Phong',
+          mapHeading: 'Day 1 · Phrom Phong – Thong Lo',
+          stops: [
+            {
+              id: 'd1-1', time: '10:00', tag: 'Grab 外賣 · 只叫今次', confirmed: false, openSlot: false, done: false,
+              title: 'Here Hai', short: 'Here Hai 外賣',
+              summary: '凌晨抵埗瞓醒喺酒店叫蟹肉炒飯做 Brunch',
+              tip: '10:00 一開門即喺房用 Grab 落單最快送到，必點招牌蒜香蟹肉炒飯（Kao Pad Pu）同脆皮燒肉炒芥蘭。',
+              query: 'Here Hai Ekkamai Bangkok', x: 604, y: 158, lp: 'left', memo: ''
+            },
+            {
+              id: 'd1-2', time: '14:30', tag: '未預約', confirmed: false, openSlot: false, done: false,
+              title: 'Makkha Health & Spa（建議 Sukhumvit 24 店）', short: 'Makkha Spa',
+              summary: '落機後放鬆揼骨，近 BTS Phrom Phong',
+              tip: '聖誕週熱門時段好快滿，建議盡快訂位；Sukhumvit 24 分店做完行過去 Emsphere 只係 5 分鐘。',
+              query: 'Makkha Health and Spa Sukhumvit 24 Bangkok', x: 300, y: 344, lp: 'bottom', memo: ''
+            },
+            {
+              id: 'd1-3', time: '18:30', tag: '逛食', confirmed: false, openSlot: false, done: false,
+              title: 'Emsphere', short: 'Emsphere',
+              summary: '做完 Spa 行 5 分鐘過去行街食晚餐（順便睇下過唔過對面 EmQuartier 食 Thong Smith）',
+              tip: '地下美食層選擇多又有聖誕氣氛；想食和牛船麵直接行天橋過對面 EmQuartier 就有 Thong Smith。',
+              query: 'Emsphere Bangkok', x: 184, y: 192, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day2: {
+          id: 'day2', code: 'D2 · 12/24 (四)', title: '平安夜 · 整頭與自由留白',
+          mapHeading: 'Day 2 · Phrom Phong 北／南側',
+          stops: [
+            {
+              id: 'd2-1', time: '10:00', tag: '已確認 ★', confirmed: true, openSlot: false, done: false,
+              title: 'BELL otonagami salon（Sukhumvit Soi 39）', short: 'BELL 整頭 ★',
+              summary: '已確認預約整頭；朝早夠時間可先去 Soi 26 食榮泰',
+              tip: '喺 Phrom Phong 北側，建議 09:45 到；如果想食埋 Soi 26 榮泰魚蛋粉，08:15 左右出發最鬆動。',
+              query: 'BELL otonagami salon Bangkok', x: 344, y: 136, lp: 'right', memo: ''
+            },
+            {
+              id: 'd2-2', time: '午後 – 晚', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由安排（未定）', short: '自由留白',
+              summary: '平安夜留喺 Phrom Phong / Thong Lo 區避塞車，候選：Gedhawa 泰北菜、Roots Coffee',
+              tip: 'Soi 35 嘅 Gedhawa 泰北菜整完頭行過去好近；下午可以去 The Commons Thonglor 嘆杯 Roots Coffee。',
+              query: 'Roots at theCOMMONS Thonglor Bangkok', x: 564, y: 162, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day3: {
+          id: 'day3', code: 'D3 · 12/25 (五)', title: '聖誕節 · Thong Lo – Ekkamai',
+          mapHeading: 'Day 3 · Thong Lo – Ekkamai',
+          stops: [
+            {
+              id: 'd3-1', time: '日間', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由安排（未定）', short: '日間候選',
+              summary: '候選：Holey Grab 酸種早餐、Soi 61 Phil Coffee 買豆、傍晚去 Mikkeller 飲手工啤',
+              tip: '全部集中喺 Ekkamai – Thong Lo 同一區，朝早叫份 Holey 酸種，下晝行去 Soi 61 買豆再飲手工啤最順路。',
+              query: 'Phil Coffee Company Sukhumvit 61 Bangkok', x: 536, y: 158, lp: 'top', memo: ''
+            },
+            {
+              id: 'd3-2', time: '20:00', tag: '已確認 ★', confirmed: true, openSlot: false, done: false,
+              title: 'IODE（Sukhumvit Soi 38）', short: 'IODE 晚餐 ★',
+              summary: '酒店隔離巷慢行 3–5 分鐘直達，完全唔怕聖誕夜塞車',
+              tip: '由 Oakwood Soi 36 行過去幾分鐘就到，唔使搭車，飲完酒行返酒店亦好輕鬆。',
+              query: 'IODE Sukhumvit 38 Bangkok', x: 332, y: 356, lp: 'right', memo: ''
+            }
+          ]
+        },
+        day4: {
+          id: 'day4', code: 'D4 · 12/26 (六)', title: '留白日 · 河西與舊城候選',
+          mapHeading: 'Day 4 · 吞武里 × 舊城西線',
+          stops: [
+            {
+              id: 'd4-1', time: '全日', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '河西與舊城留白日（未定）', short: '河西／舊城線',
+              summary: '建議預留畀河西／舊城線：Harudot Thonburi (Nana Coffee 買豆)、Bangkok Kunsthalle、舊城搵食或 Jae Wan',
+              tip: '搭 MRT 藍線過河到 Fai Chai 轉短程車去 Harudot 買豆，回程順路落 Wat Mangkon / Hua Lamphong 行 Kunsthalle 同搵食。',
+              query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok', x: 132, y: 196, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day5: {
+          id: 'day5', code: 'D5 · 12/27 (日)', title: '自由掃貨 ＋ 晚機返港',
+          mapHeading: 'Day 5 · Siam – Chit Lom → BKK',
+          stops: [
+            {
+              id: 'd5-1', time: '日間', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由掃貨／補漏（未定）', short: 'Siam 掃貨',
+              summary: '候選：Big C 掃 กะละแมรามัญ 椰子糖 (100 THB)、Thong Smith、Rise / Gallery Drip 補豆',
+              tip: '手工椰子糖臨走前喺 Big C Ratchadamri 買最新鮮；Rise Coffee 同 Gallery Drip 貼住 BTS 站出口，補豆好快手。',
+              query: 'Big C Supercenter Ratchadamri Bangkok', x: 356, y: 170, lp: 'right', memo: ''
+            },
+            {
+              id: 'd5-2', time: '傍晚', tag: '返港', confirmed: false, openSlot: false, done: false,
+              title: '返酒店拎行李 → BKK 機場', short: '前往 BKK 機場',
+              summary: '晚機返港，週日傍晚記得預鬆 30–45 分鐘車程',
+              tip: '週日傍晚高速公路較易塞車，預留充足時間出機場最穩陣。',
+              query: 'Suvarnabhumi Airport Bangkok', x: 636, y: 118, lp: 'bottom', memo: ''
+            }
+          ]
+        }
+      }
+    };
+
+    /* Smart Hydration: keep user memos, done state & custom stops while applying upgraded coordinates/copy */
+    function loadTrip() {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_TRIP));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fresh;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.days) return fresh;
+
+        Object.keys(fresh.days).forEach(dayId => {
+          const sDay = saved.days[dayId];
+          if (!sDay || !Array.isArray(sDay.stops)) return;
+          const savedMap = new Map(sDay.stops.map(st => [st.id, st]));
+          fresh.days[dayId].stops.forEach(st => {
+            const old = savedMap.get(st.id);
+            if (old) {
+              st.done = Boolean(old.done);
+              st.memo = typeof old.memo === 'string' ? old.memo : '';
+            }
+          });
+          sDay.stops.filter(st => st.custom).forEach(cst => {
+            fresh.days[dayId].stops.push(cst);
+          });
+        });
+      } catch (e) {}
+      return fresh;
+    }
+
+    let state = loadTrip();
+    let activeTab = 'overview';
+    let mapMode = 'svg';
+    let mapSize = 'standard'; // 'standard' | 'expanded' | 'collapsed'
+    let activeStopId = null;
+    let expandedStopId = null;
+    let addingDayId = null;
+    let focusedOverviewPlace = OVERVIEW_CLUSTERS[0].places[0];
+    let currentMapQuery = 'Oakwood Studios Sukhumvit Bangkok';
+    let renderedMapKey = '';
+    let scrollGuardUntil = 0;
+    let cardObserver = null;
+
+    function saveTrip() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 1900);
+    }
+
+    function copyText(text, successMsg = '已複製') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請長按手動複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncTabsHeightVar() {
+      const bar = document.getElementById('tabsBar');
+      if (bar) {
+        document.documentElement.style.setProperty('--tabs-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+      }
+    }
+
+    /* =========================================================================
+       2. OFFICIAL CLASSIC KUCHIPATCHI MARKER (WITH CUTE STUBBY FEET)
+       ========================================================================= */
+    function kuchiTokenSvg() {
+      return `
+        <ellipse cx="0" cy="30" rx="16.5" ry="4" fill="#1E497C" fill-opacity="0.18" />
+        <path d="M -12 20 C -13 27, -10 30, -6.5 30 C -3 30, -1 27, -2 20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 2 20 C 1 27, 3 30, 6.5 30 C 10 30, 13 27, 12 20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M -20 4 C -27 6, -27 13, -21 14 C -18 15, -17 11, -18 8" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linecap="round" />
+        <path d="M 20 4 C 27 6, 27 13, 21 14 C 18 15, 17 11, 18 8" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linecap="round" />
+        <path d="M 0 -24 C 13 -24, 19 -15, 19 -4 C 19 3, 22 10, 19 16 C 16 22, 8 23, 0 23 C -8 23, -16 22, -19 16 C -22 10, -19 3, -19 -4 C -19 -15, -13 -24, 0 -24 Z"
+          fill="#97BC2E" stroke="#1E497C" stroke-width="3.2" stroke-linejoin="round" />
+        <circle cx="-14" cy="-2" r="4.6" fill="#EFE035" />
+        <circle cx="14" cy="-2" r="4.6" fill="#EFE035" />
+        <circle cx="-10.5" cy="-13" r="2.6" fill="#1E497C" />
+        <circle cx="10.5" cy="-13" r="2.6" fill="#1E497C" />
+        <rect x="-10.5" y="-7.5" width="21" height="6.6" rx="3.3" fill="#97BC2E" stroke="#1E497C" stroke-width="2.7" />
+        <rect x="-10.5" y="-1.1" width="21" height="6.6" rx="3.3" fill="#97BC2E" stroke="#1E497C" stroke-width="2.7" />
+        <g transform="translate(0, -25) rotate(-7)">
+          <path d="M -9 3 C -6 -7, 4 -10, 11 -3 L 13 2 C 6 1, -2 1.5, -9 3 Z" fill="#9A5B4A" stroke="#1E497C" stroke-width="2.1" stroke-linejoin="round" />
+          <rect x="-10.5" y="0.5" width="21" height="4.6" rx="2.3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" />
+          <circle cx="14" cy="0.5" r="3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" />
+        </g>`;
+    }
+
+    /* =========================================================================
+       3. HIGH-CONTRAST HAND-DRAWN WATERCOLOR SVG CARTOGRAPHY (viewBox 0 0 760 480)
+       ========================================================================= */
+    function svgParchmentFrame(ribbonTitle, footerNote, twilight = false) {
+      const baseBg = twilight ? '#F0ECE0' : '#F5F0E3';
+      const wash1 = twilight ? '#D8DCE3' : '#E3EBD6';
+      const wash2 = twilight ? '#E7DBCF' : '#EFE1CA';
+      const rw = Math.max(196, ribbonTitle.length * 14 + 46);
+      return `
+        <defs>
+          <pattern id="zinePaper" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="5" r="0.7" fill="#B5A183" fill-opacity="0.28" />
+            <circle cx="14" cy="14" r="0.6" fill="#B5A183" fill-opacity="0.2" />
+          </pattern>
+          <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="145%">
+            <feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#1F3A32" flood-opacity="0.16" />
+          </filter>
+        </defs>
+        <rect width="760" height="480" fill="${baseBg}" />
+        <ellipse cx="140" cy="130" rx="190" ry="120" fill="${wash1}" opacity="0.48" />
+        <ellipse cx="620" cy="340" rx="210" ry="130" fill="${wash2}" opacity="0.48" />
+        <rect width="760" height="480" fill="url(#zinePaper)" />
+        <rect x="8" y="8" width="744" height="464" rx="14" fill="none" stroke="#C5B599" stroke-width="1.8" />
+        <rect x="13" y="13" width="734" height="454" rx="11" fill="none" stroke="#D5C8B2" stroke-width="1" stroke-dasharray="5 3" />
+        <path d="M 18 32 L 18 18 L 32 18 M 742 32 L 742 18 L 728 18 M 18 448 L 18 462 L 32 462 M 742 448 L 742 462 L 728 462"
+          fill="none" stroke="#A68246" stroke-width="2" stroke-linecap="round" opacity="0.76" />
+        <g transform="translate(26, 22)" filter="url(#pillShadow)">
+          <path d="M -4 8 L 10 8 L 10 30 L -4 30 L 2 19 Z" fill="#DDD2BC" stroke="#7E6E54" stroke-width="1.3" />
+          <path d="M ${rw + 4} 8 L ${rw - 10} 8 L ${rw - 10} 30 L ${rw + 4} 30 L ${rw - 2} 19 Z" fill="#DDD2BC" stroke="#7E6E54" stroke-width="1.3" />
+          <rect x="6" y="3" width="${rw - 12}" height="28" rx="7" fill="#FFFDF8" stroke="#7E6E54" stroke-width="1.6" />
+          <text x="${rw / 2}" y="21.5" font-size="13" font-weight="800" fill="#1F3A32" text-anchor="middle" letter-spacing="0.6">${esc(ribbonTitle)}</text>
+        </g>
+        <text x="734" y="456" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8C7E66" text-anchor="end">${esc(footerNote)}</text>`;
+    }
+
+    function svgRoadRibbon(d, w = 22) {
+      return `
+        <path d="${d}" fill="none" stroke="#B5A58B" stroke-width="${w + 3.2}" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${d}" fill="none" stroke="#FFFDF8" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" />`;
+    }
+
+    function svgBtsLine(d) {
+      return `
+        <path d="${d}" fill="none" stroke="#2C6E49" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${d}" fill="none" stroke="#B7DEC6" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.85" />`;
+    }
+
+    function svgMrtLine(d) {
+      return `
+        <path d="${d}" fill="none" stroke="#FCFBF8" stroke-width="7.2" stroke-linecap="round" opacity="0.7" />
+        <path d="${d}" fill="none" stroke="#345C73" stroke-width="4.8" stroke-dasharray="8 5" stroke-linecap="round" />`;
+    }
+
+    function svgSoiPill(x, y, text) {
+      const w = Math.max(54, text.length * 8.2 + 16);
+      return `
+        <g>
+          <rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="20" rx="10" fill="#FFFDF8" stroke="#B5A58B" stroke-width="1.3" />
+          <text x="${x}" y="${y + 4}" font-size="11.5" font-weight="700" fill="#5E5343" text-anchor="middle">${esc(text)}</text>
+        </g>`;
+    }
+
+    function svgCompassRose(cx, cy, s = 0.92) {
+      return `
+        <g transform="translate(${cx}, ${cy}) scale(${s})">
+          <circle cx="0" cy="0" r="26" fill="#FFFDF8" fill-opacity="0.94" stroke="#B8A78B" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="22" fill="none" stroke="#D2C4AA" stroke-width="1" stroke-dasharray="2.5 2.5" />
+          <polygon points="0,-12 2.2,-2.2 12,0 2.2,2.2 0,12 -2.2,2.2 -12,0 -2.2,-2.2" fill="#C6B496" transform="rotate(45)" />
+          <polygon points="0,-18 3.8,-3.8 0,0" fill="#9A5B4A" /><polygon points="0,-18 -3.8,-3.8 0,0" fill="#C47D6A" />
+          <polygon points="0,18 3.8,3.8 0,0" fill="#345C73" /><polygon points="0,18 -3.8,3.8 0,0" fill="#6E92A8" />
+          <polygon points="18,0 3.8,3.8 0,0" fill="#1F3A32" opacity="0.78" /><polygon points="18,0 3.8,-3.8 0,0" fill="#4A7C59" opacity="0.55" />
+          <polygon points="-18,0 -3.8,-3.8 0,0" fill="#1F3A32" opacity="0.78" /><polygon points="-18,0 -3.8,3.8 0,0" fill="#4A7C59" opacity="0.55" />
+          <circle cx="0" cy="0" r="2.8" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.3" />
+          <text x="0" y="-19.5" font-size="9" font-weight="800" fill="#9A5B4A" text-anchor="middle">N</text>
+          <text x="0" y="25.5" font-size="8" font-weight="700" fill="#345C73" text-anchor="middle">S</text>
+          <text x="22" y="3" font-size="8" font-weight="700" fill="#5F5A50" text-anchor="middle">E</text>
+          <text x="-22" y="3" font-size="8" font-weight="700" fill="#5F5A50" text-anchor="middle">W</text>
+        </g>`;
+    }
+
+    function svgPalmTree(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <path d="M 0 14 Q -2 2 2 -10" fill="none" stroke="#7E6244" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 2 -10 Q -10 -15 -14 -5 M 2 -10 Q -8 -20 -2 -22 M 2 -10 Q 13 -16 16 -6 M 2 -10 Q 11 -20 6 -22 M 2 -10 Q -6 -8 -11 0 M 2 -10 Q 9 -7 12 1"
+            fill="none" stroke="#4D7548" stroke-width="2.2" stroke-linecap="round" />
+        </g>`;
+    }
+
+    function svgXmasPine(x, y, s = 1.1, star = true) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="13" rx="10" ry="3" fill="#1F3A32" fill-opacity="0.12" />
+          <rect x="-1.8" y="7" width="3.6" height="6" fill="#73583F" />
+          <polygon points="0,-16 -8,-3 8,-3" fill="#557A52" stroke="#2D4A32" stroke-width="1.2" stroke-linejoin="round" />
+          <polygon points="0,-9 -10,3 10,3" fill="#466B43" stroke="#2D4A32" stroke-width="1.2" stroke-linejoin="round" />
+          <polygon points="0,-2 -12,9 12,9" fill="#375B36" stroke="#2D4A32" stroke-width="1.2" stroke-linejoin="round" />
+          ${star ? `<polygon points="0,-20 1.5,-16.8 5,-16.5 2.3,-14.3 3.1,-11 0,-12.8 -3.1,-11 -2.3,-14.3 -5,-16.5 -1.5,-16.8" fill="#D4AA52" stroke="#856224" stroke-width="0.8" />` : ''}
+          ${star ? `<circle cx="-3" cy="-1" r="1.4" fill="#E3B368" /><circle cx="4" cy="4" r="1.4" fill="#C46B57" /><circle cx="-5" cy="5" r="1.3" fill="#EFE0A8" />` : ''}
+        </g>`;
+    }
+
+    function svgOliveTree(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <line x1="0" y1="3" x2="0" y2="11" stroke="#75614B" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="-4" cy="0" r="6.2" fill="#95AE76" stroke="#576F41" stroke-width="1.1" />
+          <circle cx="4" cy="1" r="5.6" fill="#88A26A" stroke="#576F41" stroke-width="1.1" />
+          <circle cx="0" cy="-4" r="6.4" fill="#A0B782" stroke="#576F41" stroke-width="1.1" />
+        </g>`;
+    }
+
+    function svgBananaLeaf(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})" opacity="0.88">
+          <path d="M 0 8 C -8 0, -10 -10, -2 -14 C 4 -8, 2 2, 0 8 Z" fill="#77995B" stroke="#456136" stroke-width="1.1" />
+          <path d="M 0 8 C 8 2, 12 -6, 6 -12 C 0 -8, -1 2, 0 8 Z" fill="#87AA69" stroke="#456136" stroke-width="1.1" />
+        </g>`;
+    }
+
+    function svgBtsTrain(x, y, rot = 0) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${rot})">
+          <rect x="-26" y="-8.5" width="52" height="14" rx="5.5" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.8" />
+          <rect x="-24.5" y="0.5" width="49" height="3.4" fill="#9A5B4A" />
+          <rect x="-18" y="-5.2" width="8" height="4.6" rx="1.2" fill="#7CA8B4" />
+          <rect x="-6" y="-5.2" width="10" height="4.6" rx="1.2" fill="#7CA8B4" />
+          <rect x="8" y="-5.2" width="10" height="4.6" rx="1.2" fill="#7CA8B4" />
+        </g>`;
+    }
+
+    function svgTukTuk(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="7.5" rx="14" ry="3" fill="#1F3A32" fill-opacity="0.14" />
+          <path d="M -14 4 L -14 -7 Q -12 -13 0 -13 L 10 -13 Q 15 -12 15 -4 L 15 4 Z" fill="#345C73" stroke="#1F3A32" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M -14 -7 Q -10 -14 2 -14 L 11 -14 L 12 -8 L -14 -8 Z" fill="#C9A255" stroke="#1F3A32" stroke-width="1.3" />
+          <rect x="-10" y="-6" width="11" height="6" rx="1.5" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.1" />
+          <rect x="4" y="-6" width="7" height="6" rx="1.5" fill="#CFE2E6" stroke="#1F3A32" stroke-width="1.1" />
+          <circle cx="-8" cy="5.5" r="3.6" fill="#232826" stroke="#FFFDF8" stroke-width="1.1" />
+          <circle cx="10" cy="5.5" r="3.6" fill="#232826" stroke="#FFFDF8" stroke-width="1.1" />
+          <circle cx="16" cy="-1" r="2" fill="#EFE035" stroke="#1F3A32" stroke-width="1" />
+        </g>`;
+    }
+
+    function svgLongtailBoat(x, y, rot = -12) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${rot})">
+          <path d="M -19 2 Q -14 9 0 9 Q 15 9 21 -2 L 16 -1 Q 8 4 0 4 Q -10 4 -19 2 Z" fill="#9E734B" stroke="#4A3420" stroke-width="1.6" />
+          <path d="M -19 2 L -27 -2" stroke="#5A4633" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M -6 3 L -4 -5 L 8 -5 L 10 3 Z" fill="#EFE4D1" stroke="#4A3420" stroke-width="1.3" />
+        </g>`;
+    }
+
+    function svgFerryBoat(x, y) {
+      return `
+        <g transform="translate(${x}, ${y})">
+          <path d="M -18 4 L -14 10 L 14 10 L 18 4 Z" fill="#FFFDF8" stroke="#2D4A58" stroke-width="1.6" />
+          <rect x="-11" y="-3" width="22" height="7" rx="1.8" fill="#E8DFCE" stroke="#2D4A58" stroke-width="1.4" />
+          <line x1="-8" y1="0.5" x2="8" y2="0.5" stroke="#345C73" stroke-width="1.6" stroke-dasharray="2.8 2" />
+          <path d="M -20 12 Q -13 10 -6 12 Q 0 14 6 12 Q 13 10 20 12" fill="none" stroke="#FFFDF8" stroke-width="1.6" />
+        </g>`;
+    }
+
+    function svgAirplane(x, y, rot = -24) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${rot}) scale(1.18)">
+          <path d="M -18 0 L 14 0 C 20 0, 22 -2, 16 -4 L -12 -4 Z" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M -2 -3 L -10 -15 L -3 -15 L 6 -3 Z" fill="#C9A255" stroke="#1F3A32" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M -2 0 L -8 11 L -2 11 L 5 0 Z" fill="#9A5B4A" stroke="#1F3A32" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M -15 -3 L -20 -10 L -15 -10 L -11 -3 Z" fill="#9A5B4A" stroke="#1F3A32" stroke-width="1.3" />
+        </g>`;
+    }
+
+    /* ~20% Larger High-Contrast Pictorial Landmarks */
+    function svgWatArun(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="18" rx="22" ry="4.5" fill="#1F3A32" fill-opacity="0.12" />
+          <rect x="-22" y="12" width="44" height="6" rx="1" fill="#EFE7D6" stroke="#695C47" stroke-width="1.6" />
+          <path d="M -14 12 L -10 -4 L -6 -16 L 0 -29 L 6 -16 L 10 -4 L 14 12 Z" fill="#FFFDF8" stroke="#695C47" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M -20 12 L -17 -2 L -13 12 Z M 13 12 L 17 -2 L 20 12 Z" fill="#E8DFCC" stroke="#695C47" stroke-width="1.4" />
+          <line x1="0" y1="-29" x2="0" y2="-35" stroke="#A68246" stroke-width="2" />
+          <line x1="-10" y1="2" x2="10" y2="2" stroke="#A6957A" stroke-width="1.2" />
+          <line x1="-8" y1="-6" x2="8" y2="-6" stroke="#A6957A" stroke-width="1.2" />
+        </g>`;
+    }
+
+    function svgHarudotRoof(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="14" rx="30" ry="5" fill="#1F3A32" fill-opacity="0.14" />
+          <path d="M -30 12 L -26 -2 C -14 -16, -2 -18, 8 -8 C 16 0, 24 -8, 30 -12 L 30 12 Z" fill="#D5B184" stroke="#5E4325" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M -24 12 L -20 0 C -12 -10, -2 -10, 6 -2 L 6 12 Z" fill="#3A3128" opacity="0.22" />
+          <rect x="-8" y="1" width="12" height="11" fill="#FFFDF8" stroke="#5E4325" stroke-width="1.3" />
+        </g>`;
+    }
+
+    function svgV60Dripper(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="17" rx="11" ry="3" fill="#1F3A32" fill-opacity="0.14" />
+          <polygon points="-12,-10 12,-10 4.5,2 -4.5,2" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M -6.5 2 L 6.5 2 L 9.5 14 C 9.5 17.5, -9.5 17.5, -9.5 14 Z" fill="#C9A255" fill-opacity="0.38" stroke="#1F3A32" stroke-width="1.7" />
+          <path d="M -6.5 8 C -2 7, 2 9, 6.5 8 L 7.5 14 C 5 16, -5 16, -7.5 14 Z" fill="#7D4E31" opacity="0.82" />
+          <path d="M -3 -14 Q -5 -18 -2 -21 M 3 -14 Q 5 -18 2 -21" fill="none" stroke="#9A5B4A" stroke-width="1.5" stroke-linecap="round" />
+        </g>`;
+    }
+
+    function svgHotelBuilding(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="16" rx="18" ry="4" fill="#1F3A32" fill-opacity="0.15" />
+          <rect x="-15" y="-22" width="30" height="36" rx="3.5" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.8" />
+          <rect x="-15" y="-22" width="30" height="7" rx="2" fill="#1F3A32" />
+          <rect x="-10" y="-11" width="6" height="5" rx="1" fill="#B8D5DC" stroke="#345C73" stroke-width="1" />
+          <rect x="4" y="-11" width="6" height="5" rx="1" fill="#B8D5DC" stroke="#345C73" stroke-width="1" />
+          <rect x="-10" y="-2" width="6" height="5" rx="1" fill="#B8D5DC" stroke="#345C73" stroke-width="1" />
+          <rect x="4" y="-2" width="6" height="5" rx="1" fill="#B8D5DC" stroke="#345C73" stroke-width="1" />
+          <rect x="-4" y="6" width="8" height="8" rx="1" fill="#A68246" />
+        </g>`;
+    }
+
+    function svgSpaPavilion(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="16" rx="22" ry="4.5" fill="#1F3A32" fill-opacity="0.14" />
+          <path d="M -24 -2 L 0 -18 L 24 -2 Z" fill="#9A5B4A" stroke="#542E24" stroke-width="1.7" stroke-linejoin="round" />
+          <rect x="-18" y="-2" width="36" height="16" fill="#F2E6D2" stroke="#624C36" stroke-width="1.6" />
+          <path d="M -5 14 L -5 4 Q 0 0 5 4 L 5 14 Z" fill="#624C36" opacity="0.65" />
+          <path d="M 0 -19 C -5 -22, -4 -26, 0 -28 C 4 -26, 5 -22, 0 -19 Z" fill="#E9B8B0" stroke="#9A5B4A" stroke-width="1.2" />
+        </g>`;
+    }
+
+    function svgNoodleBowl(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="11" rx="13" ry="3" fill="#1F3A32" fill-opacity="0.14" />
+          <path d="M -14 0 C -14 11, 14 11, 14 0 Z" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.7" />
+          <ellipse cx="0" cy="0" rx="14" ry="4" fill="#D9A86C" stroke="#1F3A32" stroke-width="1.4" />
+          <line x1="-4" y1="-1" x2="14" y2="-11" stroke="#6E4B2D" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="-1" y1="0" x2="16" y2="-7" stroke="#6E4B2D" stroke-width="1.8" stroke-linecap="round" />
+        </g>`;
+    }
+
+    function svgSalonIcons(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-21" y="-14" width="42" height="27" rx="6" fill="#FFFDF8" stroke="#9A5B4A" stroke-width="1.8" />
+          <circle cx="-10" cy="4" r="3.4" fill="none" stroke="#1F3A32" stroke-width="1.6" />
+          <circle cx="-3" cy="6" r="3.4" fill="none" stroke="#1F3A32" stroke-width="1.6" />
+          <line x1="-8" y1="1" x2="-1" y2="-9" stroke="#1F3A32" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="-4" y1="3" x2="-11" y2="-8" stroke="#1F3A32" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M 5 -5 L 16 -7 L 16 1 L 5 -1 Z" fill="#9A5B4A" stroke="#1F3A32" stroke-width="1.3" />
+          <line x1="8" y1="0" x2="7" y2="8" stroke="#1F3A32" stroke-width="2.4" stroke-linecap="round" />
+        </g>`;
+    }
+
+    function svgBistroAwning(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <ellipse cx="0" cy="18" rx="24" ry="4.5" fill="#1F3A32" fill-opacity="0.14" />
+          <rect x="-22" y="-6" width="44" height="22" rx="2.5" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.7" />
+          <path d="M -25 -6 L -20 -16 L 20 -16 L 25 -6 Z" fill="#9A5B4A" stroke="#542E24" stroke-width="1.6" />
+          <line x1="-10" y1="-16" x2="-12" y2="-6" stroke="#FFFDF8" stroke-width="2.2" />
+          <line x1="0" y1="-16" x2="0" y2="-6" stroke="#FFFDF8" stroke-width="2.2" />
+          <line x1="10" y1="-16" x2="12" y2="-6" stroke="#FFFDF8" stroke-width="2.2" />
+          <path d="M -8 1 C -8 6, -2 6, -2 1 Z M -5 6 L -5 12 M -8 12 L -2 12" fill="#9A5B4A" stroke="#1F3A32" stroke-width="1.3" />
+          <rect x="7" y="4" width="4.5" height="8" fill="#EFE035" stroke="#1F3A32" stroke-width="1.2" />
+        </g>`;
+    }
+
+    function svgBeerGlass(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <polygon points="-8,-9 8,-9 6,11 -6,11" fill="#D99B38" stroke="#1F3A32" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M -9 -9 C -9 -14, -2 -15, 0 -12 C 3 -15, 9 -14, 9 -9 Z" fill="#FFFDF8" stroke="#1F3A32" stroke-width="1.4" />
+        </g>`;
+    }
+
+    function svgKunsthalleArch(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-24" y="-14" width="48" height="28" fill="#DED8CC" stroke="#3F4743" stroke-width="1.8" />
+          <path d="M -16 14 L -16 0 A 8 8 0 0 1 0 0 L 0 14 M 4 14 L 4 0 A 8 8 0 0 1 20 0 L 20 14"
+            fill="#4F6570" fill-opacity="0.38" stroke="#3F4743" stroke-width="1.5" />
+        </g>`;
+    }
+
+    function svgChinatownArch(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <path d="M -22 -10 Q 0 -18 22 -10 L 18 -4 L -18 -4 Z" fill="#9A5B4A" stroke="#542E24" stroke-width="1.6" />
+          <line x1="-14" y1="-4" x2="-14" y2="14" stroke="#9A5B4A" stroke-width="3.4" />
+          <line x1="14" y1="-4" x2="14" y2="14" stroke="#9A5B4A" stroke-width="3.4" />
+          <circle cx="-6" cy="2" r="3.8" fill="#C7545B" stroke="#73272C" stroke-width="1.1" />
+          <circle cx="6" cy="2" r="3.8" fill="#C7545B" stroke="#73272C" stroke-width="1.1" />
+        </g>`;
+    }
+
+    function svgBaccSpiral(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-20" y="-16" width="40" height="30" rx="8" fill="#FFFDF8" stroke="#345C73" stroke-width="1.8" />
+          <path d="M -16 -6 C -6 -10, 6 -10, 16 -6 M -16 2 C -6 -2, 6 -2, 16 2 M -14 9 C -4 6, 4 6, 14 9"
+            fill="none" stroke="#A68246" stroke-width="1.9" stroke-linecap="round" />
+        </g>`;
+    }
+
+    function svgBigCAndCandy(x, y, s = 1.2) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-22" y="-12" width="32" height="25" rx="3.5" fill="#FFFDF8" stroke="#2C6E49" stroke-width="1.8" />
+          <rect x="-22" y="-12" width="32" height="8.5" rx="2" fill="#5D9249" />
+          <text x="-6" y="-5.2" font-size="7" font-weight="800" fill="#FFFDF8" text-anchor="middle">Big C</text>
+          <rect x="12" y="-4" width="15" height="17" rx="3.5" fill="#E3D2B4" stroke="#755632" stroke-width="1.5" />
+          <circle cx="19.5" cy="4.5" r="3.4" fill="#8A613B" />
+        </g>`;
+    }
+
+    function svgGrabScooter(x, y, s = 1.15) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-15" y="-12" width="13" height="12" rx="2.2" fill="#2C6E49" stroke="#1F3A32" stroke-width="1.5" />
+          <path d="M -14 1 L 8 1 L 12 -8 L 15 -8" fill="none" stroke="#1F3A32" stroke-width="2.3" stroke-linecap="round" />
+          <circle cx="-8" cy="5.5" r="4.2" fill="#232826" stroke="#FFFDF8" stroke-width="1.2" />
+          <circle cx="10" cy="5.5" r="4.2" fill="#232826" stroke="#FFFDF8" stroke-width="1.2" />
+        </g>`;
+    }
+
+    function svgStationPill(x, y, name, type = 'bts', dy = -18) {
+      const col = type === 'mrt' ? '#345C73' : '#2C6E49';
+      const w = Math.max(70, name.length * 8.4 + 20);
+      return `
+        <g filter="url(#pillShadow)">
+          <circle cx="${x}" cy="${y}" r="5.6" fill="#FFFDF8" stroke="${col}" stroke-width="2.8" />
+          <rect x="${x - w / 2}" y="${y + dy - 11}" width="${w}" height="21" rx="10.5" fill="#FFFDF8" stroke="${col}" stroke-width="1.6" />
+          <text x="${x}" y="${y + dy + 3.6}" font-size="12" font-weight="800" fill="${col}" text-anchor="middle">${esc(name)}</text>
+        </g>`;
+    }
+
+    function getKuchiCoords(x, y, lp) {
+      let dx = 40, dy = -28;
+      if (lp === 'right') { dx = -42; dy = -22; }
+      else if (lp === 'top') { dx = 42; dy = -10; }
+      else if (lp === 'left') { dx = 42; dy = -22; }
+      return {
+        kx: Math.max(50, Math.min(710, x + dx)),
+        ky: Math.max(58, Math.min(426, y + dy))
+      };
+    }
+
+    function computeOvCalloutPos(p) {
+      const txt = p.short || p.name;
+      const w = Math.max(96, txt.length * 13 + 24);
+      let cx = p.x;
+      let cy = p.y - 30;
+      if (cy < 62) cy = p.y + 30;
+      cx = Math.max(w / 2 + 22, Math.min(738 - w / 2, cx));
+      return { cx, cy, w, txt };
+    }
+
+    function svgPin(stop, idx, isAct) {
+      const fill = stop.confirmed ? '#9A5B4A' : (stop.openSlot ? '#345C73' : (stop.tag.includes('Grab') ? '#A68246' : '#1F3A32'));
+      const txt = stop.short || stop.title.slice(0, 9);
+      const pw = Math.max(98, txt.length * 13.2 + 26);
+      const lp = stop.lp || 'bottom';
+
+      let lx = stop.x, ly = stop.y + 36;
+      if (lp === 'top') { lx = stop.x; ly = stop.y - 35; }
+      else if (lp === 'left') { lx = stop.x - pw / 2 - 28; ly = stop.y + 4; }
+      else if (lp === 'right') { lx = stop.x + pw / 2 + 28; ly = stop.y + 4; }
+
+      lx = Math.max(pw / 2 + 20, Math.min(740 - pw / 2, lx));
+      ly = Math.max(52, Math.min(448, ly));
+
+      return `
+        <g class="map-pin-group ${isAct ? 'is-active' : ''}" data-pin-id="${stop.id}" data-fill="${fill}">
+          <circle class="pin-halo" cx="${stop.x}" cy="${stop.y}" r="30" fill="${fill}" fill-opacity="0.18" />
+          <circle class="pin-circle" cx="${stop.x}" cy="${stop.y}" r="${isAct ? 22 : 19}" fill="${fill}" stroke="#FFFDF8" stroke-width="3.2" filter="url(#pillShadow)" />
+          <text x="${stop.x}" y="${stop.y + 5.5}" font-size="15" font-weight="800" fill="#FFFDF8" text-anchor="middle">${idx + 1}</text>
+          <g filter="url(#pillShadow)">
+            <rect class="pin-pill-bg" x="${lx - pw / 2}" y="${ly - 14.5}" width="${pw}" height="28" rx="14"
+              fill="${isAct ? fill : '#FFFDF8'}" stroke="${isAct ? fill : '#C9BCA4'}" stroke-width="1.6" />
+            <text class="pin-pill-txt" x="${lx}" y="${ly + 4.2}" font-size="13.5" font-weight="800"
+              fill="${isAct ? '#FFFDF8' : '#202422'}" text-anchor="middle">${esc(txt)}</text>
+          </g>
+        </g>`;
+    }
+
+    /* MAP 0: OVERVIEW — HIGH-CONTRAST FULL BANGKOK PANORAMA (760x480) */
+    function buildOverviewSvg() {
+      const fp = focusedOverviewPlace || OVERVIEW_CLUSTERS[0].places[0];
+      const { kx, ky } = getKuchiCoords(fp.x, fp.y, 'top');
+      const co = computeOvCalloutPos(fp);
+      return `
+        <svg viewBox="0 0 760 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${svgParchmentFrame('曼谷聖誕手沖全區圖', 'BANGKOK · DEC 22–27, 2026')}
+
+          <!-- Chao Phraya River -->
+          <path d="M 222 14 C 232 94, 174 156, 194 222 C 212 284, 272 308, 244 374 C 224 424, 194 448, 198 466"
+            fill="none" stroke="#B8D6D9" stroke-width="58" stroke-linecap="round" opacity="0.72" />
+          <path d="M 222 14 C 232 94, 174 156, 194 222 C 212 284, 272 308, 244 374 C 224 424, 194 448, 198 466"
+            fill="none" stroke="#8AB8BE" stroke-width="38" stroke-linecap="round" opacity="0.92" />
+          <path d="M 212 72 Q 220 67 228 72 M 188 164 Q 196 159 204 164 M 198 250 Q 206 245 214 250 M 244 348 Q 252 343 260 348"
+            fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+          <path d="M 176 106 Q 214 90 250 106" fill="none" stroke="#7A6B52" stroke-width="3.5" />
+          <path d="M 200 342 Q 248 328 286 342" fill="none" stroke="#7A6B52" stroke-width="3.6" />
+          ${svgLongtailBoat(196, 182, -14)}
+          ${svgFerryBoat(242, 300)}
+          <text x="162" y="376" font-size="11.5" font-weight="800" fill="#3B646B" transform="rotate(-76 162 376)">湄南河 Chao Phraya</text>
+
+          <!-- Parks -->
+          <path d="M 378 284 Q 414 270 438 292 Q 442 326 404 334 Q 372 322 378 284 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <ellipse cx="408" cy="306" rx="16" ry="9" fill="#8AB8BE" />
+          <path d="M 460 288 Q 492 278 506 306 Q 504 348 470 352 Q 448 334 460 288 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <path d="M 472 300 C 490 300, 494 336, 476 340 C 462 338, 462 306, 472 300 Z" fill="#8AB8BE" />
+
+          ${svgPalmTree(116, 266, 0.95)} ${svgOliveTree(146, 294, 0.9)} ${svgXmasPine(542, 268, 0.95, true)} ${svgOliveTree(644, 206, 0.9)}
+
+          <!-- MRT Blue Line & BTS Sukhumvit Line -->
+          ${svgMrtLine('M 96 186 Q 190 198 268 238 L 332 262 L 404 286 Q 486 278 504 226 L 516 116')}
+          ${svgRoadRibbon('M 338 190 L 434 210 L 504 226 L 584 260 L 664 288 L 716 306', 14)}
+          ${svgBtsLine('M 338 190 L 434 210 L 504 226 L 584 260 L 664 288 L 716 306')}
+          ${svgBtsTrain(468, 218, 12)}
+          ${svgTukTuk(358, 286, 0.88)}
+
+          <!-- Pictorial Landmarks -->
+          ${svgWatArun(156, 194, 0.95)}
+          ${svgHarudotRoof(96, 162, 0.92)}
+          ${svgKunsthalleArch(278, 208, 0.82)}
+          ${svgChinatownArch(258, 256, 0.82)}
+          ${svgBigCAndCandy(414, 134, 0.92)}
+          ${svgHotelBuilding(590, 342, 0.9)}
+          ${svgV60Dripper(664, 228, 0.88)}
+
+          <!-- Region Badges -->
+          <rect x="44" y="102" width="146" height="24" rx="12" fill="#345C73" />
+          <text x="117" y="118.5" font-size="11.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">吞武里・舊城西線</text>
+
+          <rect x="330" y="92" width="156" height="24" rx="12" fill="#A68246" />
+          <text x="408" y="108.5" font-size="11.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">Siam – Chit Lom – Asok</text>
+
+          <rect x="536" y="382" width="152" height="24" rx="12" fill="#1F3A32" />
+          <text x="612" y="398.5" font-size="11.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">Sukhumvit 核心區</text>
+
+          <!-- Clean Mini Legend (Top Right) -->
+          <g transform="translate(556, 24)" filter="url(#pillShadow)">
+            <rect x="0" y="0" width="178" height="54" rx="10" fill="#FFFDF8" fill-opacity="0.95" stroke="#C9BCA4" stroke-width="1.3" />
+            <line x1="12" y1="17" x2="32" y2="17" stroke="#2C6E49" stroke-width="4" stroke-linecap="round" />
+            <text x="38" y="21" font-size="11" font-weight="700" fill="#202422">BTS</text>
+            <line x1="88" y1="17" x2="108" y2="17" stroke="#345C73" stroke-width="3.6" stroke-dasharray="5 3" stroke-linecap="round" />
+            <text x="114" y="21" font-size="11" font-weight="700" fill="#202422">MRT</text>
+            <circle cx="22" cy="38" r="5" fill="#9A5B4A" />
+            <text x="38" y="42" font-size="11" font-weight="700" fill="#202422">已訂 ★</text>
+            <circle cx="98" cy="38" r="5" fill="#1F3A32" />
+            <text x="114" y="42" font-size="11" font-weight="700" fill="#202422">駐點/豆</text>
+          </g>
+
+          <!-- Interactive Overview Dots with Generous r=18 Hit Area -->
+          ${OVERVIEW_CLUSTERS.map(reg => reg.places.map(p => {
+            const isAct = fp && fp.name === p.name;
+            const dotColor = p.confirmed ? '#9A5B4A' : reg.color;
+            return `
+              <g class="map-pin-group ${isAct ? 'is-active' : ''}" data-ov-place="${esc(p.name)}" data-dot-color="${dotColor}">
+                <circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent" />
+                <circle class="pin-halo" cx="${p.x}" cy="${p.y}" r="16" fill="#9A5B4A" fill-opacity="0.24" />
+                <circle class="pin-circle" cx="${p.x}" cy="${p.y}" r="${isAct ? 9.5 : 6.5}" fill="${isAct ? '#9A5B4A' : dotColor}" stroke="#FFFDF8" stroke-width="2.4" />
+              </g>`;
+          }).join('')).join('')}
+
+          <!-- Dynamic Floating SVG Callout Pill for Focused Overview Place -->
+          <g id="ovCallout" class="ov-callout" style="transform: translate(${co.cx}px, ${co.cy}px)" filter="url(#pillShadow)">
+            <rect id="ovCalloutRect" x="${-co.w / 2}" y="-14" width="${co.w}" height="28" rx="14" fill="#1F3A32" stroke="#FFFDF8" stroke-width="1.8" />
+            <text id="ovCalloutText" x="0" y="4.5" font-size="13" font-weight="800" fill="#FFFDF8" text-anchor="middle">${esc(co.txt)}</text>
+          </g>
+
+          ${svgCompassRose(62, 412, 0.92)}
+          <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${kx}px, ${ky}px)">
+            <g class="kuchi-bob" transform="scale(0.96)">${kuchiTokenSvg()}</g>
+          </g>
+        </svg>`;
+    }
+
+    /* MAPS 1–5: DAILY ZOOM MAPS (760x480) */
+    function buildDaySvg(day) {
+      const stops = day.stops;
+      const cur = stops.find(s => s.id === activeStopId) || stops[0];
+      const { kx, ky } = getKuchiCoords(cur.x, cur.y, cur.lp);
+      const routeD = stops.length > 1 ? 'M ' + stops.map(s => `${s.x} ${s.y}`).join(' L ') : '';
+      let bg = '';
+
+      if (day.id === 'day1') {
+        bg = `
+          ${svgParchmentFrame('DAY 1 · 抵埗休整與 Phrom Phong', 'SUKHUMVIT SOI 24 · 36 · EMSPHERE')}
+          <path d="M 64 294 Q 140 278 164 328 Q 156 382 88 378 Q 44 348 64 294 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <ellipse cx="110" cy="332" rx="30" ry="16" fill="#8AB8BE" />
+          ${svgPalmTree(78, 312, 0.95)} ${svgOliveTree(144, 308, 0.9)}
+          ${svgRoadRibbon('M 300 262 L 300 412 M 542 262 L 542 412 M 604 106 L 604 262', 13)}
+          ${svgRoadRibbon('M 38 262 L 722 262', 22)}
+          ${svgBtsLine('M 38 262 L 722 262')}
+          ${svgSoiPill(246, 394, 'Soi 24')} ${svgSoiPill(488, 394, 'Soi 36')}
+          ${svgBtsTrain(412, 260, 0)}
+          ${svgStationPill(242, 262, 'BTS Phrom Phong', 'bts', -20)}
+          ${svgStationPill(542, 262, 'BTS Thong Lo', 'bts', -20)}
+          <!-- Emsphere Facade -->
+          <g transform="translate(184, 152)">
+            <rect x="-50" y="-22" width="100" height="40" rx="6" fill="#FFFDF8" stroke="#345C73" stroke-width="1.9" />
+            <line x1="-24" y1="-22" x2="-24" y2="18" stroke="#A6C4CE" stroke-width="1.6" />
+            <line x1="24" y1="-22" x2="24" y2="18" stroke="#A6C4CE" stroke-width="1.6" />
+            <path d="M -46 -14 Q -22 -4 0 -14 Q 22 -4 46 -14" fill="none" stroke="#A68246" stroke-width="1.8" stroke-dasharray="3 2" />
+          </g>
+          ${svgXmasPine(112, 174, 1.2, true)}
+          ${svgSpaPavilion(368, 356, 1.2)} ${svgBananaLeaf(410, 372, 0.95)}
+          ${svgHotelBuilding(542, 344, 1.15)}
+          <text x="542" y="378" font-size="11.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood 駐點</text>
+          ${svgGrabScooter(660, 168, 1.15)} ${svgNoodleBowl(666, 132, 1.05)}
+          ${svgTukTuk(444, 304, 0.95)}
+          ${svgCompassRose(694, 412, 0.9)}`;
+      } else if (day.id === 'day2') {
+        bg = `
+          ${svgParchmentFrame('DAY 2 · 平安夜 Phrom Phong 街區', 'SOI 36 OAKWOOD · SOI 39 BELL · SOI 26')}
+          <path d="M 62 300 Q 126 286 146 334 Q 138 380 78 376 Q 42 346 62 300 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          ${svgPalmTree(88, 322, 0.95)} ${svgXmasPine(124, 332, 1.05, true)}
+          ${svgRoadRibbon('M 226 268 L 226 410 M 344 82 L 344 268 M 564 80 L 564 276 M 464 276 L 464 410', 13)}
+          ${svgRoadRibbon('M 38 266 L 722 280', 22)}
+          ${svgBtsLine('M 38 266 L 722 280')}
+          ${svgSoiPill(172, 394, 'Soi 26')} ${svgSoiPill(290, 102, 'Soi 39')} ${svgSoiPill(502, 100, 'Thong Lo')}
+          <rect x="268" y="242" width="28" height="56" rx="5" fill="#FFFDF8" stroke="#A68246" stroke-width="2" stroke-dasharray="4 2" />
+          <text x="282" y="234" font-size="10.5" font-weight="800" fill="#A68246" text-anchor="middle">天橋過路</text>
+          ${svgBtsTrain(444, 272, 1.5)}
+          ${svgStationPill(282, 270, 'Phrom Phong', 'bts', 28)}
+          ${svgStationPill(576, 276, 'Thong Lo', 'bts', 28)}
+          ${svgSalonIcons(402, 128, 1.2)}
+          ${svgNoodleBowl(226, 356, 1.15)}
+          <text x="226" y="384" font-size="11.5" font-weight="800" fill="#5F5A50" text-anchor="middle">榮泰 (候選)</text>
+          ${svgHotelBuilding(464, 354, 1.15)}
+          <text x="464" y="388" font-size="11.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood 駐點</text>
+          ${svgOliveTree(626, 156, 1.05)} ${svgV60Dripper(634, 198, 1.1)}
+          ${svgTukTuk(170, 234, 0.95)}
+          ${svgCompassRose(694, 412, 0.9)}`;
+      } else if (day.id === 'day3') {
+        bg = `
+          ${svgParchmentFrame('DAY 3 · 聖誕夜 Thong Lo – Ekkamai', 'OAKWOOD SOI 36 · IODE SOI 38 · EKKAMAI', true)}
+          <g fill="#C9A255" opacity="0.82">
+            <circle cx="96" cy="100" r="2.4" /><circle cx="152" cy="84" r="1.8" />
+            <circle cx="430" cy="92" r="2.2" /><circle cx="672" cy="94" r="2.4" />
+            <circle cx="696" cy="154" r="1.8" /><circle cx="94" cy="352" r="2" />
+          </g>
+          ${svgRoadRibbon('M 218 280 L 218 412 M 332 280 L 332 412 M 536 82 L 536 280 M 640 84 L 640 280', 13)}
+          ${svgRoadRibbon('M 38 280 L 722 280', 22)}
+          ${svgBtsLine('M 38 280 L 722 280')}
+          ${svgSoiPill(162, 396, 'Soi 36')} ${svgSoiPill(278, 396, 'Soi 38')} ${svgSoiPill(480, 102, 'Soi 61')}
+          ${svgBtsTrain(412, 278, 0)}
+          ${svgStationPill(274, 280, 'BTS Thong Lo', 'bts', -20)}
+          ${svgStationPill(620, 280, 'BTS Ekkamai', 'bts', 26)}
+          <path d="M 238 356 Q 282 334 312 356" fill="none" stroke="#A68246" stroke-width="3" stroke-dasharray="5 4" />
+          <text x="275" y="330" font-size="11" font-weight="800" fill="#A68246" text-anchor="middle">行 3–5 分鐘</text>
+          ${svgHotelBuilding(218, 354, 1.15)}
+          <text x="218" y="388" font-size="11.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood</text>
+          ${svgBistroAwning(404, 366, 1.2)} ${svgXmasPine(462, 368, 1.15, true)}
+          <g transform="translate(474, 158) scale(1.15)">
+            <path d="M -20 -4 L 0 -18 L 20 -4 Z" fill="#9E734B" stroke="#543C25" stroke-width="1.6" />
+            <rect x="-15" y="-4" width="30" height="18" fill="#FFFDF8" stroke="#543C25" stroke-width="1.6" />
+          </g>
+          ${svgV60Dripper(588, 144, 1.1)}
+          ${svgBeerGlass(656, 174, 1.2)}
+          <text x="656" y="202" font-size="11.5" font-weight="800" fill="#5F5A50" text-anchor="middle">Mikkeller</text>
+          ${svgOliveTree(116, 182, 1.05)} ${svgOliveTree(148, 202, 0.9)}
+          ${svgCompassRose(694, 412, 0.9)}`;
+      } else if (day.id === 'day4') {
+        bg = `
+          ${svgParchmentFrame('DAY 4 · 吞武里與舊城西線', 'MRT BLUE LINE · CHAO PHRAYA · OLD TOWN')}
+          <path d="M 284 14 C 304 100, 244 178, 266 262 C 284 332, 320 392, 286 466"
+            fill="none" stroke="#B8D6D9" stroke-width="64" stroke-linecap="round" opacity="0.72" />
+          <path d="M 284 14 C 304 100, 244 178, 266 262 C 284 332, 320 392, 286 466"
+            fill="none" stroke="#8AB8BE" stroke-width="42" stroke-linecap="round" opacity="0.92" />
+          <path d="M 276 80 Q 284 75 292 80 M 256 196 Q 264 191 272 196 M 278 322 Q 286 317 294 322"
+            fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" />
+          ${svgLongtailBoat(266, 156, -16)} ${svgFerryBoat(288, 358)}
+          <text x="232" y="396" font-size="11.5" font-weight="800" fill="#3B646B" transform="rotate(-80 232 396)">湄南河 Chao Phraya</text>
+          ${svgRoadRibbon('M 52 196 L 236 176 M 320 264 L 566 248 M 620 106 L 620 380', 13)}
+          ${svgMrtLine('M 196 92 L 196 186 Q 280 234 396 258 L 520 258 L 620 356')}
+          ${svgStationPill(196, 166, 'MRT Fai Chai', 'mrt', -18)}
+          ${svgStationPill(396, 258, 'Wat Mangkon', 'mrt', 26)}
+          ${svgStationPill(520, 258, 'Hua Lamphong', 'mrt', 26)}
+          ${svgStationPill(620, 368, 'Sam Yan', 'mrt', 26)}
+          ${svgWatArun(214, 300, 1.15)}
+          ${svgHarudotRoof(132, 162, 1.25)} ${svgV60Dripper(72, 172, 1.1)}
+          ${svgKunsthalleArch(494, 164, 1.2)}
+          <text x="494" y="196" font-size="11.5" font-weight="800" fill="#3F4743" text-anchor="middle">Kunsthalle</text>
+          ${svgChinatownArch(390, 180, 1.2)}
+          <text x="390" y="212" font-size="11.5" font-weight="800" fill="#9A5B4A" text-anchor="middle">唐人街</text>
+          ${svgNoodleBowl(626, 194, 1.15)}
+          <text x="626" y="224" font-size="11.5" font-weight="800" fill="#5F5A50" text-anchor="middle">Jae Wan / 海鮮</text>
+          ${svgPalmTree(114, 322, 1)} ${svgBananaLeaf(154, 344, 1.05)} ${svgTukTuk(452, 302, 0.95)}
+          ${svgCompassRose(62, 412, 0.9)}`;
+      } else {
+        bg = `
+          ${svgParchmentFrame('DAY 5 · Siam 掃貨與返港', 'SIAM · CHIT LOM · BIG C → BKK AIRPORT')}
+          <path d="M 380 344 Q 436 328 470 356 Q 472 400 418 408 Q 368 394 380 344 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <ellipse cx="424" cy="374" rx="22" ry="12" fill="#8AB8BE" />
+          ${svgPalmTree(458, 366, 0.95)} ${svgOliveTree(394, 368, 0.9)}
+          ${svgRoadRibbon('M 356 92 L 356 398', 15)}
+          ${svgRoadRibbon('M 48 268 L 610 268', 22)}
+          ${svgBtsLine('M 48 268 L 610 268')}
+          ${svgBtsTrain(252, 266, 0)}
+          ${svgStationPill(148, 268, 'National Stadium', 'bts', 26)}
+          ${svgStationPill(356, 268, 'Chit Lom', 'bts', 26)}
+          ${svgStationPill(516, 268, 'Phloen Chit', 'bts', 26)}
+          <path d="M 484 218 Q 546 140 628 116" fill="none" stroke="#9A5B4A" stroke-width="2.8" stroke-dasharray="6 5" />
+          ${svgAirplane(554, 146, -28)}
+          ${svgBaccSpiral(148, 194, 1.2)}
+          <text x="148" y="228" font-size="11.5" font-weight="800" fill="#345C73" text-anchor="middle">BACC / Gallery Drip</text>
+          ${svgBigCAndCandy(356, 134, 1.22)}
+          ${svgNoodleBowl(276, 194, 1.1)}
+          <text x="276" y="224" font-size="11.5" font-weight="800" fill="#5F5A50" text-anchor="middle">Thong Smith</text>
+          ${svgV60Dripper(516, 200, 1.12)}
+          <text x="516" y="232" font-size="11.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Rise Coffee</text>
+          ${svgXmasPine(306, 314, 1.05, true)} ${svgTukTuk(216, 322, 0.95)}
+          ${svgCompassRose(694, 412, 0.9)}`;
+      }
+
+      return `
+        <svg viewBox="0 0 760 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${bg}
+          ${routeD ? `<path d="${routeD}" fill="none" stroke="#9A5B4A" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.68" />` : ''}
+          ${stops.map((s, i) => svgPin(s, i, s.id === cur.id)).join('')}
+          <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${kx}px, ${ky}px)">
+            <g class="kuchi-bob" transform="scale(1.08)">${kuchiTokenSvg()}</g>
+          </g>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       4. 60FPS IN-PLACE MAP UPDATES & SCROLL SYNC (ZERO SVG REBUILD JANK)
+       ========================================================================= */
+    function updateGmapFrame(query, forceReload = false) {
+      currentMapQuery = query || 'Oakwood Studios Sukhumvit Bangkok';
+      const q = encodeURIComponent(currentMapQuery);
+      document.getElementById('barNavLink').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+
+      if (!forceReload && mapMode !== 'gmap') return;
+      const iframe = document.getElementById('gmapIframe');
+      const nextSrc = `https://maps.google.com/maps?q=${q}&hl=zh-HK&z=15&output=embed`;
+      if (iframe.dataset.src !== nextSrc) {
+        iframe.src = nextSrc;
+        iframe.dataset.src = nextSrc;
+      }
+    }
+
+    function syncMapControlsUi() {
+      const card = document.getElementById('mapCard');
+      card.classList.toggle('size-expanded', mapSize === 'expanded');
+      card.classList.toggle('size-collapsed', mapSize === 'collapsed');
+
+      const expBtn = document.getElementById('expandToggleBtn');
+      expBtn.textContent = mapSize === 'expanded' ? '標準' : '放大';
+
+      const isSvg = mapMode === 'svg';
+      document.getElementById('svgHost').classList.toggle('hidden', !isSvg);
+      document.getElementById('gmapHost').classList.toggle('hidden', isSvg);
+      document.getElementById('modeSvgBtn').classList.toggle('active', isSvg);
+      document.getElementById('modeGmapBtn').classList.toggle('active', !isSvg);
+    }
+
+    function getMapSignature() {
+      if (activeTab === 'overview') return 'overview';
+      const day = state.days[activeTab];
+      return day ? `${activeTab}:${day.stops.map(s => s.id).join(',')}` : '';
+    }
+
+    function renderMapPanel(updateGmap = true, forceRebuild = false) {
+      const host = document.getElementById('svgHost');
+      const sig = getMapSignature();
+
+      if (activeTab === 'overview') {
+        document.getElementById('mapHeading').textContent = '曼谷全區手繪地圖';
+        if (forceRebuild || renderedMapKey !== sig) {
+          host.innerHTML = buildOverviewSvg();
+          renderedMapKey = sig;
+        }
+        updateOverviewMapFocusInPlace(updateGmap);
+      } else if (state.days[activeTab]) {
+        const day = state.days[activeTab];
+        document.getElementById('mapHeading').textContent = day.mapHeading;
+        if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+        if (forceRebuild || renderedMapKey !== sig) {
+          host.innerHTML = buildDaySvg(day);
+          renderedMapKey = sig;
+        }
+        updateDayMapFocusInPlace(updateGmap);
+      }
+      syncMapControlsUi();
+    }
+
+    /* In-place Overview focus update: zero innerHTML wipe, 60fps glide */
+    function updateOverviewMapFocusInPlace(updateGmap = true) {
+      const fp = focusedOverviewPlace || OVERVIEW_CLUSTERS[0].places[0];
+      document.getElementById('statusLabel').textContent = fp.name;
+      if (updateGmap) updateGmapFrame(fp.query, false);
+
+      document.querySelectorAll('#svgHost [data-ov-place]').forEach(g => {
+        const isAct = g.dataset.ovPlace === fp.name;
+        g.classList.toggle('is-active', isAct);
+        const c = g.querySelector('.pin-circle');
+        if (c) {
+          c.setAttribute('r', isAct ? '9.5' : '6.5');
+          c.setAttribute('fill', isAct ? '#9A5B4A' : g.dataset.dotColor);
+        }
+      });
+
+      const co = computeOvCalloutPos(fp);
+      const callout = document.getElementById('ovCallout');
+      if (callout) {
+        callout.style.transform = `translate(${co.cx}px, ${co.cy}px)`;
+        const rect = document.getElementById('ovCalloutRect');
+        const txt = document.getElementById('ovCalloutText');
+        if (rect) { rect.setAttribute('x', String(-co.w / 2)); rect.setAttribute('width', String(co.w)); }
+        if (txt) txt.textContent = co.txt;
+      }
+
+      const walker = document.getElementById('kuchiWalker');
+      if (walker) {
+        const { kx, ky } = getKuchiCoords(fp.x, fp.y, 'top');
+        walker.style.transform = `translate(${kx}px, ${ky}px)`;
+      }
+    }
+
+    /* In-place Daily stop focus update: zero innerHTML wipe, 60fps glide */
+    function updateDayMapFocusInPlace(updateGmap = false) {
+      const day = state.days[activeTab];
+      if (!day) return;
+      const cur = day.stops.find(s => s.id === activeStopId) || day.stops[0];
+      if (!cur) return;
+
+      document.getElementById('statusLabel').textContent = `${cur.time} ${cur.short || cur.title}`;
+      if (updateGmap) updateGmapFrame(cur.query, false);
+
+      document.querySelectorAll('#svgHost [data-pin-id]').forEach(g => {
+        const isAct = g.dataset.pinId === cur.id;
+        const fill = g.dataset.fill;
+        g.classList.toggle('is-active', isAct);
+        const c = g.querySelector('.pin-circle');
+        const bg = g.querySelector('.pin-pill-bg');
+        const txt = g.querySelector('.pin-pill-txt');
+        if (c) c.setAttribute('r', isAct ? '22' : '19');
+        if (bg) {
+          bg.setAttribute('fill', isAct ? fill : '#FFFDF8');
+          bg.setAttribute('stroke', isAct ? fill : '#C9BCA4');
+        }
+        if (txt) txt.setAttribute('fill', isAct ? '#FFFDF8' : '#202422');
+      });
+
+      const walker = document.getElementById('kuchiWalker');
+      if (walker) {
+        const { kx, ky } = getKuchiCoords(cur.x, cur.y, cur.lp);
+        walker.style.transform = `translate(${kx}px, ${ky}px)`;
+      }
+    }
+
+    function setupScrollSync() {
+      if (cardObserver) { cardObserver.disconnect(); cardObserver = null; }
+      if (!state.days[activeTab]) return;
+      const rows = document.querySelectorAll('#contentCol [data-stop-row]');
+      if (!rows.length) return;
+
+      cardObserver = new IntersectionObserver((entries) => {
+        if (Date.now() < scrollGuardUntil) return;
+        const visible = entries
+          .filter(en => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+
+        const sid = visible[0].target.dataset.stopRow;
+        if (sid && sid !== activeStopId) {
+          activeStopId = sid;
+          syncDailyCardsInPlace();
+          updateDayMapFocusInPlace(false);
+        }
+      }, { rootMargin: '-38% 0px -44% 0px', threshold: [0.25, 0.6] });
+
+      rows.forEach(r => cardObserver.observe(r));
+    }
+
+    /* =========================================================================
+       5. RENDER TABS, OVERVIEW & DAILY TIMELINE (IN-PLACE DOM MUTATIONS)
+       ========================================================================= */
+    function renderTabs() {
+      const list = document.getElementById('tabList');
+      list.innerHTML = TABS.map(t => `
+        <button type="button" data-tab="${t.id}"
+          class="tab-btn tnum ${t.id === 'game' ? 'game-tab' : ''} ${activeTab === t.id ? 'active' : ''}">
+          ${t.label}
+        </button>`).join('');
+      const activeBtn = list.querySelector('.tab-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+
+    function tagCls(tag, confirmed = false) {
+      if (confirmed || tag.includes('已確認') || tag.includes('已訂')) return 'confirmed';
+      if (tag.includes('買豆') || tag.includes('手沖') || tag.includes('泰北豆')) return 'coffee';
+      if (tag.includes('Grab') || tag.includes('手信')) return 'grab';
+      if (tag.includes('美術館') || tag.includes('留白')) return 'art';
+      if (tag.includes('未訂') || tag.includes('未預約')) return 'warn';
+      return '';
+    }
+
+    function dayShortLabel(dayId) { return dayId ? dayId.replace('day', 'D') : ''; }
+
+    function renderOverviewCol() {
+      document.getElementById('contentCol').innerHTML = `
+        <div class="overview-stack">
+          <div class="info-card">
+            <div class="section-kicker">FLIGHT &amp; STAY</div>
+            <div class="flight-line">
+              <div class="flight-row tnum"><span class="flight-badge">去程</span><span><strong>UO734</strong> · 12/22 (二) 21:40 HKG T2 → 23:40 BKK</span></div>
+              <div class="flight-row"><span class="flight-badge stay">住宿</span><span><strong>Oakwood Studios Soi 36</strong>（預計凌晨抵埗，記得預先通知酒店 Late Check-in）</span></div>
+              <div class="flight-row tnum"><span class="flight-badge">回程</span><span>12/27 (日) 晚機返港</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-bottom:10px;">
+              <div>
+                <div class="section-kicker">CONFIRMED</div>
+                <h2 class="section-title">已落實預約</h2>
+              </div>
+            </div>
+            <div class="confirmed-grid">
+              <button type="button" class="confirmed-jump-card" data-tab="day2">
+                <div>
+                  <div class="cj-time tnum">12/24 (四) 10:00</div>
+                  <div class="cj-name">BELL otonagami salon</div>
+                  <div class="cj-sub">Sukhumvit Soi 39 · 整頭</div>
+                </div>
+                <span class="cj-pill tnum">D2 →</span>
+              </button>
+              <button type="button" class="confirmed-jump-card" data-tab="day3">
+                <div>
+                  <div class="cj-time tnum">12/25 (五) 20:00</div>
+                  <div class="cj-name">IODE</div>
+                  <div class="cj-sub">Sukhumvit Soi 38 · 酒店行 3–5 分鐘</div>
+                </div>
+                <span class="cj-pill tnum">D3 →</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-bottom:10px;">
+              <div>
+                <div class="section-kicker">WISHLIST BY AREA</div>
+                <h2 class="section-title">分區想去清單</h2>
+                <p class="section-hint">點選地點即可喺地圖定位</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              ${OVERVIEW_CLUSTERS.map(reg => `
+                <div class="cluster-card">
+                  <div class="cluster-head">
+                    <div>
+                      <div class="cluster-title">${esc(reg.title)}</div>
+                      <div class="cluster-sub">${esc(reg.sub)}</div>
+                    </div>
+                  </div>
+                  <div class="place-list">
+                    ${reg.places.map(p => {
+                      const isFocused = focusedOverviewPlace && focusedOverviewPlace.name === p.name;
+                      return `
+                        <div class="place-row ${isFocused ? 'is-focused' : ''}" data-ov-row="${esc(p.name)}">
+                          <button type="button" class="place-focus-btn" data-ov-place="${esc(p.name)}">
+                            <span class="place-name">${esc(p.name)}</span>
+                            <span class="cat-badge ${tagCls(p.tag, p.confirmed)}">${esc(p.tag)}</span>
+                          </button>
+                          <div class="day-pills">
+                            ${p.day
+                              ? `<button type="button" class="day-pill-btn tnum" data-tab="${p.day}">${dayShortLabel(p.day)}</button>`
+                              : `<span class="unscheduled-tag">未排日</span>`}
+                          </div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function syncOverviewRowsInPlace() {
+      const targetName = focusedOverviewPlace ? focusedOverviewPlace.name : '';
+      document.querySelectorAll('#contentCol [data-ov-row]').forEach(row => {
+        row.classList.toggle('is-focused', row.dataset.ovRow === targetName);
+      });
+    }
+
+    function renderDayCol(day) {
+      const done = day.stops.filter(s => s.done).length;
+      const isAdding = addingDayId === day.id;
+
+      document.getElementById('contentCol').innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker tnum">${esc(day.code)}</div>
+            <h2 class="section-title">${esc(day.title)}</h2>
+          </div>
+          <span id="dayDoneCounter" class="tnum" style="font-size:12px; color:var(--muted); font-weight:600;">${done}/${day.stops.length}</span>
+        </div>
+
+        <div class="timeline-list">
+          ${day.stops.map((s, idx) => {
+            const isOpen = expandedStopId === s.id;
+            const isAct = activeStopId === s.id;
+            const q = encodeURIComponent(s.query || s.title);
+            const dotCls = s.confirmed ? 'terra' : (s.openSlot ? 'open' : (s.tag.includes('Grab') ? 'gold' : ''));
+
+            return `
+              <div class="timeline-row ${isAct ? 'is-active' : ''}" data-stop-row="${s.id}">
+                <div class="timeline-rail">
+                  <span class="rail-dot tnum ${dotCls}">${idx + 1}</span>
+                  <div class="rail-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <article class="card ${s.confirmed ? 'is-confirmed' : ''} ${s.openSlot ? 'is-open-slot' : ''} ${isAct ? 'is-active' : ''} ${isOpen ? 'is-open' : ''} ${s.done ? 'is-done' : ''}">
+                    <div class="stop-header" data-toggle-stop="${s.id}">
+                      <div class="stop-main">
+                        <div class="stop-meta">
+                          <span class="time-pill tnum">${esc(s.time)}</span>
+                          <span class="cat-badge ${tagCls(s.tag, s.confirmed)}">${esc(s.tag)}</span>
+                        </div>
+                        <h3 class="stop-title">${esc(s.title)}</h3>
+                        <p class="stop-summary">${esc(s.summary)}</p>
+                      </div>
+                      <span class="chevron">▾</span>
+                    </div>
+
+                    <div class="accordion-wrap">
+                      <div class="accordion-inner">
+                        <div class="stop-body">
+                          ${s.tip ? `<p class="tip-text">${esc(s.tip)}</p>` : ''}
+                          <textarea class="memo-area stop-memo-input" data-day="${day.id}" data-idx="${idx}"
+                            placeholder="寫低個人備忘（例如想買邊隻豆、幾點出發）...">${esc(s.memo || '')}</textarea>
+                          <div class="stop-actions-row">
+                            <label class="done-toggle-label">
+                              <input type="checkbox" class="done-checkbox" data-check-stop="${s.id}" ${s.done ? 'checked' : ''} />
+                              <span>已完成</span>
+                            </label>
+                            ${s.custom ? `<button type="button" class="del-custom-btn" data-del-stop="${s.id}">移除此地點</button>` : ''}
+                          </div>
+                          <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener noreferrer" class="nav-full-btn">
+                            Google Maps 導航 ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="add-stop-wrap">
+          ${isAdding ? `
+            <form id="addStopForm" class="add-stop-form" data-day="${day.id}">
+              <div class="add-row">
+                <input type="text" name="time" class="form-input tnum" placeholder="時間 (如 15:00)" />
+                <input type="text" name="title" class="form-input" placeholder="想去地點名稱（必填）" required />
+              </div>
+              <input type="text" name="summary" class="form-input" placeholder="一句備註（例如買豆、食飯）" />
+              <div class="form-btns">
+                <button type="button" class="btn-ghost" id="cancelAddStopBtn">取消</button>
+                <button type="submit" class="btn-solid">加入呢一日</button>
+              </div>
+            </form>
+          ` : `
+            <button type="button" class="add-stop-trigger" id="openAddStopBtn">+ 新增想去地點</button>
+          `}
+        </div>`;
+
+      setupScrollSync();
+    }
+
+    /* In-place Accordion & Done State Sync (60fps smooth expand/collapse) */
+    function syncDailyCardsInPlace() {
+      const day = state.days[activeTab];
+      if (!day) return;
+      document.querySelectorAll('#contentCol [data-stop-row]').forEach(row => {
+        const sid = row.dataset.stopRow;
+        const stop = day.stops.find(s => s.id === sid);
+        const card = row.querySelector('.card');
+        const isAct = sid === activeStopId;
+        const isOpen = sid === expandedStopId;
+        row.classList.toggle('is-active', isAct);
+        if (card) {
+          card.classList.toggle('is-active', isAct);
+          card.classList.toggle('is-open', isOpen);
+          if (stop) card.classList.toggle('is-done', Boolean(stop.done));
+        }
+      });
+      const counter = document.getElementById('dayDoneCounter');
+      if (counter) {
+        const done = day.stops.filter(s => s.done).length;
+        counter.textContent = `${done}/${day.stops.length}`;
+      }
+    }
+
+    function renderApp() {
+      renderTabs();
+      const splitEl = document.getElementById('splitView');
+      const gameEl = document.getElementById('gameView');
+
+      if (activeTab === 'game') {
+        if (cardObserver) cardObserver.disconnect();
+        splitEl.classList.add('hidden');
+        gameEl.classList.remove('hidden');
+        syncGameHud();
+        return;
+      }
+
+      gameEl.classList.add('hidden');
+      splitEl.classList.remove('hidden');
+
+      if (activeTab === 'overview') {
+        if (cardObserver) cardObserver.disconnect();
+        renderOverviewCol();
+      } else if (state.days[activeTab]) {
+        const day = state.days[activeTab];
+        if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+        renderDayCol(day);
+      }
+      renderMapPanel(true, false);
+    }
+
+    /* =========================================================================
+       6. "🎮 打嘴仔" MINI-GAME ENGINE (CLEAN TIMERS & KEYBOARD SUPPORT)
+       ========================================================================= */
+    const HIT_QUOTES = [
+      '啪！打完我個嘴仲點食 Here Hai 蟹肉炒飯呀！',
+      '唔好打喇！一陣要去 Makkha 揼骨㗎！',
+      '腫晒啦！Thong Smith 和牛船麵都吸唔到入口呀！',
+      '喂！Big C 啲椰子糖咁煙韌我點咬呀！',
+      '仲打？！Phil Coffee 啲手沖漏晒出嚟喇！',
+      'BELL 整完個靚頭，個嘴腫到咁點行 Emsphere 呀！',
+      '唔好打喇！一陣食唔到 20:00 IODE 㗎！',
+      '救命！Harudot 買完 Nana 豆都飲唔到喇！',
+      '榮泰魚蛋粉啲湯會辣親我個孖膶腸嘴㗎！',
+      'Jae Wan 薑汁豆花由嘴角流晒出嚟呀！'
+    ];
+
+    const SILENT_RECOVER_QUOTES = [
+      '呼…終於消返腫，仲趕得切去食 Thong Smith！',
+      '呼～個嘴返嚟啦！即刻去飲杯手沖先！'
+    ];
+
+    const PROP_QUOTES = {
+      chayen: ['冰凍泰奶救返條命！少甜正到痺！', '咕嚕咕嚕～飲啖泰奶即刻消晒腫！'],
+      massage: ['師傅呢下正呀！啱啱好去 Makkha 鬆一鬆！', '按到個人軟晒～陣間去 Emsphere 行街！'],
+      chill: ['嘩…個世界慢晒…突然好想掃晒成架 Big C 椰子糖…', '好 Chill 呀…浮緊喺半空咁…不如叫多份 Here Hai 先…'],
+      mango: ['椰漿加甜芒果無敵！食完再戰 Thong Smith！', '甜到入心！兩隻腳仔都開心到彈起！']
+    };
+
+    const game = {
+      score: 0, total: 0, combo: 0, swell: 0, muted: false, tilt: 1,
+      lastSlapTime: 0, comboTimer: null, recoverTimer: null,
+      deflateInterval: null, propTimer: null, audioCtx: null
+    };
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(GAME_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          game.total = Number(p.total) || 0;
+          game.muted = Boolean(p.muted);
+        }
+      } catch (e) {}
+    }
+
+    function saveGame() {
+      try { localStorage.setItem(GAME_KEY, JSON.stringify({ total: game.total, muted: game.muted })); } catch (e) {}
+    }
+
+    function getAudio() {
+      if (game.muted) return null;
+      if (!game.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) game.audioCtx = new AC();
+      }
+      if (game.audioCtx && game.audioCtx.state === 'suspended') game.audioCtx.resume().catch(() => {});
+      return game.audioCtx;
+    }
+
+    function playSlapSfx(combo) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.045);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1300 + Math.min(combo * 24, 650), now);
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.28, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        src.connect(bp); bp.connect(ng); ng.connect(ctx.destination); src.start(now);
+
+        const osc = ctx.createOscillator(), og = ctx.createGain();
+        const f = 250 + Math.min(combo * 14, 240);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.85, now + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.88, now + 0.13);
+        og.gain.setValueAtTime(0.16, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(og); og.connect(ctx.destination); osc.start(now); osc.stop(now + 0.145);
+      } catch (e) {}
+    }
+
+    function playPropSfx(type) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        if (type === 'chayen') {
+          [340, 440, 587, 880].forEach((hz, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = i < 2 ? 'sine' : 'triangle';
+            const t = now + i * 0.08;
+            o.frequency.setValueAtTime(hz, t);
+            g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.23);
+          });
+        } else if (type === 'massage') {
+          [261.6, 329.6, 392.0, 523.2].forEach((hz) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(hz, now);
+            g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.75);
+          });
+        } else if (type === 'chill') {
+          const o = ctx.createOscillator(), lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(220, now);
+          o.frequency.exponentialRampToValueAtTime(175, now + 0.8);
+          lfo.frequency.setValueAtTime(5.5, now); lfoGain.gain.setValueAtTime(12, now);
+          lfo.connect(lfoGain); lfoGain.connect(o.frequency);
+          g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); lfo.start(now); o.stop(now + 0.88); lfo.stop(now + 0.88);
+        } else {
+          [523.2, 659.2, 783.9, 1046.5, 1318.5].forEach((hz, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; const t = now + i * 0.06;
+            o.frequency.setValueAtTime(hz, t);
+            g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.22);
+          });
+        }
+      } catch (e) {}
+    }
+
+    const ALL_EYES = [
+      'eyesNormal', 'eyesBlink', 'eyesSurprised', 'eyesWince', 'eyesTeary',
+      'eyesWorried', 'eyesPout', 'eyesDizzy', 'eyesHappy', 'eyesBliss', 'eyesChill', 'eyesStarry'
+    ];
+
+    function setEyes(id) {
+      ALL_EYES.forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.classList.toggle('hidden', k !== id);
+      });
+    }
+
+    function setSpeech(txt) {
+      const b = document.getElementById('gameBubble');
+      document.getElementById('gameSpeech').textContent = txt;
+      b.classList.remove('bubble-pop'); void b.offsetWidth; b.classList.add('bubble-pop');
+    }
+
+    function syncGameHud() {
+      document.getElementById('gameScore').textContent = game.score;
+      document.getElementById('gameTotal').textContent = game.total;
+      document.getElementById('gameMuteBtn').textContent = game.muted ? '🔇' : '🔊';
+    }
+
+    function updateSwellVisuals(hitNow = false) {
+      const s = game.swell;
+      const lips = document.getElementById('gameLipsGroup');
+      const u = document.getElementById('lipUpper');
+      const l = document.getElementById('lipLower');
+      const gloss = document.getElementById('lipGloss');
+      const flush = document.getElementById('gameCheekFlush');
+      const sweat = document.getElementById('gameSweat');
+      const stars = document.getElementById('gameDizzyStars');
+      const tremble = document.getElementById('gameTrembleWrap');
+
+      let col = '#97BC2E', scale = 1;
+      if (s >= 75) { col = '#C74C54'; scale = 1.44; }
+      else if (s >= 42) { col = '#D47276'; scale = 1.26; }
+      else if (s >= 15) { col = '#CFA17C'; scale = 1.12; }
+
+      u.setAttribute('fill', col); l.setAttribute('fill', col);
+      gloss.setAttribute('opacity', s >= 40 ? String(Math.min(1, (s - 32) / 50)) : '0');
+      flush.setAttribute('opacity', s >= 20 ? String(Math.min(0.95, (s - 15) / 55)) : '0');
+      sweat.setAttribute('opacity', s >= 32 ? '1' : '0');
+      stars.classList.toggle('hidden', s < 75);
+      tremble.classList.toggle('trembling', s >= 75);
+
+      if (hitNow) {
+        lips.style.transform = `scale(${(scale * 1.16).toFixed(2)}, ${(scale * 0.78).toFixed(2)}) rotate(${game.tilt * 4}deg)`;
+        setTimeout(() => { lips.style.transform = `scale(${scale.toFixed(2)}, ${(scale * 1.03).toFixed(2)})`; }, 72);
+      } else {
+        lips.style.transform = `scale(${scale.toFixed(2)}, ${scale.toFixed(2)})`;
+      }
+    }
+
+    function spawnTapFx(clientX, clientY, combo) {
+      const stage = document.getElementById('gameStage');
+      const layer = document.getElementById('gameFxLayer');
+      const r = stage.getBoundingClientRect();
+      const x = clientX ? clientX - r.left : r.width / 2;
+      const y = clientY ? clientY - r.top : r.height * 0.54;
+
+      const sp = document.createElement('div');
+      sp.className = 'fx-spark'; sp.style.left = `${x}px`; sp.style.top = `${y}px`;
+      sp.innerHTML = `<svg viewBox="0 0 80 80" width="72" height="72"><polygon points="40,6 47,26 68,18 55,36 75,44 54,50 64,69 44,57 38,76 32,57 12,67 24,49 5,41 25,35 14,16 34,26" fill="#FFFDF9" fill-opacity="0.9" stroke="${combo >= 15 ? '#C74C54' : '#9A5B4A'}" stroke-width="3.2" stroke-linejoin="round"/></svg>`;
+      layer.appendChild(sp); setTimeout(() => sp.remove(), 360);
+
+      const pop = document.createElement('div');
+      pop.className = 'fx-pop'; pop.style.left = `${x + (Math.random() * 24 - 12)}px`; pop.style.top = `${y - 16}px`;
+      pop.style.fontSize = combo >= 15 ? '22px' : '19px';
+      pop.style.color = combo >= 10 ? '#C74C54' : (combo >= 5 ? '#9A5B4A' : '#1F3A32');
+      pop.textContent = combo % 3 === 0 ? '啪! +1 💥' : '+1';
+      layer.appendChild(pop); setTimeout(() => pop.remove(), 680);
+    }
+
+    function ensureAutoDeflateLoop() {
+      if (game.deflateInterval) return;
+      game.deflateInterval = setInterval(() => {
+        if (game.swell <= 0) {
+          clearInterval(game.deflateInterval); game.deflateInterval = null;
+          return;
+        }
+        if (Date.now() - game.lastSlapTime >= 2000) {
+          const wasSwollen = game.swell >= 15;
+          game.swell = Math.max(0, game.swell - 25);
+          updateSwellVisuals(false);
+          if (game.swell === 0) {
+            setEyes('eyesNormal');
+            if (wasSwollen) setSpeech(SILENT_RECOVER_QUOTES[Math.floor(Math.random() * SILENT_RECOVER_QUOTES.length)]);
+            clearInterval(game.deflateInterval); game.deflateInterval = null;
+          } else if (game.swell < 42) {
+            setEyes('eyesPout');
+          }
+        }
+      }, 800);
+    }
+
+    function clearAllProps() {
+      clearTimeout(game.propTimer);
+      ['propChaYen', 'propMassage', 'propChill', 'propMango'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden'); el.classList.remove('prop-anim');
+      });
+      document.getElementById('gameStage').classList.remove('chill-tint');
+      const mw = document.getElementById('gameMotionWrap');
+      mw.classList.remove('anim-tiptoe', 'anim-massage', 'anim-chill', 'anim-mango');
+      mw.classList.add('idle-breath');
+
+      const fL = document.getElementById('footL'), fR = document.getElementById('footR');
+      fL.classList.remove('wiggle-l', 'dangle-l'); fR.classList.remove('wiggle-r', 'dangle-r');
+      fL.style.transform = ''; fR.style.transform = '';
+
+      const sh = document.getElementById('groundShadow');
+      sh.style.transform = 'scale(1)'; sh.style.opacity = '1';
+      document.getElementById('cheekL').setAttribute('fill', '#EFE035');
+      document.getElementById('cheekR').setAttribute('fill', '#EFE035');
+    }
+
+    function onSlap(e) {
+      if (e) e.preventDefault();
+      clearAllProps();
+      game.lastSlapTime = Date.now();
+      game.score += 1; game.total += 1; game.combo += 1;
+      game.swell = Math.min(100, game.swell + 6.5);
+      game.tilt *= -1;
+      saveGame();
+
+      syncGameHud();
+      const scEl = document.getElementById('gameScore');
+      scEl.classList.remove('score-bump'); void scEl.offsetWidth; scEl.classList.add('score-bump');
+
+      playSlapSfx(game.combo);
+      spawnTapFx(e && e.clientX ? e.clientX : 0, e && e.clientY ? e.clientY : 0, game.combo);
+
+      const rig = document.getElementById('gameKuchiRig');
+      const hat = document.getElementById('gameHatGroup');
+      const fL = document.getElementById('footL'), fR = document.getElementById('footR');
+      const sh = document.getElementById('groundShadow');
+
+      rig.style.transform = `translate(${(game.tilt * 8).toFixed(1)}px, -8px) scale(1.06, 0.93) rotate(${(game.tilt * 6.5).toFixed(1)}deg)`;
+      hat.style.transform = `translate(${(-game.tilt * 7).toFixed(1)}px, -9px) rotate(${(-game.tilt * 14).toFixed(1)}deg)`;
+      fL.style.transform = `translateY(-6px) rotate(${game.tilt > 0 ? -20 : 12}deg)`;
+      fR.style.transform = `translateY(-6px) rotate(${game.tilt > 0 ? -12 : 20}deg)`;
+      sh.style.transform = 'scale(0.86)';
+
+      clearTimeout(game.recoverTimer);
+      game.recoverTimer = setTimeout(() => {
+        rig.style.transform = 'translate(0, 0) scale(1, 1) rotate(0deg)';
+        hat.style.transform = 'translate(0, 0) rotate(0deg)';
+        fL.style.transform = ''; fR.style.transform = ''; sh.style.transform = 'scale(1)';
+      }, 125);
+
+      if (game.swell >= 75) setEyes(['eyesDizzy', 'eyesTeary', 'eyesPout'][game.combo % 3]);
+      else if (game.swell >= 42) setEyes(['eyesWince', 'eyesTeary', 'eyesWorried', 'eyesPout'][game.combo % 4]);
+      else setEyes(['eyesSurprised', 'eyesWince', 'eyesWorried'][game.combo % 3]);
+
+      updateSwellVisuals(true);
+      if (game.combo === 1 || game.combo % 3 === 0) {
+        setSpeech(HIT_QUOTES[Math.floor(Math.random() * HIT_QUOTES.length)]);
+      }
+
+      clearTimeout(game.comboTimer);
+      game.comboTimer = setTimeout(() => {
+        game.combo = 0;
+        if (game.swell >= 42) setEyes('eyesPout');
+      }, 1800);
+
+      ensureAutoDeflateLoop();
+    }
+
+    function triggerProp(type) {
+      clearAllProps();
+      clearTimeout(game.comboTimer);
+      clearTimeout(game.recoverTimer);
+      playPropSfx(type);
+
+      game.swell = 0; game.combo = 0;
+      updateSwellVisuals(false);
+
+      const quotes = PROP_QUOTES[type] || PROP_QUOTES.chayen;
+      setSpeech(quotes[Math.floor(Math.random() * quotes.length)]);
+
+      const lips = document.getElementById('gameLipsGroup');
+      const mw = document.getElementById('gameMotionWrap');
+      const fL = document.getElementById('footL'), fR = document.getElementById('footR');
+      const sh = document.getElementById('groundShadow');
+
+      if (type === 'chayen') {
+        setEyes('eyesHappy');
+        document.getElementById('cheekL').setAttribute('fill', '#F4C645');
+        document.getElementById('cheekR').setAttribute('fill', '#F4C645');
+        lips.style.transform = 'scale(0.84, 1.08) translateX(6px)';
+        mw.classList.remove('idle-breath'); mw.classList.add('anim-tiptoe');
+        fL.style.transform = 'rotate(-10deg)'; fR.style.transform = 'rotate(10deg)';
+        const el = document.getElementById('propChaYen');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'massage') {
+        setEyes('eyesBliss');
+        document.getElementById('cheekL').setAttribute('fill', '#F2A399');
+        document.getElementById('cheekR').setAttribute('fill', '#F2A399');
+        mw.classList.remove('idle-breath'); mw.classList.add('anim-massage');
+        fL.classList.add('wiggle-l'); fR.classList.add('wiggle-r');
+        const el = document.getElementById('propMassage');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'chill') {
+        setEyes('eyesChill');
+        document.getElementById('gameStage').classList.add('chill-tint');
+        lips.style.transform = 'scale(1.06, 0.88)';
+        mw.classList.remove('idle-breath'); mw.classList.add('anim-chill');
+        fL.classList.add('dangle-l'); fR.classList.add('dangle-r');
+        sh.style.transform = 'scale(0.72)'; sh.style.opacity = '0.55';
+        const el = document.getElementById('propChill');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'mango') {
+        setEyes('eyesStarry');
+        mw.classList.remove('idle-breath'); mw.classList.add('anim-mango');
+        fL.classList.add('wiggle-l'); fR.classList.add('wiggle-r');
+        const el = document.getElementById('propMango');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      }
+
+      game.propTimer = setTimeout(() => {
+        clearAllProps();
+        lips.style.transform = 'scale(1, 1)';
+        if (game.swell === 0) setEyes('eyesNormal');
+      }, 1600);
+    }
+
+    function startIdleBlink() {
+      setInterval(() => {
+        if (activeTab !== 'game' || game.swell > 0) return;
+        const normal = document.getElementById('eyesNormal');
+        if (normal && !normal.classList.contains('hidden')) {
+          setEyes('eyesBlink');
+          setTimeout(() => {
+            if (game.swell === 0 && !document.getElementById('eyesBlink').classList.contains('hidden')) {
+              setEyes('eyesNormal');
+            }
+          }, 150);
+        }
+      }, 3600);
+    }
+
+    /* =========================================================================
+       7. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    function openHotelModal() { document.getElementById('hotelModalBackdrop').classList.add('is-visible'); }
+    function closeHotelModal() { document.getElementById('hotelModalBackdrop').classList.remove('is-visible'); }
+
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-tab]');
+      if (tab) {
+        activeTab = tab.dataset.tab;
+        expandedStopId = null;
+        addingDayId = null;
+        if (state.days[activeTab]) activeStopId = state.days[activeTab].stops[0]?.id || null;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const modeBtn = e.target.closest('[data-map-mode]');
+      if (modeBtn) {
+        mapMode = modeBtn.dataset.mapMode;
+        syncMapControlsUi();
+        if (mapMode === 'gmap') updateGmapFrame(currentMapQuery, true);
+        return;
+      }
+
+      const ovPlaceBtn = e.target.closest('[data-ov-place]');
+      if (ovPlaceBtn && activeTab === 'overview') {
+        const pname = ovPlaceBtn.dataset.ovPlace;
+        for (const reg of OVERVIEW_CLUSTERS) {
+          const found = reg.places.find(p => p.name === pname);
+          if (found) {
+            focusedOverviewPlace = found;
+            syncOverviewRowsInPlace();
+            updateOverviewMapFocusInPlace(true);
+            break;
+          }
+        }
+        return;
+      }
+
+      const pin = e.target.closest('[data-pin-id]');
+      if (pin && state.days[activeTab]) {
+        const sid = pin.dataset.pinId;
+        scrollGuardUntil = Date.now() + 750;
+        activeStopId = sid;
+        expandedStopId = sid;
+        syncDailyCardsInPlace();
+        updateDayMapFocusInPlace(true);
+        document.querySelector(`[data-stop-row="${sid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const tog = e.target.closest('[data-toggle-stop]');
+      if (tog && state.days[activeTab]) {
+        const sid = tog.dataset.toggleStop;
+        scrollGuardUntil = Date.now() + 750;
+        expandedStopId = expandedStopId === sid ? null : sid;
+        activeStopId = sid;
+        syncDailyCardsInPlace();
+        updateDayMapFocusInPlace(true);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-stop]');
+      if (delBtn && state.days[activeTab]) {
+        const sid = delBtn.dataset.delStop;
+        const day = state.days[activeTab];
+        day.stops = day.stops.filter(s => s.id !== sid);
+        if (activeStopId === sid) activeStopId = day.stops[0]?.id || null;
+        if (expandedStopId === sid) expandedStopId = null;
+        saveTrip();
+        renderDayCol(day);
+        renderMapPanel(true, true);
+        showToast('已移除自訂地點');
+        return;
+      }
+
+      if (e.target.id === 'openAddStopBtn' && state.days[activeTab]) {
+        addingDayId = activeTab;
+        renderDayCol(state.days[activeTab]);
+        document.querySelector('#addStopForm input[name="title"]')?.focus();
+        return;
+      }
+
+      if (e.target.id === 'cancelAddStopBtn' && state.days[activeTab]) {
+        addingDayId = null;
+        renderDayCol(state.days[activeTab]);
+        return;
+      }
+
+      const propBtn = e.target.closest('[data-prop]');
+      if (propBtn) { triggerProp(propBtn.dataset.prop); return; }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('stop-memo-input')) {
+        const d = e.target.dataset.day, i = Number(e.target.dataset.idx);
+        if (state.days[d] && state.days[d].stops[i]) {
+          state.days[d].stops[i].memo = e.target.value;
+          saveTrip();
+        }
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('done-checkbox') && state.days[activeTab]) {
+        const sid = e.target.dataset.checkStop;
+        const stop = state.days[activeTab].stops.find(s => s.id === sid);
+        if (stop) {
+          stop.done = e.target.checked;
+          saveTrip();
+          syncDailyCardsInPlace();
+        }
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      if (e.target.id === 'addStopForm') {
+        e.preventDefault();
+        const dayId = e.target.dataset.day;
+        const day = state.days[dayId];
+        if (!day) return;
+
+        const fd = new FormData(e.target);
+        const title = String(fd.get('title') || '').trim();
+        const time = String(fd.get('time') || '').trim() || '彈性';
+        const summary = String(fd.get('summary') || '').trim() || '自訂想去地點';
+        if (!title) return;
+
+        const count = day.stops.length;
+        const newStop = {
+          id: `${dayId}-c-${Date.now()}`,
+          time, tag: '自訂', confirmed: false, openSlot: false, done: false, custom: true,
+          title, short: title.slice(0, 8), summary, tip: '', query: `${title} Bangkok`,
+          x: Math.min(640, 180 + (count * 125) % 440),
+          y: count % 2 === 0 ? 168 : 346,
+          lp: count % 2 === 0 ? 'top' : 'bottom',
+          memo: ''
+        };
+
+        day.stops.push(newStop);
+        activeStopId = newStop.id;
+        expandedStopId = newStop.id;
+        addingDayId = null;
+        saveTrip();
+        renderDayCol(day);
+        renderMapPanel(true, true);
+        showToast('已加入想去地點');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeHotelModal();
+    });
+
+    document.getElementById('hotelBtn').addEventListener('click', openHotelModal);
+    document.getElementById('closeHotelModal').addEventListener('click', closeHotelModal);
+    document.getElementById('hotelModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'hotelModalBackdrop') closeHotelModal();
+    });
+    document.getElementById('copyHotelBtn').addEventListener('click', () => {
+      copyText('โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36) 28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110', '已複製泰文地址');
+    });
+
+    // Clear Map Size Controls: [放大 / 標準] + [收起] + [展開地圖]
+    document.getElementById('expandToggleBtn').addEventListener('click', () => {
+      mapSize = mapSize === 'expanded' ? 'standard' : 'expanded';
+      syncMapControlsUi();
+    });
+    document.getElementById('collapseBtn').addEventListener('click', () => {
+      mapSize = 'collapsed';
+      syncMapControlsUi();
+    });
+    document.getElementById('expandCollapsedBtn').addEventListener('click', () => {
+      mapSize = 'standard';
+      syncMapControlsUi();
+    });
+
+    // Mini-Game Controls (Pointer + Keyboard)
+    const tapArea = document.getElementById('gameTapArea');
+    tapArea.addEventListener('pointerdown', onSlap);
+    tapArea.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') onSlap(e);
+    });
+    document.getElementById('gameMuteBtn').addEventListener('click', () => {
+      game.muted = !game.muted; saveGame(); syncGameHud();
+      showToast(game.muted ? '已靜音' : '已開啟音效');
+    });
+    document.getElementById('gameResetBtn').addEventListener('click', () => {
+      game.score = 0; game.combo = 0; game.swell = 0;
+      clearAllProps(); syncGameHud(); updateSwellVisuals(false);
+      setEyes('eyesNormal'); setSpeech('重嚟過！快啲打我個嘴啦！');
+      showToast('已重設本局分數');
+    });
+
+    window.addEventListener('resize', syncTabsHeightVar);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerMascot').innerHTML = `<svg viewBox="-36 -38 72 74" width="28" height="28">${kuchiTokenSvg()}</svg>`;
+      loadGame();
+      renderApp();
+      syncTabsHeightVar();
+      startIdleBlink();
+    });
+  </script>
+</body>
+</html>
