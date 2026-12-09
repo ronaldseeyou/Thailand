@@ -1,0 +1,3581 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>曼谷聖誕手沖誌 · Dec 22–27, 2026</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — LOW-SATURATION JAPANESE EDITORIAL / VINTAGE TRAVEL ZINE
+       ========================================================================= */
+    :root {
+      --bg-paper: #F6F3EC;
+      --bg-card: #FCFBF8;
+      --bg-pure: #FFFFFF;
+      --bg-parchment: #F7F3E6;
+      --hairline: #E5DFD2;
+      --hairline-strong: #D4CBB7;
+      --pine: #1F3A32;
+      --pine-soft: rgba(31, 58, 50, 0.08);
+      --gold: #A68246;
+      --gold-soft: rgba(166, 130, 70, 0.13);
+      --terra: #9A5B4A;
+      --terra-soft: rgba(154, 91, 74, 0.12);
+      --slate: #4B6B7C;
+      --slate-soft: rgba(75, 107, 124, 0.12);
+      --ink: #222624;
+      --muted: #625D53;
+      --tabs-h: 48px;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 2px 10px rgba(31, 58, 50, 0.045);
+      --shadow-float: 0 8px 24px rgba(31, 58, 50, 0.09);
+      --font-sans: "PingFang HK", "Noto Sans TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* iOS Safari Sticky Guard: Never set overflow:hidden on html/body */
+    html {
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.54;
+      font-size: 14.5px;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. MINIMAL EDITORIAL HEADER (DYNAMIC MASCOT + SINGLE "🏠 回酒店" BUTTON)
+       ========================================================================= */
+    .brand-header {
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mascot {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--hairline-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.15s ease;
+    }
+    .brand-mascot:hover { border-color: var(--pine); }
+    .brand-mascot:active { transform: scale(0.92); }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hotel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--pine);
+      color: var(--bg-card);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .hotel-btn:active { opacity: 0.86; transform: scale(0.97); }
+
+    /* =========================================================================
+       3. STICKY 7-TAB NAVIGATION BAR
+       ========================================================================= */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tabs-fade-wrap { position: relative; }
+    .tabs-fade-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(246, 243, 236, 0), rgba(246, 243, 236, 0.96));
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 24px 7px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      height: 33px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn.active { background: var(--pine); color: var(--bg-card); }
+    .tab-btn.game-tab { color: var(--terra); }
+    .tab-btn.game-tab.active { background: var(--terra); color: var(--bg-card); }
+
+    /* =========================================================================
+       4. MAIN LAYOUT & REAL-ZOOM STICKY MAP (116px BOTTOM CLEARANCE)
+       ========================================================================= */
+    .main-wrap {
+      padding-top: 12px;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    }
+
+    .split-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .map-sticky-col {
+      position: sticky;
+      top: var(--tabs-h);
+      z-index: 40;
+      margin: 0 -16px;
+      padding: 0 16px 8px;
+      background: linear-gradient(180deg, var(--bg-paper) 88%, rgba(246, 243, 236, 0) 100%);
+    }
+
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .map-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn.active { background: var(--pine); color: var(--bg-card); }
+
+    .ctrl-pill {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      color: var(--pine);
+      white-space: nowrap;
+      transition: background-color 0.14s ease;
+    }
+    .ctrl-pill:active { background: var(--pine-soft); }
+
+    /* Clean 16:10 Mobile Aspect Ratio (zero wasted cream space!) */
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-parchment);
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .map-card.size-expanded .map-viewport {
+      aspect-ratio: auto;
+      height: min(62vh, 460px);
+    }
+    .map-card.size-collapsed .map-header,
+    .map-card.size-collapsed .map-viewport { display: none; }
+    .map-card.size-collapsed .map-footer-bar { border-top: none; height: 44px; min-height: 44px; }
+
+    .svg-host {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .svg-host.is-zoomed {
+      touch-action: none;
+      cursor: grab;
+    }
+    .svg-host.is-dragging {
+      cursor: grabbing;
+    }
+    .svg-host svg { width: 100%; height: 100%; display: block; }
+
+    /* Unobtrusive Floating Zoom Mini-Controls inside SVG Viewport */
+    .zoom-fab-group {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(252, 251, 248, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      box-shadow: 0 3px 10px rgba(31, 58, 50, 0.12);
+    }
+
+    .zoom-fab-btn {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease;
+    }
+    .zoom-fab-btn:hover { background: var(--pine-soft); }
+    .zoom-fab-btn:active { background: var(--pine); color: var(--bg-card); }
+
+    .gmap-host { width: 100%; height: 100%; background: var(--bg-paper); }
+    .gmap-host iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .map-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      min-height: 44px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg-card);
+      font-size: 12.5px;
+    }
+
+    .status-spot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .map-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 29px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .mini-link.primary { background: var(--pine); color: var(--bg-card); border-color: var(--pine); }
+    .mini-link.accent { background: var(--terra); color: var(--bg-card); border-color: var(--terra); }
+    .mini-link.expand-btn {
+      display: none;
+      background: var(--gold-soft);
+      border-color: rgba(166, 130, 70, 0.38);
+      color: #7A5C28;
+    }
+    .map-card.size-collapsed .mini-link.expand-btn { display: inline-flex; }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 28px; }
+      .main-wrap { padding-top: 22px; }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        gap: 26px;
+        align-items: start;
+      }
+      .map-sticky-col {
+        position: sticky;
+        top: calc(var(--tabs-h) + 18px);
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      .map-viewport { aspect-ratio: 16 / 10; }
+      .map-card.size-expanded .map-viewport { height: 540px; }
+    }
+
+    /* =========================================================================
+       5. 60FPS GPU-ACCELERATED SVG MAP MICRO-ANIMATIONS
+       ========================================================================= */
+    .kuchi-walker {
+      will-change: transform;
+      transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .kuchi-dir-wrap {
+      transform-origin: 0px 0px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes kuchiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .kuchi-bob { animation: kuchiBob 2.3s ease-in-out infinite; }
+
+    @keyframes kuchiHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      28% { transform: translateY(-16px) scale(0.92, 1.1); }
+      68% { transform: translateY(-4px) scale(0.97, 1.04); }
+      85% { transform: translateY(2px) scale(1.11, 0.87); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    .kuchi-hop-wrap.is-hopping {
+      transform-origin: 0px 28px;
+      animation: kuchiHop 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popBadge {
+      0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+      18% { opacity: 1; transform: translateY(-2px) scale(1.12); }
+      78% { opacity: 1; transform: translateY(-4px) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.85); }
+    }
+    .kuchi-context-pop {
+      animation: popBadge 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes footprintFade {
+      0% { opacity: 0; transform: scale(0.5); }
+      25% { opacity: 0.72; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.85); }
+    }
+    .kuchi-footprint {
+      animation: footprintFade 1.1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes routeMarch { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+    .route-animated { animation: routeMarch 1.45s linear infinite; }
+
+    @keyframes btsGlide {
+      0%, 100% { transform: translateX(-28px); }
+      50% { transform: translateX(28px); }
+    }
+    .anim-bts-glide { animation: btsGlide 9s ease-in-out infinite; }
+
+    @keyframes boatDrift {
+      0%, 100% { transform: translate(0px, -12px); }
+      50% { transform: translate(4px, 14px); }
+    }
+    .anim-boat-drift { animation: boatDrift 8.5s ease-in-out infinite; }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(3px); }
+      45% { opacity: 0.72; transform: translateY(-2px); }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+    .anim-steam { animation: steamRise 2.6s ease-in-out infinite; }
+
+    @keyframes twinkleLight {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .anim-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkleLight 2.4s ease-in-out infinite;
+    }
+
+    @keyframes planeFly {
+      0%, 100% { transform: translate(-10px, 8px); }
+      50% { transform: translate(12px, -10px); }
+    }
+    .anim-plane-fly { animation: planeFly 4.5s ease-in-out infinite; }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.82); opacity: 0.58; }
+      72% { transform: scale(1.52); opacity: 0; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    .map-pin-group { cursor: pointer; }
+    .map-pin-group .pin-halo { opacity: 0; transition: opacity 0.22s ease; }
+    .map-pin-group.is-active .pin-halo { opacity: 1; }
+    .map-pin-group .pin-pulse-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+    .map-pin-group.is-active .pin-pulse-ring {
+      animation: radarPulse 1.85s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+    .map-pin-group .pin-circle {
+      transition: r 0.24s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.15s ease;
+    }
+    .map-pin-group:hover .pin-circle { filter: brightness(0.92); }
+    .map-pin-group .pin-label-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .map-pin-group.is-active .pin-label-wrap { transform: scale(1.1); }
+
+    .cand-landmark { cursor: pointer; }
+    .cand-landmark:hover { filter: brightness(0.95); }
+    .cand-landmark.is-selected .cand-badge {
+      fill: #9A5B4A;
+      stroke: #FFFDF8;
+    }
+    .cand-landmark.is-selected .cand-text { fill: #FFFDF8; }
+
+    .ov-callout {
+      will-change: transform;
+      transition: transform 0.38s cubic-bezier(0.22, 1.08, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       6. OVERVIEW, WISHLIST ASSIGN SELECT & TIMELINE ACCORDION CARDS
+       ========================================================================= */
+    .content-col { min-width: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .overview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .flight-line {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .flight-row { display: flex; align-items: flex-start; gap: 8px; }
+
+    .confirmed-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .confirmed-grid { grid-template-columns: 1fr 1fr; } }
+
+    .confirmed-jump-card {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(154, 91, 74, 0.38);
+      border-radius: var(--radius-card);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .confirmed-jump-card:hover { border-color: var(--terra); }
+    .confirmed-jump-card:active { transform: scale(0.985); }
+
+    .cj-time { font-size: 11.5px; font-weight: 700; color: var(--terra); }
+    .cj-name { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .cj-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cj-pill {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--terra-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cluster-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .cluster-head {
+      width: 100%;
+      text-align: left;
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(31, 58, 50, 0.035);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.14s ease;
+    }
+    .cluster-head:hover { background: rgba(31, 58, 50, 0.07); }
+
+    .cluster-title { font-size: 14.5px; font-weight: 700; color: var(--pine); }
+    .cluster-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .cluster-zoom-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .place-list { display: flex; flex-direction: column; }
+
+    .place-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 0.14s ease;
+    }
+    .place-row:last-child { border-bottom: none; }
+    .place-row.is-focused { background: var(--pine-soft); }
+
+    .place-focus-btn {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 2px 0;
+    }
+    .place-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+
+    .day-pills { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .day-pill-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--pine-soft);
+      border: 1px solid rgba(31, 58, 50, 0.22);
+      color: var(--pine);
+      transition: all 0.14s ease;
+    }
+    .day-pill-btn:hover { background: var(--pine); color: var(--bg-card); border-color: var(--pine); }
+
+    .assign-select {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      cursor: pointer;
+      outline: none;
+    }
+    .assign-select:focus { border-color: var(--pine); }
+
+    /* Day Completion Celebration Banner (2 Hugging Kuchipatchis!) */
+    .celebrate-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #FCFBF8 0%, #F1EFE5 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .celebrate-text { flex: 1; min-width: 0; }
+    .celebrate-title { font-size: 14px; font-weight: 700; color: var(--pine); }
+    .celebrate-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Timeline Accordion Cards */
+    .timeline-list { display: flex; flex-direction: column; }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 16px;
+    }
+
+    .rail-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .rail-dot.terra { background: var(--terra); }
+    .rail-dot.gold { background: var(--gold); }
+    .rail-dot.open { background: var(--slate); }
+    .timeline-row.is-active .rail-dot { transform: scale(1.14); }
+
+    .rail-line { width: 1.5px; flex: 1; background: var(--hairline-strong); margin-top: 6px; }
+    .timeline-row:last-child .rail-line { display: none; }
+
+    .timeline-content { min-width: 0; padding-bottom: 12px; }
+    .timeline-row:last-child .timeline-content { padding-bottom: 0; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .card.is-confirmed { border-color: rgba(154, 91, 74, 0.45); }
+    .card.is-open-slot { border-style: dashed; border-color: var(--hairline-strong); }
+    .card.is-active { border-color: rgba(31, 58, 50, 0.44); box-shadow: var(--shadow-float); }
+    .card.is-active.is-confirmed { border-color: var(--terra); }
+    .card.is-done { opacity: 0.56; }
+
+    .stop-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stop-main { flex: 1; min-width: 0; }
+    .stop-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .time-pill { font-size: 12.5px; font-weight: 700; color: var(--pine); letter-spacing: 0.02em; }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1.5px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-paper);
+      color: var(--muted);
+    }
+    .cat-badge.confirmed { background: var(--terra-soft); color: var(--terra); }
+    .cat-badge.coffee { background: var(--pine-soft); color: var(--pine); }
+    .cat-badge.grab { background: var(--gold-soft); color: #7A5C28; }
+    .cat-badge.art { background: var(--slate-soft); color: var(--slate); }
+    .cat-badge.warn { background: var(--terra-soft); color: var(--terra); }
+
+    .stop-title { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.35; }
+    .card.is-done .stop-title { text-decoration: line-through; color: var(--muted); }
+    .stop-summary { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.46; }
+
+    .chevron { font-size: 13px; color: var(--muted); padding-top: 2px; flex-shrink: 0; transition: transform 0.22s ease; }
+    .card.is-open .chevron { transform: rotate(180deg); color: var(--pine); }
+
+    .accordion-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.is-open .accordion-wrap { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+
+    .stop-body {
+      padding: 13px 16px 15px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tip-text { font-size: 13.5px; color: var(--ink); line-height: 1.54; }
+
+    .memo-area {
+      width: 100%;
+      min-height: 60px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+      line-height: 1.5;
+    }
+    .memo-area:focus { background: var(--bg-pure); border-color: var(--pine); }
+
+    .stop-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .done-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .done-checkbox { width: 17px; height: 17px; accent-color: var(--pine); cursor: pointer; }
+
+    .del-custom-btn { font-size: 12px; font-weight: 600; color: var(--terra); padding: 4px 8px; border-radius: 8px; }
+    .del-custom-btn:hover { background: var(--terra-soft); }
+
+    .nav-full-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+    .nav-full-btn:active { opacity: 0.88; }
+
+    .add-stop-wrap { margin-top: 14px; }
+    .add-stop-trigger {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-card);
+      border: 1.5px dashed var(--hairline-strong);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(252, 251, 248, 0.55);
+      transition: all 0.15s ease;
+    }
+    .add-stop-trigger:hover { border-color: var(--pine); color: var(--pine); background: var(--bg-card); }
+
+    .add-stop-form {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-card);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .add-row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+    .form-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .form-input:focus { background: var(--bg-pure); border-color: var(--pine); }
+    .form-btns { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-ghost { height: 34px; padding: 0 14px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--bg-paper); }
+    .btn-solid { height: 34px; padding: 0 16px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 700; color: var(--bg-card); background: var(--pine); }
+
+    /* =========================================================================
+       7. CENTERED "🏠 回酒店" MODAL (SAFE FROM BOTTOM-RIGHT NETLIFY BADGE)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(24, 30, 27, 0.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .hotel-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      padding: 18px 18px 20px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg-paper); border: 1px solid var(--hairline-strong);
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .thai-box {
+      background: var(--bg-pure);
+      border: 1.5px solid var(--pine);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .thai-name { font-size: clamp(20px, 5.4vw, 25px); font-weight: 800; color: var(--pine); line-height: 1.32; }
+    .thai-addr { font-size: clamp(14px, 3.7vw, 16.5px); font-weight: 600; color: var(--ink); margin-top: 8px; line-height: 1.5; }
+    .en-box { background: var(--bg-paper); border: 1px solid var(--hairline); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; margin-bottom: 14px; }
+    .modal-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 42px; border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--hairline-strong); background: var(--bg-paper); color: var(--pine);
+    }
+    .modal-btn.primary { background: var(--pine); border-color: var(--pine); color: var(--bg-card); }
+
+    /* =========================================================================
+       8. "🎮 打嘴仔" MINI-GAME (ICONIC MEME POSES + 4 PROPS)
+       ========================================================================= */
+    .game-wrap { max-width: 500px; margin: 0 auto; }
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+    .game-hud {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .score-block { display: flex; align-items: baseline; gap: 10px; }
+    .score-num { font-size: 34px; font-weight: 800; color: var(--pine); line-height: 1; display: inline-block; }
+    .total-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .hud-right { display: flex; align-items: center; gap: 6px; }
+
+    .game-stage {
+      position: relative;
+      background: var(--bg-parchment);
+      background-image: radial-gradient(rgba(166, 130, 70, 0.2) 1px, transparent 1px);
+      background-size: 18px 18px;
+      padding: 16px 12px 10px;
+      min-height: 430px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+      transition: background-color 0.45s ease;
+    }
+    .game-stage.chill-tint { background-color: #E7ECE0; }
+
+    .speech-wrap {
+      position: relative; z-index: 10; min-height: 74px;
+      display: flex; align-items: center; justify-content: center; width: 100%; padding: 0 4px;
+    }
+    .speech-bubble {
+      position: relative;
+      background: var(--bg-pure);
+      border: 2.5px solid #1E497C;
+      color: var(--ink);
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: clamp(15.5px, 4.4vw, 18.5px);
+      font-weight: 800;
+      text-align: center;
+      max-width: 95%;
+      line-height: 1.4;
+      box-shadow: 0 4px 0 #1E497C;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .speech-bubble.is-rage {
+      border-color: #B83D47; background: #FFF8F7; color: #7A232B; box-shadow: 0 4px 0 #B83D47;
+    }
+    .speech-bubble::after {
+      content: ''; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 14px; height: 14px; background: inherit;
+      border-right: 2.5px solid #1E497C; border-bottom: 2.5px solid #1E497C;
+    }
+    .speech-bubble.is-rage::after { border-right-color: #B83D47; border-bottom-color: #B83D47; }
+
+    .kuchi-stage-svg-box {
+      position: relative; z-index: 10; width: 100%; max-width: 365px; aspect-ratio: 340 / 345;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; outline: none;
+    }
+
+    #gameKuchiRig { transform-origin: 170px 235px; transition: transform 0.13s cubic-bezier(0.18, 1.45, 0.36, 1); }
+    #gameHatGroup { transform-origin: 170px 66px; transition: transform 0.18s cubic-bezier(0.22, 1.5, 0.36, 1); }
+    #gameLipsGroup { transform-origin: 170px 170px; transition: transform 0.12s cubic-bezier(0.2, 1.7, 0.35, 1); }
+    #footL { transform-origin: 125px 270px; transition: transform 0.12s ease-out; }
+    #footR { transform-origin: 215px 270px; transition: transform 0.12s ease-out; }
+    #groundShadow { transform-origin: 170px 312px; transition: transform 0.28s ease, opacity 0.28s ease; }
+
+    @keyframes idleBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+    .idle-breath { transform-origin: 170px 298px; animation: idleBreath 3s ease-in-out infinite; }
+
+    @keyframes stageTremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 0.8px); } 75% { transform: translate(2px, -0.8px); } }
+    .trembling { animation: stageTremble 0.14s linear infinite; }
+
+    @keyframes tiptoeBounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-9px) scale(0.98, 1.03); } 70% { transform: translateY(-2px) scale(1.02, 0.98); } }
+    .anim-tiptoe { transform-origin: 170px 298px; animation: tiptoeBounce 0.52s ease-in-out 3; }
+
+    /* Massage: Flop completely flat & melt! */
+    @keyframes flopFlatMelt {
+      0% { transform: rotate(0deg) translateY(0) scale(1, 1); }
+      22% { transform: rotate(-86deg) translate(-52px, 52px) scale(1.08, 0.9); }
+      78% { transform: rotate(-88deg) translate(-54px, 56px) scale(1.12, 0.86); }
+      100% { transform: rotate(0deg) translateY(0) scale(1, 1); }
+    }
+    .anim-flop { transform-origin: 170px 265px; animation: flopFlatMelt 1.7s cubic-bezier(0.22, 1, 0.36, 1) 1; }
+
+    /* Herb: Inflate into floating green balloon */
+    @keyframes chillFloat {
+      0%, 100% { transform: translateY(-18px) rotate(-2deg); }
+      50% { transform: translateY(-28px) rotate(2.5deg); }
+    }
+    .anim-chill { transform-origin: 170px 200px; animation: chillFloat 1.65s ease-in-out 1; }
+
+    /* Mango: Chew cheeks then puff into round belly ball */
+    @keyframes mangoChew {
+      0%, 100% { transform: scale(1, 1); }
+      25% { transform: scale(1.08, 0.95); }
+      50% { transform: scale(0.97, 1.04); }
+      75% { transform: scale(1.08, 0.95); }
+    }
+    .anim-chew { transform-origin: 170px 220px; animation: mangoChew 0.4s ease-in-out 2; }
+
+    @keyframes snotSway {
+      0%, 100% { transform: rotate(-6deg) scaleY(1); }
+      50% { transform: rotate(6deg) scaleY(1.12); }
+    }
+    .anim-snot { transform-origin: 170px 175px; animation: snotSway 1.2s ease-in-out infinite; }
+
+    @keyframes afroPop {
+      0% { transform: scale(0.2) translateY(24px); opacity: 0; }
+      55% { transform: scale(1.12) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .afro-pop { transform-origin: 170px 76px; animation: afroPop 0.36s cubic-bezier(0.22, 1.5, 0.36, 1) forwards; }
+
+    @keyframes dizzySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .dizzy-l { transform-origin: 120px 120px; animation: dizzySpin 0.85s linear infinite; }
+    .dizzy-r { transform-origin: 220px 120px; animation: dizzySpin 0.85s linear infinite reverse; }
+
+    @keyframes starOrbit { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(12deg); } }
+    .orbit-stars { animation: starOrbit 1.1s ease-in-out infinite; }
+
+    @keyframes propFloatIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+      18% { opacity: 1; transform: translateY(0) scale(1.02); }
+      84% { opacity: 1; transform: translateY(-3px) scale(1); }
+      100% { opacity: 0; transform: translateY(-9px) scale(0.92); }
+    }
+    .prop-anim { animation: propFloatIn 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .prop-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      padding: 14px 16px 16px; background: var(--bg-card); border-top: 1px solid var(--hairline);
+    }
+    .prop-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      height: 52px; border-radius: 14px; background: var(--bg-paper);
+      border: 1.5px solid var(--hairline-strong); font-size: 14.5px; font-weight: 700; color: var(--pine);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .prop-btn:hover { border-color: var(--pine); }
+    .prop-btn:active { transform: scale(0.96); background: var(--pine-soft); }
+
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 25; }
+
+    @keyframes floatPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      24% { opacity: 1; transform: translate(-50%, -95%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -185%) scale(0.92); }
+    }
+    .fx-pop { position: absolute; font-weight: 800; line-height: 1; white-space: nowrap; animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes sparkBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+      60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15) rotate(14deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(22deg); }
+    }
+    .fx-spark { position: absolute; width: 72px; height: 72px; animation: sparkBurst 0.34s ease-out forwards; }
+
+    @keyframes scoreBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .score-bump { animation: scoreBump 0.17s ease-out; }
+
+    @keyframes bubblePop { 0% { transform: translateY(5px) scale(0.92); opacity: 0.72; } 55% { transform: translateY(-2px) scale(1.04); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .bubble-pop { animation: bubblePop 0.2s cubic-bezier(0.22, 1.4, 0.36, 1); }
+
+    @keyframes bubbleShake { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-4px) rotate(-1.5deg); } 75% { transform: translateX(4px) rotate(1.5deg); } }
+    .bubble-shake { animation: bubbleShake 0.22s ease-in-out; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(104px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--pine);
+      color: var(--bg-card);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(31, 58, 50, 0.26);
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. MINIMAL EDITORIAL HEADER (DYNAMIC CONTEXTUAL MASCOT + 🏠 回酒店)
+       ======================================================================= -->
+  <header class="brand-header">
+    <div class="container">
+      <div class="brand-inner">
+        <div class="brand-left">
+          <button id="headerMascotBtn" type="button" class="brand-mascot" aria-label="點一下大嘴講廢話"></button>
+          <div style="min-width: 0;">
+            <h1 class="brand-title">曼谷聖誕手沖誌</h1>
+            <p class="brand-sub tnum">12.22 晚飛 – 12.27 晚返 · Oakwood Studios (Soi 36)</p>
+          </div>
+        </div>
+        <button id="hotelBtn" type="button" class="hotel-btn">🏠 回酒店</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. STICKY 7-TAB BAR
+       ======================================================================= -->
+  <nav id="tabsBar" class="tabs-bar" aria-label="行程分頁">
+    <div class="container">
+      <div class="tabs-fade-wrap">
+        <div id="tabList" class="tabs-scroll"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       3. MAIN CONTENT
+       ======================================================================= -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- SPLIT VIEW: Overview & D1–D5 -->
+      <div id="splitView" class="split-layout">
+        <aside id="mapStickyCol" class="map-sticky-col">
+          <div id="mapCard" class="map-card">
+            <div class="map-header">
+              <div id="mapHeading" class="map-heading">曼谷全區手繪地圖</div>
+              <div class="map-controls">
+                <div class="seg-toggle" role="tablist" aria-label="地圖模式">
+                  <button id="modeSvgBtn" type="button" class="seg-btn active" data-map-mode="svg">手繪</button>
+                  <button id="modeGmapBtn" type="button" class="seg-btn" data-map-mode="gmap">Google</button>
+                </div>
+                <button id="zoomToggleBtn" type="button" class="ctrl-pill">放大</button>
+                <button id="collapseToggleBtn" type="button" class="ctrl-pill">收起</button>
+              </div>
+            </div>
+
+            <div class="map-viewport">
+              <div id="svgHost" class="svg-host"></div>
+              <div id="zoomFabGroup" class="zoom-fab-group" aria-label="地圖縮放控制">
+                <button id="zoomInBtn" type="button" class="zoom-fab-btn" aria-label="放大地圖">＋</button>
+                <button id="zoomOutBtn" type="button" class="zoom-fab-btn" aria-label="縮小地圖">－</button>
+                <button id="zoomResetBtn" type="button" class="zoom-fab-btn" aria-label="重設地圖視角">重設</button>
+              </div>
+              <div id="gmapHost" class="gmap-host hidden">
+                <iframe
+                  id="gmapIframe"
+                  title="Google 地圖實時定位"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Oakwood+Studios+Sukhumvit+Bangkok&hl=zh-HK&z=15&output=embed"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="map-footer-bar">
+              <div class="status-spot">
+                <span class="status-dot"></span>
+                <span id="statusLabel">Oakwood Studios Soi 36</span>
+              </div>
+              <div class="map-quick-links">
+                <button id="addCandidateBtn" type="button" class="mini-link accent hidden">+ 加入今日</button>
+                <button id="expandCollapsedBtn" type="button" class="mini-link expand-btn">展開地圖</button>
+                <a id="barNavLink" href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="mini-link primary">導航 ↗</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section id="contentCol" class="content-col"></section>
+      </div>
+
+      <!-- MINI-GAME VIEW: 🎮 打嘴仔 -->
+      <section id="gameView" class="game-wrap hidden">
+        <div class="game-card">
+          <div class="game-hud">
+            <div class="score-block">
+              <span id="gameScore" class="score-num tnum">0</span>
+              <span class="total-label tnum">累計 <strong id="gameTotal" style="color:var(--pine);">0</strong> 下</span>
+            </div>
+            <div class="hud-right">
+              <button id="gameMuteBtn" type="button" class="ctrl-pill" aria-label="開關音效">🔊</button>
+              <button id="gameResetBtn" type="button" class="ctrl-pill">重設本局</button>
+            </div>
+          </div>
+
+          <div id="gameStage" class="game-stage">
+            <div class="speech-wrap">
+              <div id="gameBubble" class="speech-bubble">
+                <span id="gameSpeech">過嚟呀！拍兩下當熱身，陣間仲要飲手沖！</span>
+              </div>
+            </div>
+
+            <div id="gameTapArea" class="kuchi-stage-svg-box" role="button" tabindex="0" aria-label="拍打 Kuchipatchi 嘴唇">
+              <svg id="gameKuchiSvg" viewBox="0 0 340 345" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <ellipse id="groundShadow" cx="170" cy="316" rx="92" ry="14" fill="#1E497C" fill-opacity="0.16" />
+
+                <g id="gameKuchiRig">
+                  <g id="gameMotionWrap" class="idle-breath">
+                    <g id="gameTrembleWrap">
+                      <!-- CUTE STUBBY FEET -->
+                      <g id="footL">
+                        <path d="M 100 264 C 95 292, 106 312, 128 312 C 150 312, 158 294, 154 264 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+                      </g>
+                      <g id="footR">
+                        <path d="M 186 264 C 182 294, 190 312, 212 312 C 234 312, 245 292, 240 264 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+                      </g>
+
+                      <!-- STUBBY ARMS -->
+                      <g id="gameArmsNormal">
+                        <path d="M 74 176 C 32 184, 30 226, 66 232 C 80 234, 83 214, 79 196"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 266 176 C 308 184, 310 226, 274 232 C 260 234, 257 214, 261 196"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                      </g>
+
+                      <!-- CLASSIC PEAR BODY -->
+                      <path id="bodyPear" d="M 170 60 C 234 60, 266 102, 266 156 C 266 188, 278 220, 264 250 C 248 276, 212 280, 170 280 C 128 280, 92 276, 76 250 C 62 220, 74 188, 74 156 C 74 102, 106 60, 170 60 Z"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11.5" stroke-linejoin="round" />
+
+                      <!-- ROUND BALLOON / FULL-BELLY BODY (Herb & Mango Finale) -->
+                      <circle id="bodyBalloon" class="hidden" cx="170" cy="174" r="112"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11.5" />
+
+                      <!-- PUFFED CHEWING CHEEKS (Mango Sticky Rice) -->
+                      <g id="puffedCheeks" class="hidden">
+                        <circle cx="76" cy="174" r="34" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                        <circle cx="264" cy="174" r="34" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                      </g>
+
+                      <!-- YELLOW CHEEKS -->
+                      <circle id="cheekL" cx="101" cy="176" r="24" fill="#EFE035" />
+                      <circle id="cheekR" cx="239" cy="176" r="24" fill="#EFE035" />
+
+                      <!-- SOOT SMUDGES (50+ Slaps Afro Explosion) -->
+                      <g id="sootSmudges" class="hidden" opacity="0.52" fill="#3B3A37">
+                        <ellipse cx="108" cy="148" rx="14" ry="8" transform="rotate(-14 108 148)" />
+                        <ellipse cx="228" cy="154" rx="12" ry="7" transform="rotate(18 228 154)" />
+                        <ellipse cx="164" cy="238" rx="16" ry="7" />
+                      </g>
+
+                      <!-- BLUSH LINES -->
+                      <g id="gameCheekFlush" opacity="0" stroke="#C7545B" stroke-width="3.4" stroke-linecap="round">
+                        <line x1="88" y1="181" x2="94" y2="171" /><line x1="97" y1="181" x2="103" y2="171" /><line x1="106" y1="181" x2="112" y2="171" />
+                        <line x1="226" y1="181" x2="232" y2="171" /><line x1="235" y1="181" x2="241" y2="171" /><line x1="244" y1="181" x2="250" y2="171" />
+                      </g>
+
+                      <!-- CHRISTMAS HAT (hidden when Afro explodes) -->
+                      <g id="gameHatGroup">
+                        <g transform="translate(170, 52) rotate(-7)">
+                          <path d="M -46 13 C -30 -32, 24 -44, 58 -10 L 67 9 C 30 2, -11 5, -46 13 Z"
+                            fill="#9A5B4A" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                          <rect x="-52" y="3" width="104" height="21" rx="10.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                          <circle cx="71" cy="2" r="14" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                        </g>
+                      </g>
+
+                      <!-- GIANT SMOKY BLACK AFRO EXPLOSION HAIR (50+ Slaps!) -->
+                      <g id="gameAfroGroup" class="hidden">
+                        <path d="M 92 94 C 66 74, 72 34, 108 26 C 122 4, 168 0, 192 18 C 228 6, 266 28, 256 64 C 276 82, 254 114, 224 106 C 194 112, 134 114, 92 94 Z"
+                          fill="#383735" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                        <path d="M 116 42 Q 134 28 152 40 M 188 36 Q 210 26 226 42 M 136 72 Q 160 62 184 72"
+                          fill="none" stroke="#5A5855" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="88" cy="24" r="9" fill="#9E9B95" opacity="0.65" />
+                        <circle cx="256" cy="22" r="11" fill="#9E9B95" opacity="0.6" />
+                      </g>
+
+                      <!-- === EXPRESSION BANK === -->
+                      <g id="eyesNormal"><circle cx="120" cy="120" r="12.5" fill="#1E497C" /><circle cx="220" cy="120" r="12.5" fill="#1E497C" /></g>
+                      <g id="eyesBlink" class="hidden" fill="none" stroke="#1E497C" stroke-width="8" stroke-linecap="round"><line x1="106" y1="120" x2="134" y2="120" /><line x1="206" y1="120" x2="234" y2="120" /></g>
+                      <!-- Deadpan Side-Eye Stare (1–10 slaps) -->
+                      <g id="eyesDeadpan" class="hidden">
+                        <ellipse cx="120" cy="122" rx="15" ry="9" fill="#FFFDF9" stroke="#1E497C" stroke-width="6" />
+                        <circle cx="127" cy="122" r="5" fill="#1E497C" />
+                        <line x1="102" y1="112" x2="138" y2="114" stroke="#1E497C" stroke-width="7.5" stroke-linecap="round" />
+                        <ellipse cx="220" cy="122" rx="15" ry="9" fill="#FFFDF9" stroke="#1E497C" stroke-width="6" />
+                        <circle cx="227" cy="122" r="5" fill="#1E497C" />
+                        <line x1="202" y1="114" x2="238" y2="112" stroke="#1E497C" stroke-width="7.5" stroke-linecap="round" />
+                      </g>
+                      <g id="eyesWince" class="hidden" fill="none" stroke="#1E497C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="104,109 130,120 104,131" /><polyline points="236,109 210,120 236,131" />
+                      </g>
+                      <!-- Teary Eyes + Runny Nose (Cooling down / pitiful) -->
+                      <g id="eyesTeary" class="hidden">
+                        <circle cx="120" cy="120" r="14.5" fill="#1E497C" /><circle cx="115" cy="115" r="5" fill="#FFFDF9" />
+                        <path d="M 109 132 Q 120 144 131 132" fill="#A9D3DE" />
+                        <circle cx="220" cy="120" r="14.5" fill="#1E497C" /><circle cx="215" cy="115" r="5" fill="#FFFDF9" />
+                        <path d="M 209 132 Q 220 144 231 132" fill="#A9D3DE" />
+                      </g>
+                      <g id="eyesDizzy" class="hidden" fill="none" stroke="#1E497C" stroke-width="5.5" stroke-linecap="round">
+                        <g class="dizzy-l"><path d="M 120 120 m 0 -2 a 4.5 4.5 0 1 1 -4.5 4.5 a 9 9 0 1 1 9 -9 a 13 13 0 1 1 -13 13" /></g>
+                        <g class="dizzy-r"><path d="M 220 120 m 0 -2 a 4.5 4.5 0 1 1 -4.5 4.5 a 9 9 0 1 1 9 -9 a 13 13 0 1 1 -13 13" /></g>
+                      </g>
+                      <g id="eyesHappy" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 126 Q 120 106 136 126" /><path d="M 204 126 Q 220 106 236 126" />
+                      </g>
+                      <g id="eyesBliss" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 114 Q 120 132 136 114" /><path d="M 204 114 Q 220 132 236 114" />
+                      </g>
+                      <g id="eyesChill" class="hidden">
+                        <ellipse cx="120" cy="124" rx="14.5" ry="10.5" fill="#F2C8C8" stroke="#1E497C" stroke-width="5.5" />
+                        <ellipse cx="220" cy="124" rx="14.5" ry="10.5" fill="#F2C8C8" stroke="#1E497C" stroke-width="5.5" />
+                        <circle cx="120" cy="127" r="4.5" fill="#1E497C" /><circle cx="220" cy="127" r="4.5" fill="#1E497C" />
+                        <path d="M 102 117 L 138 120" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" />
+                        <path d="M 202 120 L 238 117" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" />
+                      </g>
+                      <g id="eyesStarry" class="hidden">
+                        <polygon points="120,104 125,115 137,116 128,124 130,136 120,130 110,136 112,124 103,116 115,115"
+                          fill="#EFE035" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                        <polygon points="220,104 225,115 237,116 228,124 230,136 220,130 210,136 212,124 203,116 215,115"
+                          fill="#EFE035" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                      </g>
+
+                      <!-- DIZZY STARS & SWEAT DROP -->
+                      <g id="gameDizzyStars" class="hidden orbit-stars">
+                        <polygon points="68,68 72,77 82,78 74,84 76,94 68,89 60,94 62,84 54,78 64,77" fill="#EFE035" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="272,72 276,80 285,81 278,86 280,95 272,90 264,95 266,86 259,81 268,80" fill="#EFE035" stroke="#1E497C" stroke-width="2.5" stroke-linejoin="round" />
+                      </g>
+                      <g id="gameSweat" opacity="0">
+                        <path d="M 275 104 C 284 117, 286 126, 276 128 C 266 130, 266 118, 275 104 Z" fill="#A3C6C9" stroke="#1E497C" stroke-width="3.8" />
+                      </g>
+
+                      <!-- OFFICIAL LIPS (Normal / Swollen) -->
+                      <g id="gameLipsGroup">
+                        <rect id="lipUpper" x="118" y="136" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                        <rect id="lipLower" x="118" y="167" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
+                        <g id="lipGloss" opacity="0">
+                          <path d="M 138 147 Q 160 142 182 147" fill="none" stroke="#FFFDF9" stroke-width="4.8" stroke-linecap="round" opacity="0.72" />
+                          <path d="M 140 178 Q 162 173 184 178" fill="none" stroke="#FFFDF9" stroke-width="4.8" stroke-linecap="round" opacity="0.65" />
+                        </g>
+                      </g>
+
+                      <!-- ROARING WIDE-OPEN MOUTH (20–39 slaps) -->
+                      <g id="gameRoarMouth" class="hidden">
+                        <rect x="122" y="132" width="96" height="74" rx="28" fill="#B84B52" stroke="#1E497C" stroke-width="10" />
+                        <path d="M 138 188 Q 170 172 202 188 C 194 202, 146 202, 138 188 Z" fill="#E38B8E" />
+                      </g>
+
+                      <!-- SWAYING RUNNY NOSE BUBBLE (Cooling down pitiful look) -->
+                      <g id="gameRunnyNose" class="hidden anim-snot">
+                        <path d="M 170 166 C 178 186, 184 204, 170 208 C 156 204, 162 186, 170 166 Z"
+                          fill="#D4ECF2" fill-opacity="0.92" stroke="#1E497C" stroke-width="4.2" />
+                        <circle cx="166" cy="195" r="3" fill="#FFFDF9" />
+                      </g>
+
+                      <!-- === 4 PROP OVERLAYS === -->
+                      <!-- 1. Cha Yen + Napkin -->
+                      <g id="propChaYen" class="hidden">
+                        <polygon points="142,202 198,202 188,246 152,246" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                        <path d="M 196 168 L 244 198" stroke="#2D7A4D" stroke-width="8" stroke-linecap="round" />
+                        <g transform="translate(224, 184) rotate(-8)">
+                          <path d="M 6 16 C 6 2, 54 2, 54 16 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#1E497C" stroke-width="3.5" />
+                          <polygon points="8,16 52,16 46,72 14,72" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                          <polygon points="10.5,26 49.5,26 44.5,70 15.5,70" fill="#D9722E" />
+                          <rect x="10.5" y="21" width="39" height="7" rx="3.5" fill="#F4E3C1" />
+                        </g>
+                      </g>
+
+                      <!-- 2. Spa Lotus -->
+                      <g id="propMassage" class="hidden">
+                        <g transform="translate(256, 226)">
+                          <path d="M 0 12 C -14 4, -14 -10, 0 -18 C 14 -10, 14 4, 0 12 Z" fill="#E9B8B0" stroke="#1E497C" stroke-width="3" />
+                          <path d="M -2 12 C -22 10, -28 -2, -16 -12 C -8 -6, -4 4, -2 12 Z" fill="#F4D3CB" stroke="#1E497C" stroke-width="3" />
+                          <path d="M 2 12 C 22 10, 28 -2, 16 -12 C 8 -6, 4 4, 2 12 Z" fill="#F4D3CB" stroke="#1E497C" stroke-width="3" />
+                          <ellipse cx="0" cy="14" rx="22" ry="5" fill="#7CA06B" stroke="#1E497C" stroke-width="2.5" />
+                        </g>
+                        <text x="64" y="102" font-size="22" fill="#9A5B4A">♪</text>
+                        <text x="252" y="96" font-size="20" fill="#A68246">♫</text>
+                      </g>
+
+                      <!-- 3. Herb Haze -->
+                      <g id="propChill" class="hidden">
+                        <path d="M 78 68 C 72 56, 86 46, 98 52 C 106 42, 126 46, 126 58 C 136 62, 132 76, 118 76 L 84 76 C 74 76, 72 70, 78 68 Z" fill="#B8C9B5" fill-opacity="0.74" stroke="#6E876C" stroke-width="2.5" />
+                        <path d="M 206 56 C 200 44, 216 34, 230 40 C 240 30, 260 36, 258 48 C 268 52, 264 66, 250 66 L 214 66 C 204 66, 200 60, 206 56 Z" fill="#B8C9B5" fill-opacity="0.7" stroke="#6E876C" stroke-width="2.5" />
+                      </g>
+
+                      <!-- 4. Mango Sticky Rice Plate -->
+                      <g id="propMango" class="hidden">
+                        <g transform="translate(188, 212)">
+                          <ellipse cx="52" cy="44" rx="54" ry="22" fill="#FFFDF9" stroke="#1E497C" stroke-width="4.2" />
+                          <ellipse cx="32" cy="36" rx="24" ry="15" fill="#F6F0DF" stroke="#1E497C" stroke-width="3.4" />
+                          <path d="M 46 34 C 54 14, 86 16, 90 36 C 84 48, 56 48, 46 34 Z" fill="#F2B830" stroke="#1E497C" stroke-width="3.6" />
+                          <path d="M 56 26 L 80 34 M 64 22 L 74 40" stroke="#D98E14" stroke-width="2.5" stroke-linecap="round" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div id="gameFxLayer" class="fx-layer"></div>
+          </div>
+
+          <div class="prop-grid">
+            <button type="button" class="prop-btn" data-prop="chayen">🧋 飲泰奶</button>
+            <button type="button" class="prop-btn" data-prop="massage">💆 揼骨</button>
+            <button type="button" class="prop-btn" data-prop="chill">🌿 隊草</button>
+            <button type="button" class="prop-btn" data-prop="mango">🥭 芒果糯米飯</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       CENTERED "🏠 回酒店" MODAL
+       ======================================================================= -->
+  <div id="hotelModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="回酒店地址卡">
+    <div class="hotel-modal">
+      <div class="modal-head">
+        <div>
+          <div class="section-kicker">HOTEL ADDRESS</div>
+          <div style="font-size:14px; font-weight:700; color:var(--pine);">直接出示給司機睇</div>
+        </div>
+        <button id="closeHotelModal" type="button" class="modal-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="thai-box">
+        <div class="thai-name">โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36)</div>
+        <div class="thai-addr">28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</div>
+      </div>
+      <div class="en-box">
+        <div style="font-weight:700; color:var(--ink);">Oakwood Studios Sukhumvit Bangkok</div>
+        <div style="color:var(--muted); margin-top:2px;">28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110</div>
+        <div style="color:var(--pine); font-weight:600; margin-top:5px;">BTS Thong Lo (ทองหล่อ) 2 號出口行 5 分鐘</div>
+      </div>
+      <div class="modal-btn-grid">
+        <button id="copyHotelBtn" type="button" class="modal-btn">複製泰文地址</button>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="modal-btn primary">Google Maps 導航 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. DATA & STATE (800x500 VIEWBOX SPACE)
+       ========================================================================= */
+    const STORAGE_KEY = 'bkk_xmas_zine_v10';
+    const GAME_KEY = 'bkk_kuchi_slap_v6';
+
+    const TABS = [
+      { id: 'overview', label: '總覽' },
+      { id: 'day1', label: 'D1 12/23' },
+      { id: 'day2', label: 'D2 12/24' },
+      { id: 'day3', label: 'D3 12/25' },
+      { id: 'day4', label: 'D4 12/26' },
+      { id: 'day5', label: 'D5 12/27' },
+      { id: 'game', label: '🎮 打嘴仔' }
+    ];
+
+    const OVERVIEW_CLUSTERS = [
+      {
+        id: 'reg-sukhumvit',
+        title: 'Sukhumvit 核心區',
+        sub: 'Phrom Phong – Thong Lo – Ekkamai',
+        color: '#1F3A32',
+        zoomBox: { x: 470, y: 175, w: 320, h: 200 },
+        places: [
+          { id: 'ov-oakwood', name: 'Oakwood Studios Soi 36', tag: '駐點', defaultDay: null, fixed: true, query: 'Oakwood Studios Sukhumvit Bangkok', x: 616, y: 332 },
+          { id: 'ov-herehai', name: 'Here Hai', tag: 'Grab · D1', defaultDay: 'day1', fixed: true, query: 'Here Hai Ekkamai Bangkok', x: 726, y: 316 },
+          { id: 'ov-makkha', name: 'Makkha Health & Spa', tag: '未訂', defaultDay: 'day1', fixed: true, query: 'Makkha Health and Spa Sukhumvit 24 Bangkok', x: 548, y: 318 },
+          { id: 'ov-emsphere', name: 'Emsphere', tag: 'D1 晚', defaultDay: 'day1', fixed: true, query: 'Emsphere Bangkok', x: 538, y: 278 },
+          { id: 'ov-bell', name: 'BELL otonagami salon', tag: '已訂 ★', defaultDay: 'day2', confirmed: true, fixed: true, query: 'BELL otonagami salon Bangkok', x: 584, y: 244 },
+          { id: 'ov-iode', name: 'IODE', tag: '已訂 ★', defaultDay: 'day3', confirmed: true, fixed: true, query: 'IODE Sukhumvit 38 Bangkok', x: 650, y: 344 },
+          { id: 'ov-holey', name: 'Holey Artisan Bakery', tag: 'Grab 酸種', defaultDay: null, query: 'Holey Artisan Bakery Sukhumvit 31 Bangkok', x: 540, y: 238, tip: 'Soi 31 總店，用 Grab 叫酸種麵包同牛角包返酒店做早餐極方便。' },
+          { id: 'ov-rungreung', name: '榮泰魚蛋粉 (Soi 26)', tag: '早餐', defaultDay: null, query: 'Rung Reung Pork Noodle Sukhumvit 26 Bangkok', x: 576, y: 332, tip: '08:00 開門，招牌冬蔭功豬肉碎魚蛋粉，去 BELL 整頭前食最順。' },
+          { id: 'ov-phil', name: 'Phil Coffee Company (Soi 61)', tag: '買豆', defaultDay: null, query: 'Phil Coffee Company Sukhumvit 61 Bangkok', x: 694, y: 274, tip: '隱身靜巷嘅獨立木屋烘焙室，泰北微批次手沖豆乾淨平衡。' },
+          { id: 'ov-roots', name: 'Roots Coffee (The Commons)', tag: '手沖', defaultDay: null, query: 'Roots at theCOMMONS Thonglor Bangkok', x: 642, y: 232, tip: 'The Commons Thonglor 內，午後坐低嘆杯冷萃或單品手沖好舒服。' },
+          { id: 'ov-mikkeller', name: 'Mikkeller Bar Bangkok (Ekkamai 10)', tag: '手工啤', defaultDay: null, query: 'Mikkeller Bangkok Ekkamai 10', x: 734, y: 272, tip: '30 個生啤龍頭，傍晚去飲兩杯 Craft Beer 做開胃酒。' }
+        ]
+      },
+      {
+        id: 'reg-central',
+        title: 'Siam – Chit Lom – Asok',
+        sub: 'BTS 淺綠線直達 · 買豆掃手信',
+        color: '#A68246',
+        zoomBox: { x: 310, y: 105, w: 280, h: 175 },
+        places: [
+          { id: 'ov-thongsmith', name: 'Thong Smith 和牛船麵', tag: '船麵', defaultDay: null, query: 'Thong Smith CentralWorld Bangkok', x: 416, y: 202, tip: 'EmQuartier、CentralWorld 或 Central Embassy 都有分店。' },
+          { id: 'ov-bigc', name: 'Big C Ratchadamri 椰子糖 (กะละแมรามัญ · 100 THB)', tag: '手信', defaultDay: null, query: 'Big C Supercenter Ratchadamri Bangkok', x: 438, y: 174, tip: '煙韌手工椰子糖 100 THB 一包，臨返港前買最新鮮。' },
+          { id: 'ov-rise', name: 'Rise Coffee (Phloen Chit)', tag: '買豆', defaultDay: null, query: 'Rise Coffee Mahatun Plaza Bangkok', x: 472, y: 220, tip: 'BTS Phloen Chit 站行 2 分鐘，果香乾淨淺焙豆。' },
+          { id: 'ov-gallery', name: 'Gallery Drip Coffee (BACC)', tag: '泰北豆', defaultDay: null, query: 'Gallery Drip Coffee BACC Bangkok', x: 374, y: 196, tip: '全店只賣手沖，100% 泰國本土小農精品豆。' },
+          { id: 'ov-fika', name: 'Fika & Co. (Singha Complex)', tag: '買豆', defaultDay: null, query: 'Fika & Co. Coffee Roasters Singha Complex Bangkok', x: 518, y: 196, tip: 'MRT Phetchaburi 站出口直達。' }
+        ]
+      },
+      {
+        id: 'reg-west',
+        title: '吞武里 – 舊城西線',
+        sub: 'MRT 藍線過河 · 咖啡、美術館與老街',
+        color: '#4B6B7C',
+        zoomBox: { x: 40, y: 120, w: 380, h: 238 },
+        places: [
+          { id: 'ov-harudot', name: 'Harudot Thonburi (Nana Coffee 買豆)', tag: '買豆', defaultDay: null, query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok', x: 106, y: 192, tip: '搭 MRT 藍線到 Fai Chai 站轉短程車 10 分鐘，波浪木建築＋買 Nana 豆。' },
+          { id: 'ov-kunsthalle', name: 'Bangkok Kunsthalle 美術館', tag: '美術館', defaultDay: null, query: 'Bangkok Kunsthalle Bangkok', x: 298, y: 244, tip: '舊印刷廠改建嘅粗獷工業風當代藝術空間，近 MRT Hua Lamphong。' },
+          { id: 'ov-seafood', name: '桌金 / 朱拉隆功海鮮', tag: '晚餐', defaultDay: null, query: 'Som Som Seafood Banthat Thong Bangkok', x: 344, y: 236, tip: '唐人街桌金或朱拉隆功 Banthat Thong 食鑊氣海鮮。' },
+          { id: 'ov-jaewan', name: 'Jae Wan 甜品', tag: '宵夜', defaultDay: null, query: 'Jae Wan Banthat Thong Bangkok', x: 354, y: 266, tip: '薑汁豆花、黑芝麻湯圓配涼粉，營業至深夜。' }
+        ]
+      }
+    ];
+
+    /* Clickable Candidate Landmarks drawn directly on D2–D5 maps */
+    const CANDIDATE_LANDMARKS = {
+      day2: [
+        { id: 'cand-rungreung', title: '榮泰魚蛋粉 (Soi 26)', short: '榮泰', tag: '早餐', x: 238, y: 372, query: 'Rung Reung Pork Noodle Sukhumvit 26 Bangkok', tip: '08:00 開門，去 BELL 整頭前食碗招牌魚蛋粉。', icon: '🍜' },
+        { id: 'cand-gedhawa', title: 'Gedhawa 泰北菜 (Soi 35)', short: 'Gedhawa', tag: '泰北菜', x: 446, y: 194, query: 'Gedhawa Sukhumvit 35 Bangkok', tip: '整完頭行過去幾分鐘，必點泰北咖喱金麵（Khao Soi）。', icon: '🍜' }
+      ],
+      day3: [
+        { id: 'cand-phil', title: 'Phil Coffee Company (Soi 61)', short: 'Phil Coffee', tag: '買豆', x: 500, y: 166, query: 'Phil Coffee Company Sukhumvit 61 Bangkok', tip: 'Ekkamai 61 獨立木屋烘焙室，買泰北微批次手沖豆。', icon: '☕' },
+        { id: 'cand-mikkeller', title: 'Mikkeller Bar Bangkok (Ekkamai 10)', short: 'Mikkeller', tag: '手工啤', x: 692, y: 182, query: 'Mikkeller Bangkok Ekkamai 10', tip: '30 個生啤龍頭，晚餐前飲杯手工啤。', icon: '🍺' },
+        { id: 'cand-holey', title: 'Holey Artisan Bakery', short: 'Holey 酸種', tag: 'Grab 酸種', x: 144, y: 196, query: 'Holey Artisan Bakery Sukhumvit 31 Bangkok', tip: '用 Grab 叫酸種麵包返酒店做早餐。', icon: '🥐' }
+      ],
+      day4: [
+        { id: 'cand-kunsthalle', title: 'Bangkok Kunsthalle 美術館', short: 'Kunsthalle', tag: '美術館', x: 520, y: 172, query: 'Bangkok Kunsthalle Bangkok', tip: '舊印刷廠改建嘅粗獷工業風當代藝術空間。', icon: '🖼️' },
+        { id: 'cand-chinatown', title: '唐人街 (燒腩仔 / 桌金)', short: '唐人街', tag: '美食', x: 410, y: 188, query: 'Nai Ek Roll Noodle Yaowarat Bangkok', tip: '陳億粿條脆皮燒腩仔或桌金潮泰海鮮。', icon: '🍜' },
+        { id: 'cand-jaewan', title: 'Jae Wan / 朱拉隆功海鮮', short: 'Jae Wan', tag: '宵夜', x: 660, y: 202, query: 'Jae Wan Banthat Thong Bangkok', tip: 'Banthat Thong 食完海鮮行去食薑汁豆花。', icon: '🥣' }
+      ],
+      day5: [
+        { id: 'cand-bacc', title: 'BACC / Gallery Drip Coffee', short: 'Gallery Drip', tag: '泰北豆', x: 156, y: 202, query: 'Gallery Drip Coffee BACC Bangkok', tip: 'BTS National Stadium 天橋直達，100% 泰國本土單品手沖。', icon: '☕' },
+        { id: 'cand-thongsmith', title: 'Thong Smith 和牛船麵', short: 'Thong Smith', tag: '船麵', x: 290, y: 202, query: 'Thong Smith CentralWorld Bangkok', tip: 'CentralWorld / Central Embassy 分店，行完 Big C 順路食。', icon: '🍜' },
+        { id: 'cand-rise', title: 'Rise Coffee (Phloen Chit)', short: 'Rise Coffee', tag: '買豆', x: 544, y: 208, query: 'Rise Coffee Mahatun Plaza Bangkok', tip: 'BTS Phloen Chit 出口行 2 分鐘，臨走前補買淺焙豆。', icon: '☕' }
+      ]
+    };
+
+    /* Safe non-river coordinates for assigning unscheduled places into any day */
+    const SAFE_SLOTS_BY_DAY = {
+      day1: [{ x: 452, y: 162 }, { x: 452, y: 352 }, { x: 664, y: 352 }, { x: 264, y: 162 }],
+      day2: [{ x: 238, y: 368 }, { x: 452, y: 194 }, { x: 644, y: 356 }, { x: 162, y: 184 }],
+      day3: [{ x: 498, y: 166 }, { x: 688, y: 186 }, { x: 148, y: 196 }, { x: 556, y: 368 }],
+      day4: [{ x: 520, y: 172 }, { x: 410, y: 188 }, { x: 660, y: 202 }, { x: 496, y: 352 }],
+      day5: [{ x: 156, y: 202 }, { x: 290, y: 202 }, { x: 544, y: 208 }, { x: 212, y: 364 }]
+    };
+
+    const DEFAULT_TRIP = {
+      days: {
+        day1: {
+          id: 'day1', code: 'D1 · 12/23 (三)', title: '抵埗休整 · Phrom Phong',
+          mapHeading: 'Day 1 · Phrom Phong – Thong Lo',
+          stops: [
+            {
+              id: 'd1-1', time: '10:00', tag: 'Grab 外賣 · 只叫今次', confirmed: false, openSlot: false, done: false,
+              title: 'Here Hai', short: 'Here Hai 外賣',
+              summary: '凌晨抵埗瞓醒喺酒店叫蟹肉炒飯做 Brunch',
+              tip: '10:00 開門即用 Grab 落單最快，必點蒜香蟹肉炒飯（Kao Pad Pu）同脆皮燒肉炒芥蘭。',
+              query: 'Here Hai Ekkamai Bangkok', x: 632, y: 162, lp: 'left', memo: ''
+            },
+            {
+              id: 'd1-2', time: '14:30', tag: '未預約', confirmed: false, openSlot: false, done: false,
+              title: 'Makkha Health & Spa（Sukhumvit 24 店）', short: 'Makkha Spa',
+              summary: '落機後放鬆揼骨，近 BTS Phrom Phong',
+              tip: '聖誕週易爆滿建議盡快訂位；Soi 24 店做完行 5 分鐘即到 Emsphere。',
+              query: 'Makkha Health and Spa Sukhumvit 24 Bangkok', x: 316, y: 356, lp: 'bottom', memo: ''
+            },
+            {
+              id: 'd1-3', time: '18:30', tag: '逛食', confirmed: false, openSlot: false, done: false,
+              title: 'Emsphere', short: 'Emsphere',
+              summary: '做完 Spa 行 5 分鐘逛食晚餐（對面 EmQuartier 有 Thong Smith）',
+              tip: '地下美食層多選擇又有聖誕氣氛；想食和牛船麵行天橋過對面 EmQuartier 就到。',
+              query: 'Emsphere Bangkok', x: 194, y: 196, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day2: {
+          id: 'day2', code: 'D2 · 12/24 (四)', title: '平安夜 · 整頭與留白',
+          mapHeading: 'Day 2 · Phrom Phong 北／南側',
+          stops: [
+            {
+              id: 'd2-1', time: '10:00', tag: '已確認 ★', confirmed: true, openSlot: false, done: false,
+              title: 'BELL otonagami salon（Sukhumvit Soi 39）', short: 'BELL 整頭 ★',
+              summary: '預約整頭；朝早夠時間可先去 Soi 26 食榮泰',
+              tip: 'Phrom Phong 北側，建議 09:45 到；想食埋 Soi 26 榮泰魚蛋粉，08:15 出發最鬆動。',
+              query: 'BELL otonagami salon Bangkok', x: 362, y: 142, lp: 'right', memo: ''
+            },
+            {
+              id: 'd2-2', time: '午後 – 晚', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由安排（未定）', short: '自由留白',
+              summary: '平安夜留喺 Phrom Phong / Thong Lo 避塞車（候選：Gedhawa 泰北菜、Roots Coffee）',
+              tip: 'Soi 35 嘅 Gedhawa 泰北菜整完頭行過去好近；下午可去 The Commons 嘆 Roots Coffee。',
+              query: 'Roots at theCOMMONS Thonglor Bangkok', x: 594, y: 170, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day3: {
+          id: 'day3', code: 'D3 · 12/25 (五)', title: '聖誕節 · Thong Lo – Ekkamai',
+          mapHeading: 'Day 3 · Thong Lo – Ekkamai',
+          stops: [
+            {
+              id: 'd3-1', time: '日間', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由安排（未定）', short: '日間候選',
+              summary: '候選：Holey Grab 酸種、Phil Coffee 買豆、傍晚去 Mikkeller 飲一杯',
+              tip: '全部喺 Ekkamai – Thong Lo 同一區，朝早叫 Holey 酸種，下晝去 Soi 61 買豆再飲手工啤好順。',
+              query: 'Phil Coffee Company Sukhumvit 61 Bangkok', x: 564, y: 162, lp: 'top', memo: ''
+            },
+            {
+              id: 'd3-2', time: '20:00', tag: '已確認 ★', confirmed: true, openSlot: false, done: false,
+              title: 'IODE（Sukhumvit Soi 38）', short: 'IODE 晚餐 ★',
+              summary: '酒店隔離巷行 3–5 分鐘直達，完全唔怕聖誕夜塞車',
+              tip: '由 Oakwood Soi 36 慢行幾分鐘就到，唔使搭車，飲完酒行返酒店極方便。',
+              query: 'IODE Sukhumvit 38 Bangkok', x: 348, y: 368, lp: 'right', memo: ''
+            }
+          ]
+        },
+        day4: {
+          id: 'day4', code: 'D4 · 12/26 (六)', title: '留白日 · 河西與舊城候選',
+          mapHeading: 'Day 4 · 吞武里 × 舊城西線',
+          stops: [
+            {
+              id: 'd4-1', time: '全日', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '未定行程（留白）', short: '河西／舊城線',
+              summary: '候選：Harudot Thonburi (Nana 買豆)、Bangkok Kunsthalle、舊城海鮮或 Jae Wan',
+              tip: '搭 MRT 藍線過河到 Fai Chai 轉短程車去 Harudot 買豆，回程落 Wat Mangkon / Hua Lamphong 行 Kunsthalle 同搵食。',
+              query: 'Harudot Thonburi by Nana Coffee Roasters Bangkok', x: 138, y: 196, lp: 'bottom', memo: ''
+            }
+          ]
+        },
+        day5: {
+          id: 'day5', code: 'D5 · 12/27 (日)', title: '自由掃貨 ＋ 晚機返港',
+          mapHeading: 'Day 5 · Siam – Chit Lom → BKK',
+          stops: [
+            {
+              id: 'd5-1', time: '日間', tag: '未定留白', confirmed: false, openSlot: true, done: false,
+              title: '自由掃貨／補漏（未定）', short: 'Siam 掃貨',
+              summary: '候選：Big C 椰子糖 (กะละแมรามัญ · 100 THB)、Thong Smith、Rise / Gallery Drip 買豆',
+              tip: '手工椰子糖臨走前喺 Big C Ratchadamri 買最新鮮；Rise 同 Gallery Drip 貼住 BTS 出口補豆極快。',
+              query: 'Big C Supercenter Ratchadamri Bangkok', x: 374, y: 172, lp: 'right', memo: ''
+            },
+            {
+              id: 'd5-2', time: '傍晚', tag: '返港', confirmed: false, openSlot: false, done: false,
+              title: '返酒店拎行李 → BKK 機場', short: '前往 BKK 機場',
+              summary: '晚機返港，週日傍晚記得預鬆車程',
+              tip: '週日傍晚高速較易塞車，預留多 30–45 分鐘出機場最穩陣。',
+              query: 'Suvarnabhumi Airport Bangkok', x: 668, y: 118, lp: 'bottom', memo: ''
+            }
+          ]
+        }
+      },
+      dismissedCelebrations: {}
+    };
+
+    let state = loadTrip();
+    let activeTab = 'overview';
+    let mapMode = 'svg';
+    let mapSize = 'standard';
+    let activeStopId = null;
+    let activeCandidate = null;
+    let expandedStopId = null;
+    let addingDayId = null;
+    let focusedOverviewPlace = OVERVIEW_CLUSTERS[0].places[0];
+    let currentMapQuery = 'Oakwood Studios Sukhumvit Bangkok';
+    let renderedMapKey = '';
+    let lastKuchiPos = null;
+    let scrollGuardUntil = 0;
+    let cardObserver = null;
+
+    /* SVG Camera viewBox State (Real Smooth Zoom + Pan!) */
+    const BASE_VB = { x: 0, y: 0, w: 800, h: 500 };
+    let vb = { ...BASE_VB };
+    let vbAnimId = null;
+    let dragState = null;
+
+    function loadTrip() {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_TRIP));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fresh;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.days) return fresh;
+        Object.keys(fresh.days).forEach(dayKey => {
+          const sDay = saved.days[dayKey];
+          if (!sDay || !Array.isArray(sDay.stops)) return;
+          const fDay = fresh.days[dayKey];
+          fDay.stops.forEach(fStop => {
+            const match = sDay.stops.find(x => x.id === fStop.id);
+            if (match) {
+              fStop.done = Boolean(match.done);
+              fStop.memo = typeof match.memo === 'string' ? match.memo : '';
+            }
+          });
+          sDay.stops.filter(x => x.custom).forEach(cStop => fDay.stops.push(cStop));
+        });
+        if (saved.dismissedCelebrations) fresh.dismissedCelebrations = saved.dismissedCelebrations;
+      } catch (e) {}
+      return fresh;
+    }
+
+    function saveTrip() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyText(text, successMsg = '已複製') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請長按手動複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncTabsHeightVar() {
+      const bar = document.getElementById('tabsBar');
+      if (bar) {
+        document.documentElement.style.setProperty('--tabs-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+      }
+    }
+
+    /* =========================================================================
+       2. DYNAMIC CONTEXTUAL HEADER MASCOT & CELEBRATION ART
+       ========================================================================= */
+    function isBellDone() {
+      const bell = state.days.day2?.stops.find(s => s.id === 'd2-1');
+      return Boolean(bell && bell.done);
+    }
+
+    function getHeaderMascotContext() {
+      if (activeTab === 'day1') {
+        return { pose: 'flop', quote: 'UO734 凌晨先到…畀我癱多陣先叫 Here Hai 啦～' };
+      }
+      if (activeTab === 'day2') {
+        if (isBellDone()) return { pose: 'sleek', quote: 'BELL 整完個頭即刻清爽晒！平安夜出動！' };
+        return { pose: 'afro', quote: '個頭炸到咁，好彩十點約咗 BELL 整頭！' };
+      }
+      if (activeTab === 'day3') {
+        return { pose: 'napkin', quote: '揸定紙巾等今晚 8 點食 IODE 聖誕大餐！' };
+      }
+      if (activeTab === 'day4') {
+        return { pose: 'meadow', quote: '今日留白放空…去 Harudot 定 Kunsthalle 隨緣啦～' };
+      }
+      if (activeTab === 'day5') {
+        if (activeStopId === 'd5-2') return { pose: 'teary', quote: '唔捨得返香港呀…仲想飲多杯手沖同食船麵…' };
+        return { pose: 'snack', quote: '臨走前一定要去 Big C 掃幾包 100 THB 椰子糖！' };
+      }
+      if (activeTab === 'game') {
+        return { pose: 'cheeky', quote: '唔好以為我唔敢還手呀…算啦你打啦！' };
+      }
+      return { pose: 'smile', quote: '12 月 22 晚飛曼谷！手沖、揼骨、椰子糖我嚟啦！' };
+    }
+
+    function renderHeaderMascot() {
+      const ctx = getHeaderMascotContext();
+      const btn = document.getElementById('headerMascotBtn');
+      let inner = '';
+
+      if (ctx.pose === 'flop') {
+        inner = `
+          <g transform="translate(36, 44) rotate(-84) scale(0.72)">
+            <path d="M 0 -24 C 13 -24, 19 -15, 19 -4 C 19 3, 22 10, 19 16 C 16 22, 8 23, 0 23 C -8 23, -16 22, -19 16 C -22 10, -19 3, -19 -4 C -19 -15, -13 -24, 0 -24 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3.4"/>
+            <path d="M -12 -14 L -6 -10 L -12 -6 M 12 -14 L 6 -10 L 12 -6" fill="none" stroke="#1E497C" stroke-width="2.8" stroke-linecap="round"/>
+            <rect x="-9" y="-4" width="18" height="10" rx="5" fill="#97BC2E" stroke="#1E497C" stroke-width="2.6"/>
+          </g>`;
+      } else if (ctx.pose === 'afro') {
+        inner = `
+          <g transform="translate(36, 44) scale(0.78)">
+            <path d="M -22 -14 C -30 -24, -22 -38, -8 -36 C 0 -44, 16 -42, 20 -32 C 30 -32, 32 -16, 20 -12 Z" fill="#383735" stroke="#1E497C" stroke-width="3.2"/>
+            ${kuchiBaseSvg(false)}
+          </g>`;
+      } else if (ctx.pose === 'meadow') {
+        inner = `
+          <rect x="4" y="4" width="64" height="64" rx="12" fill="#C9DF9A" />
+          <path d="M 8 54 Q 36 42 64 54 L 64 68 L 8 68 Z" fill="#A6C96E" />
+          <g transform="translate(36, 42) scale(0.36)">${kuchiBaseSvg(false)}</g>`;
+      } else if (ctx.pose === 'teary') {
+        inner = `
+          <rect x="4" y="4" width="64" height="64" rx="12" fill="#23313B" />
+          <circle cx="16" cy="16" r="2" fill="#EFE035" /><circle cx="56" cy="18" r="2.2" fill="#EFE035" />
+          <g transform="translate(36, 42) scale(0.76)">
+            ${kuchiBaseSvg(false)}
+            <circle cx="-10" cy="-12" r="2" fill="#FFFDF9" /><circle cx="10" cy="-12" r="2" fill="#FFFDF9" />
+            <path d="M 0 0 C 3 8, 4 14, 0 15 C -4 14, -3 8, 0 0 Z" fill="#D4ECF2" stroke="#1E497C" stroke-width="2" />
+          </g>`;
+      } else if (ctx.pose === 'napkin') {
+        inner = `
+          <g transform="translate(36, 40) scale(0.78)">
+            ${kuchiBaseSvg(true)}
+            <polygon points="-8,6 8,6 6,19 -6,19" fill="#FFFDF9" stroke="#1E497C" stroke-width="2.2"/>
+          </g>`;
+      } else if (ctx.pose === 'snack') {
+        inner = `
+          <g transform="translate(36, 40) scale(0.78)">
+            ${kuchiBaseSvg(true)}
+            <rect x="-10" y="6" width="20" height="14" rx="3" fill="#E3D2B4" stroke="#9A5B4A" stroke-width="2.2"/>
+          </g>`;
+      } else {
+        inner = `<g transform="translate(36, 42) scale(0.78)">${kuchiBaseSvg(true)}</g>`;
+      }
+
+      btn.innerHTML = `<svg viewBox="0 0 72 72" width="38" height="38">${inner}</svg>`;
+    }
+
+    function kuchiBaseSvg(withHat = true) {
+      return `
+        <path d="M -12 20 C -13 27, -10 30, -6.5 30 C -3 30, -1 27, -2 20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M 2 20 C 1 27, 3 30, 6.5 30 C 10 30, 13 27, 12 20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round" />
+        <path d="M -20 4 C -27 6, -27 13, -21 14 C -18 15, -17 11, -18 8" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linecap="round" />
+        <path d="M 20 4 C 27 6, 27 13, 21 14 C 18 15, 17 11, 18 8" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linecap="round" />
+        <path d="M 0 -24 C 13 -24, 19 -15, 19 -4 C 19 3, 22 10, 19 16 C 16 22, 8 23, 0 23 C -8 23, -16 22, -19 16 C -22 10, -19 3, -19 -4 C -19 -15, -13 -24, 0 -24 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3.2" stroke-linejoin="round" />
+        <circle cx="-14" cy="-2" r="4.6" fill="#EFE035" /><circle cx="14" cy="-2" r="4.6" fill="#EFE035" />
+        <circle cx="-10.5" cy="-13" r="2.6" fill="#1E497C" /><circle cx="10.5" cy="-13" r="2.6" fill="#1E497C" />
+        <rect x="-10.5" y="-7.5" width="21" height="6.6" rx="3.3" fill="#97BC2E" stroke="#1E497C" stroke-width="2.7" />
+        <rect x="-10.5" y="-1.1" width="21" height="6.6" rx="3.3" fill="#97BC2E" stroke="#1E497C" stroke-width="2.7" />
+        ${withHat ? `<g transform="translate(0, -25) rotate(-7)"><path d="M -9 3 C -6 -7, 4 -10, 11 -3 L 13 2 C 6 1, -2 1.5, -9 3 Z" fill="#9A5B4A" stroke="#1E497C" stroke-width="2.1" stroke-linejoin="round" /><rect x="-10.5" y="0.5" width="21" height="4.6" rx="2.3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" /><circle cx="14" cy="0.5" r="3" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9" /></g>` : ''}`;
+    }
+
+    function kuchiTokenSvg() {
+      return `<ellipse cx="0" cy="30" rx="16.5" ry="4" fill="#1E497C" fill-opacity="0.18" />${kuchiBaseSvg(true)}`;
+    }
+
+    function huggingPairSvg() {
+      return `
+        <svg viewBox="0 0 110 70" width="66" height="42" style="flex-shrink:0;">
+          <g transform="translate(34, 38) rotate(8) scale(0.75)">${kuchiBaseSvg(true)}</g>
+          <g transform="translate(74, 38) rotate(-8) scale(0.75)">${kuchiBaseSvg(false)}</g>
+          <text x="54" y="18" font-size="14" text-anchor="middle">💛</text>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       3. REAL SVG VIEWBOX CAMERA ENGINE (ZOOM, PAN, PINCH, WHEEL)
+       ========================================================================= */
+    function clampVb(box) {
+      const w = Math.max(220, Math.min(800, box.w));
+      const h = w * (500 / 800);
+      const x = Math.max(0, Math.min(800 - w, box.x));
+      const y = Math.max(0, Math.min(500 - h, box.y));
+      return { x, y, w, h };
+    }
+
+    function applyVbImmediate(box) {
+      vb = clampVb(box);
+      const svg = document.querySelector('#svgHost svg');
+      if (svg) svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+      const host = document.getElementById('svgHost');
+      if (host) host.classList.toggle('is-zoomed', vb.w < 760);
+    }
+
+    function animateVbTo(target, duration = 420) {
+      if (vbAnimId) cancelAnimationFrame(vbAnimId);
+      const start = { ...vb };
+      const end = clampVb(target);
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        applyVbImmediate({
+          x: start.x + (end.x - start.x) * ease,
+          y: start.y + (end.y - start.y) * ease,
+          w: start.w + (end.w - start.w) * ease,
+          h: start.h + (end.h - start.h) * ease
+        });
+        if (p < 1) vbAnimId = requestAnimationFrame(step);
+        else vbAnimId = null;
+      }
+      vbAnimId = requestAnimationFrame(step);
+    }
+
+    function zoomAroundPoint(cx, cy, factor) {
+      const nextW = Math.max(220, Math.min(800, vb.w * factor));
+      const nextH = nextW * (500 / 800);
+      const rx = (cx - vb.x) / vb.w;
+      const ry = (cy - vb.y) / vb.h;
+      animateVbTo({ x: cx - rx * nextW, y: cy - ry * nextH, w: nextW, h: nextH }, 260);
+    }
+
+    function focusCameraOnPoint(x, y, targetW = 420) {
+      const w = Math.max(220, Math.min(800, targetW));
+      const h = w * (500 / 800);
+      animateVbTo({ x: x - w / 2, y: y - h / 2, w, h }, 440);
+    }
+
+    function bindMapPanZoom() {
+      const host = document.getElementById('svgHost');
+      let pointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartVb = null;
+
+      host.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.map-pin-group, .cand-landmark')) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          pinchStartVb = { ...vb };
+          dragState = null;
+        } else if (pointers.size === 1 && vb.w < 760) {
+          dragState = { id: e.pointerId, sx: e.clientX, sy: e.clientY, startVb: { ...vb } };
+          host.classList.add('is-dragging');
+        }
+      });
+
+      host.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 2 && pinchStartDist > 0 && pinchStartVb) {
+          e.preventDefault();
+          const pts = Array.from(pointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const scale = pinchStartDist / Math.max(20, dist);
+          const nextW = pinchStartVb.w * scale;
+          const nextH = nextW * (500 / 800);
+          const cx = pinchStartVb.x + pinchStartVb.w / 2;
+          const cy = pinchStartVb.y + pinchStartVb.h / 2;
+          applyVbImmediate({ x: cx - nextW / 2, y: cy - nextH / 2, w: nextW, h: nextH });
+        } else if (dragState && dragState.id === e.pointerId) {
+          const rect = host.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dx = (e.clientX - dragState.sx) * (dragState.startVb.w / rect.width);
+          const dy = (e.clientY - dragState.sy) * (dragState.startVb.h / rect.height);
+          applyVbImmediate({ x: dragState.startVb.x - dx, y: dragState.startVb.y - dy, w: dragState.startVb.w, h: dragState.startVb.h });
+        }
+      });
+
+      const endPtr = (e) => {
+        pointers.delete(e.pointerId);
+        if (dragState && dragState.id === e.pointerId) {
+          dragState = null;
+          host.classList.remove('is-dragging');
+        }
+        if (pointers.size < 2) { pinchStartDist = 0; pinchStartVb = null; }
+      };
+      host.addEventListener('pointerup', endPtr);
+      host.addEventListener('pointercancel', endPtr);
+
+      host.addEventListener('wheel', (e) => {
+        if (mapMode !== 'svg') return;
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.18 : 0.84;
+        zoomAroundPoint(vb.x + vb.w / 2, vb.y + vb.h / 2, factor);
+      }, { passive: false });
+    }
+
+    /* =========================================================================
+       4. 800x500 VINTAGE WATERCOLOR SVG CARTOGRAPHY (CRISP 12-14.5px FONTS)
+       ========================================================================= */
+    function svgParchmentFrame(ribbonTitle, footerNote, twilight = false) {
+      const baseBg = twilight ? '#F0ECE0' : '#F7F3E6';
+      const wash1 = twilight ? '#D8DCE3' : '#E5EBD9';
+      const wash2 = twilight ? '#E7DCD1' : '#EFE2CE';
+      const rw = Math.max(198, ribbonTitle.length * 14.5 + 48);
+      return `
+        <defs>
+          <pattern id="zinePaper" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="5" r="0.7" fill="#BCA98B" fill-opacity="0.3" />
+            <circle cx="14" cy="14" r="0.6" fill="#BCA98B" fill-opacity="0.22" />
+          </pattern>
+          <filter id="pillShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F3A32" flood-opacity="0.16" />
+          </filter>
+          <filter id="landmarkShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#5E523F" flood-opacity="0.15" />
+          </filter>
+        </defs>
+        <rect width="800" height="500" fill="${baseBg}" />
+        <ellipse cx="148" cy="136" rx="200" ry="126" fill="${wash1}" opacity="0.46" />
+        <ellipse cx="656" cy="356" rx="215" ry="132" fill="${wash2}" opacity="0.48" />
+        <rect width="800" height="500" fill="url(#zinePaper)" />
+        <rect x="9" y="9" width="782" height="482" rx="15" fill="none" stroke="#CBBCA2" stroke-width="1.9" />
+        <rect x="14" y="14" width="772" height="472" rx="12" fill="none" stroke="#D9CEBA" stroke-width="1" stroke-dasharray="5 3" />
+        <g transform="translate(26, 22)" filter="url(#pillShadow)">
+          <rect x="0" y="2" width="${rw}" height="30" rx="8" fill="#FCFBF8" stroke="#8C7B61" stroke-width="1.5" />
+          <text x="${rw / 2}" y="22" font-size="14" font-weight="800" fill="#1F3A32" text-anchor="middle" letter-spacing="0.5">${esc(ribbonTitle)}</text>
+        </g>
+        <text x="772" y="476" font-size="11" font-weight="700" letter-spacing="1" fill="#8C7F68" text-anchor="end">${esc(footerNote)}</text>`;
+    }
+
+    function svgRoadRibbon(d, w = 22) {
+      return `
+        <path d="${d}" fill="none" stroke="#B6A68C" stroke-width="${w + 3.4}" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${d}" fill="none" stroke="#FFFDF8" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" />`;
+    }
+    function svgBtsLine(d) {
+      return `
+        <path d="${d}" fill="none" stroke="#3E734E" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${d}" fill="none" stroke="#C1E2CB" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.88" />`;
+    }
+    function svgMrtLine(d) {
+      return `<path d="${d}" fill="none" stroke="#4B6B7C" stroke-width="4.4" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" />`;
+    }
+    function svgStationPill(x, y, name, type = 'bts', dy = -20) {
+      const col = type === 'mrt' ? '#4B6B7C' : '#3E734E';
+      const w = Math.max(78, name.length * 8.8 + 22);
+      return `
+        <g>
+          <circle cx="${x}" cy="${y}" r="5.5" fill="#FCFBF8" stroke="${col}" stroke-width="2.6" />
+          <rect x="${x - w / 2}" y="${y + dy - 12}" width="${w}" height="24" rx="12" fill="#FCFBF8" fill-opacity="0.97" stroke="${col}" stroke-opacity="0.62" stroke-width="1.4" filter="url(#pillShadow)" />
+          <text x="${x}" y="${y + dy + 4}" font-size="12.5" font-weight="800" fill="${col}" text-anchor="middle">${esc(name)}</text>
+        </g>`;
+    }
+    function svgCompassRose(cx, cy, s = 0.9) {
+      return `
+        <g transform="translate(${cx}, ${cy}) scale(${s})" filter="url(#pillShadow)">
+          <circle cx="0" cy="0" r="26" fill="#FCFBF8" stroke="#C4B59A" stroke-width="1.4" />
+          <polygon points="0,-18 3.6,-3.6 0,0" fill="#9A5B4A" /><polygon points="0,18 3.6,3.6 0,0" fill="#4B6B7C" />
+          <polygon points="18,0 3.6,3.6 0,0" fill="#1F3A32" opacity="0.7" /><polygon points="-18,0 -3.6,-3.6 0,0" fill="#1F3A32" opacity="0.7" />
+          <text x="0" y="-19" font-size="9" font-weight="800" fill="#9A5B4A" text-anchor="middle">N</text>
+        </g>`;
+    }
+    function svgBtsTrain(x, y, rot = 0) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${rot})" filter="url(#pillShadow)">
+          <g class="anim-bts-glide">
+            <rect x="-25" y="-8.5" width="50" height="14" rx="5.5" fill="#FCFBF8" stroke="#1F3A32" stroke-width="1.5" />
+            <rect x="-24" y="0" width="48" height="3.4" fill="#9A5B4A" opacity="0.88" />
+            <rect x="-17" y="-5" width="8" height="4.4" rx="1" fill="#89AEB8" /><rect x="-5" y="-5" width="10" height="4.4" rx="1" fill="#89AEB8" /><rect x="8" y="-5" width="9" height="4.4" rx="1" fill="#89AEB8" />
+          </g>
+        </g>`;
+    }
+    function svgLongtailBoat(x, y, rot = -12) {
+      return `
+        <g transform="translate(${x}, ${y}) rotate(${rot})">
+          <g class="anim-boat-drift">
+            <path d="M -18 2 Q -14 8 0 8 Q 14 8 20 -2 L 15 -1 Q 8 4 0 4 Q -10 4 -18 2 Z" fill="#9E734B" stroke="#4D3724" stroke-width="1.3" />
+            <path d="M -6 3 L -4 -4 L 7 -4 L 9 3 Z" fill="#D4C2A3" stroke="#5A4633" stroke-width="1" />
+          </g>
+        </g>`;
+    }
+    function svgSteamWisps(x, y) {
+      return `<g class="anim-steam" fill="none" stroke="#9A5B4A" stroke-width="1.4" stroke-linecap="round"><path d="M ${x - 4} ${y} Q ${x - 6} ${y - 6} ${x - 2} ${y - 10} M ${x + 4} ${y} Q ${x + 6} ${y - 6} ${x + 2} ${y - 10}" /></g>`;
+    }
+    function svgXmasPine(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <rect x="-2" y="7" width="4" height="6" fill="#7D6248" />
+          <polygon points="0,-16 -8,-3 8,-3" fill="#5C7F58" stroke="#36513A" stroke-width="1" />
+          <polygon points="0,-9 -10,3 10,3" fill="#4D704A" stroke="#36513A" stroke-width="1" />
+          <polygon points="0,-2 -12,9 12,9" fill="#3E613D" stroke="#36513A" stroke-width="1" />
+          <circle cx="-3" cy="-1" r="1.6" fill="#EFE035" class="anim-twinkle" /><circle cx="4" cy="4" r="1.6" fill="#C7545B" class="anim-twinkle" />
+        </g>`;
+    }
+    function svgHotelBuilding(x, y, s = 1) {
+      return `
+        <g transform="translate(${x}, ${y}) scale(${s})" filter="url(#landmarkShadow)">
+          <rect x="-15" y="-22" width="30" height="36" rx="3" fill="#FCFBF8" stroke="#1F3A32" stroke-width="1.6" />
+          <rect x="-15" y="-22" width="30" height="6" rx="2" fill="#1F3A32" />
+          <rect x="-10" y="-11" width="6" height="5" rx="1" fill="#CFE0E4" /><rect x="4" y="-11" width="6" height="5" rx="1" fill="#CFE0E4" />
+          <rect x="-4" y="6" width="8" height="8" rx="1" fill="#A68246" />
+        </g>`;
+    }
+    function svgCandidateBadge(c, isSelected) {
+      const w = Math.max(82, c.short.length * 11.5 + 28);
+      return `
+        <g class="cand-landmark ${isSelected ? 'is-selected' : ''}" data-landmark-id="${c.id}" filter="url(#pillShadow)">
+          <circle cx="${c.x}" cy="${c.y}" r="24" fill="transparent" />
+          <rect class="cand-badge" x="${c.x - w / 2}" y="${c.y - 14}" width="${w}" height="28" rx="14"
+            fill="#FFFDF8" stroke="#A68246" stroke-width="1.6" stroke-dasharray="4 2" />
+          <text class="cand-text" x="${c.x}" y="${c.y + 4.5}" font-size="12.5" font-weight="800" fill="#1F3A32" text-anchor="middle">${c.icon} ${esc(c.short)}</text>
+        </g>`;
+    }
+
+    function getKuchiCoords(x, y, lp) {
+      let dx = 38, dy = -28;
+      if (lp === 'right') { dx = -42; dy = -20; }
+      else if (lp === 'top') { dx = 42; dy = -12; }
+      else if (lp === 'left') { dx = 42; dy = -22; }
+      return { kx: Math.max(52, Math.min(748, x + dx)), ky: Math.max(58, Math.min(444, y + dy)) };
+    }
+
+    function getContextualIcon(title = '', tag = '') {
+      const s = `${title} ${tag}`;
+      if (s.includes('BELL') || s.includes('整頭')) return '✂️';
+      if (s.includes('IODE')) return '🍷';
+      if (s.includes('Spa') || s.includes('Makkha')) return '💆';
+      if (s.includes('機場') || s.includes('BKK')) return '✈️';
+      if (s.includes('Big C') || s.includes('椰子糖') || s.includes('Emsphere')) return '🛍️';
+      if (s.includes('Coffee') || s.includes('Harudot') || s.includes('買豆') || s.includes('Gallery')) return '☕';
+      if (s.includes('Kunsthalle')) return '🖼️';
+      return '🍜';
+    }
+
+    function svgPin(stop, idx, isAct) {
+      const fill = stop.confirmed ? '#9A5B4A' : (stop.openSlot ? '#4B6B7C' : (stop.tag.includes('Grab') ? '#A68246' : '#1F3A32'));
+      const txt = stop.short || stop.title.slice(0, 9);
+      const pw = Math.max(106, txt.length * 13.6 + 28);
+      const lp = stop.lp || 'bottom';
+      let lx = stop.x, ly = stop.y + 42;
+      if (lp === 'top') { lx = stop.x; ly = stop.y - 40; }
+      else if (lp === 'left') { lx = stop.x - pw / 2 - 32; ly = stop.y + 4; }
+      else if (lp === 'right') { lx = stop.x + pw / 2 + 32; ly = stop.y + 4; }
+      lx = Math.max(pw / 2 + 22, Math.min(778 - pw / 2, lx));
+      ly = Math.max(56, Math.min(464, ly));
+
+      return `
+        <g class="map-pin-group ${isAct ? 'is-active' : ''}" data-pin-id="${stop.id}" data-fill="${fill}">
+          <circle cx="${stop.x}" cy="${stop.y}" r="24" fill="transparent" />
+          <circle class="pin-pulse-ring" cx="${stop.x}" cy="${stop.y}" r="22" fill="none" stroke="${fill}" stroke-width="2.6" />
+          <circle class="pin-halo" cx="${stop.x}" cy="${stop.y}" r="31" fill="${fill}" fill-opacity="0.18" />
+          <circle class="pin-circle" cx="${stop.x}" cy="${stop.y}" r="${isAct ? 22 : 19}" fill="${fill}" stroke="#FFFDF8" stroke-width="3.2" filter="url(#pillShadow)" />
+          <text x="${stop.x}" y="${stop.y + 5.5}" font-size="15.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">${idx + 1}</text>
+          <g class="pin-label-wrap" filter="url(#pillShadow)">
+            <rect class="pin-pill-bg" x="${lx - pw / 2}" y="${ly - 15.5}" width="${pw}" height="31" rx="15.5"
+              fill="${isAct ? fill : '#FFFDF8'}" stroke="${isAct ? fill : '#C9BCA4'}" stroke-width="1.6" />
+            <text class="pin-pill-txt" x="${lx}" y="${ly + 4.8}" font-size="14" font-weight="800"
+              fill="${isAct ? '#FFFDF8' : '#222624'}" text-anchor="middle">${esc(txt)}</text>
+          </g>
+        </g>`;
+    }
+
+    function svgKuchiWalkerGroup(kx, ky, scale = 1.04) {
+      return `
+        <g id="footprintLayer"></g>
+        <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${kx}px, ${ky}px)">
+          <g id="kuchiHopWrap" class="kuchi-hop-wrap">
+            <g id="kuchiDirWrap" class="kuchi-dir-wrap">
+              <g class="kuchi-bob" transform="scale(${scale})">${kuchiTokenSvg()}</g>
+            </g>
+          </g>
+          <g id="kuchiBadgeSlot" transform="translate(0, -44)"></g>
+        </g>`;
+    }
+
+    function computeOvCalloutPos(p) {
+      const txt = p.name.length > 18 ? p.name.slice(0, 17) + '…' : p.name;
+      const w = Math.max(116, txt.length * 11 + 30);
+      const cx = Math.max(w / 2 + 22, Math.min(778 - w / 2, p.x));
+      const cy = p.y > 96 ? p.y - 32 : p.y + 34;
+      return { txt, w, cx, cy };
+    }
+
+    function buildOverviewSvg() {
+      const fp = focusedOverviewPlace || OVERVIEW_CLUSTERS[0].places[0];
+      const { kx, ky } = getKuchiCoords(fp.x, fp.y, 'top');
+      const co = computeOvCalloutPos(fp);
+      return `
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${svgParchmentFrame('曼谷聖誕手沖全區圖', 'BANGKOK · DEC 22–27, 2026')}
+          <!-- Chao Phraya River -->
+          <path d="M 232 14 C 242 98, 182 162, 202 232 C 220 296, 282 322, 254 392 C 232 444, 202 468, 206 486" fill="none" stroke="#B8D6D9" stroke-width="58" stroke-linecap="round" opacity="0.82" />
+          <path d="M 232 14 C 242 98, 182 162, 202 232 C 220 296, 282 322, 254 392 C 232 444, 202 468, 206 486" fill="none" stroke="#8AB8BE" stroke-width="38" stroke-linecap="round" opacity="0.92" />
+          <text x="168" y="394" font-size="12.5" font-weight="800" fill="#3B646B" transform="rotate(-76 168 394)">湄南河 Chao Phraya</text>
+          ${svgLongtailBoat(204, 190, -14)}
+          <!-- Parks -->
+          <path d="M 396 296 Q 434 282 460 304 Q 464 340 424 348 Q 390 336 396 296 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <path d="M 482 300 Q 516 290 530 320 Q 528 364 494 368 Q 470 348 482 300 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          <!-- Transit -->
+          ${svgRoadRibbon('M 352 198 L 454 218 L 528 236 L 614 272 L 698 302 L 754 320', 15)}
+          ${svgMrtLine('M 100 194 Q 198 206 280 248 L 348 274 L 424 298 Q 510 290 528 236 L 542 122')}
+          ${svgBtsLine('M 352 198 L 454 218 L 528 236 L 614 272 L 698 302 L 754 320')}
+          ${svgBtsTrain(490, 228, 12)}
+          ${svgHotelBuilding(616, 356, 0.94)}
+          ${svgXmasPine(564, 282, 0.98)}
+          <!-- Region Badges -->
+          <rect x="44" y="102" width="160" height="27" rx="13.5" fill="#4B6B7C" />
+          <text x="124" y="120" font-size="12.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">吞武里・舊城西線</text>
+          <rect x="342" y="94" width="174" height="27" rx="13.5" fill="#A68246" />
+          <text x="429" y="112" font-size="12.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">Siam – Chit Lom – Asok</text>
+          <rect x="558" y="400" width="166" height="27" rx="13.5" fill="#1F3A32" />
+          <text x="641" y="418" font-size="12.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">Sukhumvit 核心區</text>
+          ${svgCompassRose(64, 430, 0.92)}
+          <!-- Overview Dots -->
+          ${OVERVIEW_CLUSTERS.map(reg => reg.places.map(p => {
+            const isAct = fp && fp.name === p.name;
+            const dotColor = p.confirmed ? '#9A5B4A' : reg.color;
+            return `
+              <g class="map-pin-group ${isAct ? 'is-active' : ''}" data-ov-place="${esc(p.name)}" data-dot-color="${dotColor}">
+                <circle cx="${p.x}" cy="${p.y}" r="20" fill="transparent" />
+                <circle class="pin-pulse-ring" cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="#9A5B4A" stroke-width="2.2" />
+                <circle class="pin-halo" cx="${p.x}" cy="${p.y}" r="16" fill="#9A5B4A" fill-opacity="0.24" />
+                <circle class="pin-circle" cx="${p.x}" cy="${p.y}" r="${isAct ? 9.5 : 6.8}" fill="${isAct ? '#9A5B4A' : dotColor}" stroke="#FFFDF8" stroke-width="2.4" />
+              </g>`;
+          }).join('')).join('')}
+          <g id="ovCallout" class="ov-callout" style="transform: translate(${co.cx}px, ${co.cy}px)" filter="url(#pillShadow)">
+            <rect id="ovCalloutRect" x="${-co.w / 2}" y="-15.5" width="${co.w}" height="31" rx="15.5" fill="#1F3A32" stroke="#FFFDF8" stroke-width="1.8" />
+            <text id="ovCalloutText" x="0" y="5" font-size="13.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">${esc(co.txt)}</text>
+          </g>
+          ${svgKuchiWalkerGroup(kx, ky, 0.96)}
+        </svg>`;
+    }
+
+    function buildDaySvg(day) {
+      const stops = day.stops;
+      const cur = stops.find(s => s.id === activeStopId) || stops[0];
+      const targetPt = activeCandidate || cur;
+      const { kx, ky } = getKuchiCoords(targetPt.x, targetPt.y, targetPt.lp || 'top');
+      const routeD = stops.length > 1 ? 'M ' + stops.map(s => `${s.x} ${s.y}`).join(' L ') : '';
+      const cands = CANDIDATE_LANDMARKS[day.id] || [];
+      let bg = '';
+
+      if (day.id === 'day1') {
+        bg = `
+          ${svgParchmentFrame('DAY 1 · 抵埗休整與 Phrom Phong', 'SUKHUMVIT SOI 24 · 36 · EMSPHERE')}
+          <path d="M 66 306 Q 146 290 172 342 Q 164 398 92 394 Q 46 362 66 306 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          ${svgRoadRibbon('M 316 274 L 316 432 M 572 274 L 572 432 M 632 110 L 632 274', 14)}
+          ${svgRoadRibbon('M 40 274 L 760 274', 23)}
+          ${svgBtsLine('M 40 274 L 760 274')}
+          ${svgBtsTrain(434, 272, 0)}
+          ${svgStationPill(254, 274, 'BTS Phrom Phong', 'bts', -22)}
+          ${svgStationPill(572, 274, 'BTS Thong Lo', 'bts', -22)}
+          ${svgXmasPine(118, 182, 1.24)}
+          ${svgHotelBuilding(572, 358, 1.18)}
+          <text x="572" y="396" font-size="12.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood 駐點</text>
+          ${svgSteamWisps(698, 134)}
+          ${svgCompassRose(730, 430, 0.9)}`;
+      } else if (day.id === 'day2') {
+        bg = `
+          ${svgParchmentFrame('DAY 2 · 平安夜 Phrom Phong 街區', 'SOI 36 OAKWOOD · SOI 39 BELL · SOI 26')}
+          <path d="M 64 312 Q 132 298 154 348 Q 146 396 82 392 Q 44 360 64 312 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          ${svgRoadRibbon('M 238 280 L 238 428 M 362 86 L 362 280 M 594 84 L 594 288 M 488 288 L 488 428', 14)}
+          ${svgRoadRibbon('M 40 278 L 760 292', 23)}
+          ${svgBtsLine('M 40 278 L 760 292')}
+          ${svgBtsTrain(468, 284, 1.5)}
+          ${svgStationPill(296, 282, 'Phrom Phong', 'bts', 28)}
+          ${svgStationPill(606, 288, 'Thong Lo', 'bts', 28)}
+          ${svgHotelBuilding(488, 370, 1.18)}
+          <text x="488" y="408" font-size="12.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood 駐點</text>
+          ${svgSteamWisps(238, 344)}
+          ${svgXmasPine(122, 344, 1.1)}
+          ${svgCompassRose(730, 430, 0.9)}`;
+      } else if (day.id === 'day3') {
+        bg = `
+          ${svgParchmentFrame('DAY 3 · 聖誕夜 Thong Lo – Ekkamai', 'OAKWOOD SOI 36 · IODE SOI 38 · EKKAMAI', true)}
+          <g fill="#C9A255">
+            <circle cx="102" cy="104" r="3" class="anim-twinkle" /><circle cx="452" cy="96" r="3" class="anim-twinkle" />
+            <circle cx="708" cy="98" r="3" class="anim-twinkle" /><circle cx="98" cy="368" r="2.8" class="anim-twinkle" />
+          </g>
+          ${svgRoadRibbon('M 230 292 L 230 430 M 348 292 L 348 430 M 564 86 L 564 292 M 674 88 L 674 292', 14)}
+          ${svgRoadRibbon('M 40 292 L 760 292', 23)}
+          ${svgBtsLine('M 40 292 L 760 292')}
+          ${svgBtsTrain(434, 290, 0)}
+          ${svgStationPill(288, 292, 'BTS Thong Lo', 'bts', -22)}
+          ${svgStationPill(652, 292, 'BTS Ekkamai', 'bts', 28)}
+          <path d="M 250 370 Q 296 346 328 370" fill="none" stroke="#A68246" stroke-width="3.2" stroke-dasharray="5 4" />
+          <text x="290" y="340" font-size="12" font-weight="800" fill="#A68246" text-anchor="middle">行 3–5 分鐘</text>
+          ${svgHotelBuilding(230, 368, 1.18)}
+          <text x="230" y="406" font-size="12.5" font-weight="800" fill="#1F3A32" text-anchor="middle">Oakwood</text>
+          ${svgXmasPine(486, 384, 1.18)}
+          ${svgSteamWisps(500, 140)}
+          ${svgCompassRose(730, 430, 0.9)}`;
+      } else if (day.id === 'day4') {
+        bg = `
+          ${svgParchmentFrame('DAY 4 · 吞武里與舊城西線', 'MRT BLUE LINE · CHAO PHRAYA · OLD TOWN')}
+          <path d="M 298 14 C 320 104, 256 186, 280 274 C 298 346, 336 408, 300 486" fill="none" stroke="#B8D6D9" stroke-width="64" stroke-linecap="round" opacity="0.82" />
+          <path d="M 298 14 C 320 104, 256 186, 280 274 C 298 346, 336 408, 300 486" fill="none" stroke="#8AB8BE" stroke-width="44" stroke-linecap="round" opacity="0.92" />
+          ${svgLongtailBoat(280, 162, -16)}
+          <text x="244" y="412" font-size="12.5" font-weight="800" fill="#3B646B" transform="rotate(-80 244 412)">湄南河 Chao Phraya</text>
+          ${svgRoadRibbon('M 54 204 L 248 184 M 336 276 L 596 258 M 652 110 L 652 396', 14)}
+          ${svgMrtLine('M 206 96 L 206 194 Q 294 244 416 268 L 548 268 L 652 372')}
+          ${svgStationPill(206, 174, 'MRT Fai Chai', 'mrt', -20)}
+          ${svgStationPill(416, 268, 'Wat Mangkon', 'mrt', 28)}
+          ${svgStationPill(548, 268, 'Hua Lamphong', 'mrt', 28)}
+          ${svgStationPill(652, 384, 'Sam Yan', 'mrt', 28)}
+          ${svgSteamWisps(138, 162)}
+          ${svgCompassRose(64, 430, 0.9)}`;
+      } else {
+        bg = `
+          ${svgParchmentFrame('DAY 5 · Siam 掃貨與返港', 'SIAM · CHIT LOM · BIG C → BKK AIRPORT')}
+          <path d="M 400 358 Q 460 342 496 372 Q 498 418 440 426 Q 388 412 400 358 Z" fill="#C4D7AC" stroke="#86A06B" stroke-width="1.5" />
+          ${svgRoadRibbon('M 374 96 L 374 416', 16)}
+          ${svgRoadRibbon('M 50 280 L 642 280', 23)}
+          ${svgBtsLine('M 50 280 L 642 280')}
+          ${svgBtsTrain(266, 278, 0)}
+          ${svgStationPill(156, 280, 'National Stadium', 'bts', 28)}
+          ${svgStationPill(374, 280, 'Chit Lom', 'bts', 28)}
+          ${svgStationPill(544, 280, 'Phloen Chit', 'bts', 28)}
+          <path d="M 510 228 Q 574 146 660 122" fill="none" stroke="#9A5B4A" stroke-width="3" stroke-dasharray="6 5" class="route-animated" />
+          <g transform="translate(584, 152) rotate(-28)" filter="url(#landmarkShadow)">
+            <g class="anim-plane-fly">
+              <path d="M -18 0 L 14 0 C 20 0, 22 -2, 16 -4 L -12 -4 Z" fill="#FCFBF8" stroke="#1F3A32" stroke-width="1.5" />
+              <path d="M -2 -3 L -10 -15 L -3 -15 L 6 -3 Z" fill="#C9A255" stroke="#1F3A32" stroke-width="1.3" />
+              <path d="M -2 0 L -8 11 L -2 11 L 5 0 Z" fill="#9A5B4A" stroke="#1F3A32" stroke-width="1.3" />
+            </g>
+          </g>
+          ${svgXmasPine(322, 328, 1.08)}
+          ${svgCompassRose(730, 430, 0.9)}`;
+      }
+
+      return `
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          ${bg}
+          ${routeD ? `<path d="${routeD}" fill="none" stroke="#9A5B4A" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.76" class="route-animated" />` : ''}
+          ${cands.map(c => svgCandidateBadge(c, activeCandidate && activeCandidate.id === c.id)).join('')}
+          ${stops.map((s, i) => svgPin(s, i, !activeCandidate && s.id === cur.id)).join('')}
+          ${svgKuchiWalkerGroup(kx, ky, 1.04)}
+        </svg>`;
+    }
+
+    /* =========================================================================
+       5. MAP PANEL, FOOTPRINTS, CONTEXT ICON & DYNAMIC SCROLL SYNC
+       ========================================================================= */
+    function updateGmapFrame(query, forceReload = false) {
+      currentMapQuery = query || 'Oakwood Studios Sukhumvit Bangkok';
+      const q = encodeURIComponent(currentMapQuery);
+      document.getElementById('barNavLink').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+      if (!forceReload && mapMode !== 'gmap') return;
+      const iframe = document.getElementById('gmapIframe');
+      const nextSrc = `https://maps.google.com/maps?q=${q}&hl=zh-HK&z=15&output=embed`;
+      if (iframe.dataset.src !== nextSrc) {
+        iframe.src = nextSrc;
+        iframe.dataset.src = nextSrc;
+      }
+    }
+
+    function syncMapControlsUi() {
+      const card = document.getElementById('mapCard');
+      card.classList.toggle('size-expanded', mapSize === 'expanded');
+      card.classList.toggle('size-collapsed', mapSize === 'collapsed');
+      document.getElementById('zoomToggleBtn').textContent = mapSize === 'expanded' ? '標準' : '放大';
+
+      const isSvg = mapMode === 'svg';
+      document.getElementById('svgHost').classList.toggle('hidden', !isSvg);
+      document.getElementById('zoomFabGroup').classList.toggle('hidden', !isSvg);
+      document.getElementById('gmapHost').classList.toggle('hidden', isSvg);
+      document.getElementById('modeSvgBtn').classList.toggle('active', isSvg);
+      document.getElementById('modeGmapBtn').classList.toggle('active', !isSvg);
+
+      document.getElementById('addCandidateBtn').classList.toggle('hidden', !activeCandidate);
+      setTimeout(setupScrollSync, 290);
+    }
+
+    function spawnFootprints(fromPos, toPos) {
+      const layer = document.getElementById('footprintLayer');
+      if (!layer || !fromPos) return;
+      const dist = Math.hypot(toPos.x - fromPos.x, toPos.y - fromPos.y);
+      if (dist < 28) return;
+      [0.25, 0.5, 0.75].forEach((t, idx) => {
+        const fx = fromPos.x + (toPos.x - fromPos.x) * t;
+        const fy = fromPos.y + (toPos.y - fromPos.y) * t + 20;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'kuchi-footprint');
+        g.setAttribute('style', `animation-delay:${idx * 0.08}s`);
+        g.innerHTML = `<ellipse cx="${fx - 4}" cy="${fy}" rx="3.2" ry="4.6" fill="#9A5B4A" opacity="0.65"/><ellipse cx="${fx + 4}" cy="${fy + 2}" rx="3.2" ry="4.6" fill="#9A5B4A" opacity="0.65"/>`;
+        layer.appendChild(g);
+        setTimeout(() => g.remove(), 1250);
+      });
+    }
+
+    function popArrivalIcon(icon) {
+      const slot = document.getElementById('kuchiBadgeSlot');
+      if (!slot || !icon) return;
+      slot.innerHTML = `
+        <g class="kuchi-context-pop">
+          <circle cx="0" cy="0" r="14" fill="#FFFDF8" stroke="#1E497C" stroke-width="2" />
+          <text x="0" y="5" font-size="14" text-anchor="middle">${icon}</text>
+        </g>`;
+    }
+
+    function moveKuchiSmoothly(kx, ky, arrivalIcon = '') {
+      const walker = document.getElementById('kuchiWalker');
+      if (!walker) return;
+      const dirWrap = document.getElementById('kuchiDirWrap');
+      const hopWrap = document.getElementById('kuchiHopWrap');
+
+      if (dirWrap && lastKuchiPos && Math.abs(kx - lastKuchiPos.x) > 4) {
+        dirWrap.style.transform = `scaleX(${kx < lastKuchiPos.x ? -1 : 1})`;
+      }
+      if (lastKuchiPos) spawnFootprints(lastKuchiPos, { x: kx, y: ky });
+      walker.style.transform = `translate(${kx}px, ${ky}px)`;
+
+      if (hopWrap && lastKuchiPos && Math.hypot(kx - lastKuchiPos.x, ky - lastKuchiPos.y) > 4) {
+        hopWrap.classList.remove('is-hopping');
+        void hopWrap.offsetWidth;
+        hopWrap.classList.add('is-hopping');
+      }
+      if (arrivalIcon) popArrivalIcon(arrivalIcon);
+      lastKuchiPos = { x: kx, y: ky };
+    }
+
+    function updateOverviewMapFocusInPlace(updateGmap = true, zoomIn = false) {
+      const fp = focusedOverviewPlace || OVERVIEW_CLUSTERS[0].places[0];
+      document.getElementById('statusLabel').textContent = fp.name;
+      if (updateGmap) updateGmapFrame(fp.query, false);
+
+      document.querySelectorAll('#svgHost [data-ov-place]').forEach(g => {
+        const isAct = g.dataset.ovPlace === fp.name;
+        g.classList.toggle('is-active', isAct);
+        const c = g.querySelector('.pin-circle');
+        if (c) {
+          c.setAttribute('r', isAct ? '9.5' : '6.8');
+          c.setAttribute('fill', isAct ? '#9A5B4A' : g.dataset.dotColor);
+        }
+      });
+
+      const co = computeOvCalloutPos(fp);
+      const callout = document.getElementById('ovCallout');
+      if (callout) {
+        callout.style.transform = `translate(${co.cx}px, ${co.cy}px)`;
+        const rect = document.getElementById('ovCalloutRect');
+        const txt = document.getElementById('ovCalloutText');
+        if (rect) { rect.setAttribute('x', String(-co.w / 2)); rect.setAttribute('width', String(co.w)); }
+        if (txt) txt.textContent = co.txt;
+      }
+
+      const { kx, ky } = getKuchiCoords(fp.x, fp.y, 'top');
+      moveKuchiSmoothly(kx, ky, getContextualIcon(fp.name, fp.tag));
+      if (zoomIn) focusCameraOnPoint(fp.x, fp.y, 380);
+    }
+
+    function updateDayMapFocusInPlace(updateGmap = false, zoomIfExpanded = false) {
+      const day = state.days[activeTab];
+      if (!day) return;
+      const cur = day.stops.find(s => s.id === activeStopId) || day.stops[0];
+      const target = activeCandidate || cur;
+      if (!target) return;
+
+      document.getElementById('statusLabel').textContent = activeCandidate
+        ? `候選：${activeCandidate.title}`
+        : `${cur.time} ${cur.short || cur.title}`;
+      document.getElementById('addCandidateBtn').classList.toggle('hidden', !activeCandidate);
+      if (updateGmap) updateGmapFrame(target.query, false);
+
+      document.querySelectorAll('#svgHost [data-pin-id]').forEach(g => {
+        const isAct = !activeCandidate && g.dataset.pinId === cur.id;
+        const fill = g.dataset.fill;
+        g.classList.toggle('is-active', isAct);
+        const c = g.querySelector('.pin-circle');
+        const bg = g.querySelector('.pin-pill-bg');
+        const txt = g.querySelector('.pin-pill-txt');
+        if (c) c.setAttribute('r', isAct ? '22' : '19');
+        if (bg) { bg.setAttribute('fill', isAct ? fill : '#FFFDF8'); bg.setAttribute('stroke', isAct ? fill : '#C9BCA4'); }
+        if (txt) txt.setAttribute('fill', isAct ? '#FFFDF8' : '#222624');
+      });
+
+      document.querySelectorAll('#svgHost [data-landmark-id]').forEach(g => {
+        g.classList.toggle('is-selected', Boolean(activeCandidate && g.dataset.landmarkId === activeCandidate.id));
+      });
+
+      const { kx, ky } = getKuchiCoords(target.x, target.y, target.lp || 'top');
+      moveKuchiSmoothly(kx, ky, activeCandidate ? activeCandidate.icon : getContextualIcon(cur.title, cur.tag));
+      if (zoomIfExpanded && mapSize === 'expanded') focusCameraOnPoint(target.x, target.y, 440);
+      renderHeaderMascot();
+    }
+
+    function renderMapPanel(forceRebuild = false, updateGmap = true) {
+      const host = document.getElementById('svgHost');
+      const key = activeTab === 'overview'
+        ? 'overview'
+        : `${activeTab}:${state.days[activeTab]?.stops.map(s => s.id).join(',')}`;
+
+      if (forceRebuild || renderedMapKey !== key) {
+        renderedMapKey = key;
+        lastKuchiPos = null;
+        vb = { ...BASE_VB };
+        if (activeTab === 'overview') {
+          document.getElementById('mapHeading').textContent = '曼谷全區手繪地圖';
+          host.innerHTML = buildOverviewSvg();
+          const fp = focusedOverviewPlace || OVERVIEW_CLUSTERS[0].places[0];
+          const { kx, ky } = getKuchiCoords(fp.x, fp.y, 'top');
+          lastKuchiPos = { x: kx, y: ky };
+          document.getElementById('statusLabel').textContent = fp.name;
+          if (updateGmap) updateGmapFrame(fp.query, false);
+        } else if (state.days[activeTab]) {
+          const day = state.days[activeTab];
+          document.getElementById('mapHeading').textContent = day.mapHeading;
+          if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+          host.innerHTML = buildDaySvg(day);
+          const cur = day.stops.find(s => s.id === activeStopId) || day.stops[0];
+          if (cur) {
+            const { kx, ky } = getKuchiCoords(cur.x, cur.y, cur.lp);
+            lastKuchiPos = { x: kx, y: ky };
+            document.getElementById('statusLabel').textContent = `${cur.time} ${cur.short || cur.title}`;
+            if (updateGmap) updateGmapFrame(cur.query, false);
+          }
+        }
+        applyVbImmediate(BASE_VB);
+      } else {
+        if (activeTab === 'overview') updateOverviewMapFocusInPlace(updateGmap, false);
+        else updateDayMapFocusInPlace(updateGmap, false);
+      }
+      syncMapControlsUi();
+    }
+
+    /* Dynamic Scroll Sync recalculating rootMargin from actual sticky map height */
+    function setupScrollSync() {
+      if (cardObserver) { cardObserver.disconnect(); cardObserver = null; }
+      if (!state.days[activeTab]) return;
+      const rows = document.querySelectorAll('#contentCol [data-stop-row]');
+      if (!rows.length) return;
+
+      const isMobile = window.innerWidth < 1024;
+      const mapEl = document.getElementById('mapStickyCol');
+      const tabsEl = document.getElementById('tabsBar');
+      const topOffset = (tabsEl ? tabsEl.offsetHeight : 48) + (isMobile && mapEl ? mapEl.offsetHeight : 16);
+      const topPct = Math.min(62, Math.round((topOffset / Math.max(480, window.innerHeight)) * 100));
+      const bottomPct = Math.max(18, 72 - topPct);
+
+      cardObserver = new IntersectionObserver((entries) => {
+        if (Date.now() < scrollGuardUntil) return;
+        const visible = entries.filter(en => en.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+        const sid = visible[0].target.dataset.stopRow;
+        if (sid && (sid !== activeStopId || activeCandidate)) {
+          activeStopId = sid;
+          activeCandidate = null;
+          syncDayCardClassesInPlace();
+          updateDayMapFocusInPlace(false, false);
+        }
+      }, { rootMargin: `-${topPct}% 0px -${bottomPct}% 0px`, threshold: [0.2, 0.55] });
+
+      rows.forEach(r => cardObserver.observe(r));
+    }
+
+    /* =========================================================================
+       6. OVERVIEW WISHLIST -> DAILY SCHEDULE & TIMELINE RENDERING
+       ========================================================================= */
+    function findAssignedDayForPlace(placeName) {
+      const key = placeName.split('(')[0].trim();
+      for (const [dayId, day] of Object.entries(state.days)) {
+        if (day.stops.some(s => s.title.includes(key) || key.includes(s.title.split('（')[0].trim()))) {
+          return dayId;
+        }
+      }
+      return null;
+    }
+
+    function addStopToDay(dayId, stopData) {
+      const day = state.days[dayId];
+      if (!day) return;
+      const safeSlots = SAFE_SLOTS_BY_DAY[dayId] || SAFE_SLOTS_BY_DAY.day1;
+      const slot = safeSlots[day.stops.length % safeSlots.length];
+      const newStop = {
+        id: `${dayId}-c-${Date.now()}`,
+        time: stopData.time || '彈性',
+        tag: stopData.tag || '想去',
+        confirmed: false,
+        openSlot: false,
+        done: false,
+        custom: true,
+        title: stopData.title,
+        short: stopData.short || stopData.title.split('(')[0].trim().slice(0, 8),
+        summary: stopData.summary || stopData.tip || '由想去清單加入',
+        tip: stopData.tip || '',
+        query: stopData.query || `${stopData.title} Bangkok`,
+        x: stopData.x || slot.x,
+        y: stopData.y || slot.y,
+        lp: (stopData.y || slot.y) > 250 ? 'bottom' : 'top',
+        memo: ''
+      };
+      day.stops.push(newStop);
+      saveTrip();
+      return newStop;
+    }
+
+    function renderTabs() {
+      const list = document.getElementById('tabList');
+      list.innerHTML = TABS.map(t => `
+        <button type="button" data-tab="${t.id}"
+          class="tab-btn tnum ${t.id === 'game' ? 'game-tab' : ''} ${activeTab === t.id ? 'active' : ''}">
+          ${t.label}
+        </button>`).join('');
+      const activeBtn = list.querySelector('.tab-btn.active');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function tagCls(tag, confirmed = false) {
+      if (confirmed || tag.includes('已確認') || tag.includes('已訂')) return 'confirmed';
+      if (tag.includes('買豆') || tag.includes('手沖') || tag.includes('泰北豆')) return 'coffee';
+      if (tag.includes('Grab') || tag.includes('手信')) return 'grab';
+      if (tag.includes('美術館') || tag.includes('留白')) return 'art';
+      if (tag.includes('未訂') || tag.includes('未預約')) return 'warn';
+      return '';
+    }
+
+    function syncOverviewRowFocusInPlace() {
+      const name = focusedOverviewPlace ? focusedOverviewPlace.name : '';
+      document.querySelectorAll('#contentCol .place-row').forEach(row => {
+        const btn = row.querySelector('[data-ov-place]');
+        row.classList.toggle('is-focused', Boolean(btn && btn.dataset.ovPlace === name));
+      });
+    }
+
+    function renderOverviewCol() {
+      document.getElementById('contentCol').innerHTML = `
+        <div class="overview-stack">
+          <div class="info-card">
+            <div class="section-kicker">FLIGHT &amp; STAY</div>
+            <div class="flight-line">
+              <div class="flight-row tnum"><span>✈️</span><span><strong>去程 UO734</strong> · 12/22 (二) 21:40 HKG T2 → 23:40 BKK</span></div>
+              <div class="flight-row"><span>🏨</span><span><strong>Oakwood Studios Soi 36</strong> · 記住通知 Late Check-in</span></div>
+              <div class="flight-row tnum"><span>🛫</span><span><strong>回程</strong> · 12/27 (日) 晚機返港</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-bottom:9px;">
+              <div>
+                <div class="section-kicker">CONFIRMED</div>
+                <h2 class="section-title">已落實預約</h2>
+              </div>
+            </div>
+            <div class="confirmed-grid">
+              <button type="button" class="confirmed-jump-card" data-tab="day2">
+                <div>
+                  <div class="cj-time tnum">12/24 (四) 10:00</div>
+                  <div class="cj-name">BELL otonagami salon</div>
+                  <div class="cj-sub">Sukhumvit Soi 39 · 整頭</div>
+                </div>
+                <span class="cj-pill tnum">D2 →</span>
+              </button>
+              <button type="button" class="confirmed-jump-card" data-tab="day3">
+                <div>
+                  <div class="cj-time tnum">12/25 (五) 20:00</div>
+                  <div class="cj-name">IODE</div>
+                  <div class="cj-sub">Sukhumvit Soi 38 · 步行 3–5 分鐘</div>
+                </div>
+                <span class="cj-pill tnum">D3 →</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-bottom:9px;">
+              <div>
+                <div class="section-kicker">WISHLIST BY AREA</div>
+                <h2 class="section-title">三大區域想去清單</h2>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              ${OVERVIEW_CLUSTERS.map(reg => `
+                <div class="cluster-card">
+                  <button type="button" class="cluster-head" data-zoom-region="${reg.id}">
+                    <div>
+                      <div class="cluster-title">${esc(reg.title)}</div>
+                      <div class="cluster-sub">${esc(reg.sub)}</div>
+                    </div>
+                    <span class="cluster-zoom-hint">聚焦地圖 ↗</span>
+                  </button>
+                  <div class="place-list">
+                    ${reg.places.map(p => {
+                      const isFocused = focusedOverviewPlace && focusedOverviewPlace.name === p.name;
+                      const assignedDay = p.defaultDay || (!p.fixed ? findAssignedDayForPlace(p.name) : null);
+                      return `
+                        <div class="place-row ${isFocused ? 'is-focused' : ''}">
+                          <button type="button" class="place-focus-btn" data-ov-place="${esc(p.name)}">
+                            <span class="place-name">${esc(p.name)}</span>
+                            <span class="cat-badge ${tagCls(p.tag, p.confirmed)}">${esc(p.tag)}</span>
+                          </button>
+                          <div class="day-pills">
+                            ${assignedDay
+                              ? `<button type="button" class="day-pill-btn tnum" data-tab="${assignedDay}">${assignedDay.replace('day', 'D')}</button>`
+                              : (p.fixed ? '' : `
+                                <select class="assign-select" data-assign-place="${p.id}" aria-label="排入行程日子">
+                                  <option value="">+ 排入</option>
+                                  <option value="day1">D1 12/23</option>
+                                  <option value="day2">D2 12/24</option>
+                                  <option value="day3">D3 12/25</option>
+                                  <option value="day4">D4 12/26</option>
+                                  <option value="day5">D5 12/27</option>
+                                </select>`)}
+                          </div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function syncDayCardClassesInPlace() {
+      const day = state.days[activeTab];
+      if (!day) return;
+      document.querySelectorAll('#contentCol [data-stop-row]').forEach(row => {
+        const sid = row.dataset.stopRow;
+        const stop = day.stops.find(s => s.id === sid);
+        const card = row.querySelector('.card');
+        const isAct = !activeCandidate && sid === activeStopId;
+        const isOpen = sid === expandedStopId;
+        row.classList.toggle('is-active', isAct);
+        if (card) {
+          card.classList.toggle('is-active', isAct);
+          card.classList.toggle('is-open', isOpen);
+          if (stop) card.classList.toggle('is-done', Boolean(stop.done));
+        }
+      });
+      const counter = document.getElementById('dayDoneCounter');
+      if (counter) {
+        const done = day.stops.filter(s => s.done).length;
+        counter.textContent = `${done}/${day.stops.length}`;
+      }
+    }
+
+    function renderDayCol(day) {
+      const done = day.stops.filter(s => s.done).length;
+      const allDone = day.stops.length > 0 && done === day.stops.length;
+      const showCelebrate = allDone && !state.dismissedCelebrations[day.id];
+      const isAdding = addingDayId === day.id;
+
+      document.getElementById('contentCol').innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker tnum">${esc(day.code)}</div>
+            <h2 class="section-title">${esc(day.title)}</h2>
+          </div>
+          <span id="dayDoneCounter" class="tnum" style="font-size:12px; color:var(--muted); font-weight:600;">${done}/${day.stops.length}</span>
+        </div>
+
+        ${showCelebrate ? `
+          <div class="celebrate-banner">
+            ${huggingPairSvg()}
+            <div class="celebrate-text">
+              <div class="celebrate-title">今日行程全部搞掂！</div>
+              <div class="celebrate-sub">兩位辛苦晒，返 Oakwood 休息或者去嘆杯夜茶啦～</div>
+            </div>
+            <button type="button" class="modal-close" data-dismiss-celebrate="${day.id}" aria-label="關閉慶祝提示">✕</button>
+          </div>` : ''}
+
+        <div class="timeline-list">
+          ${day.stops.map((s, idx) => {
+            const isOpen = expandedStopId === s.id;
+            const isAct = !activeCandidate && activeStopId === s.id;
+            const q = encodeURIComponent(s.query || s.title);
+            const dotCls = s.confirmed ? 'terra' : (s.openSlot ? 'open' : (s.tag.includes('Grab') ? 'gold' : ''));
+            return `
+              <div class="timeline-row ${isAct ? 'is-active' : ''}" data-stop-row="${s.id}">
+                <div class="timeline-rail">
+                  <span class="rail-dot tnum ${dotCls}">${idx + 1}</span>
+                  <div class="rail-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <article class="card ${s.confirmed ? 'is-confirmed' : ''} ${s.openSlot ? 'is-open-slot' : ''} ${isAct ? 'is-active' : ''} ${isOpen ? 'is-open' : ''} ${s.done ? 'is-done' : ''}">
+                    <div class="stop-header" data-toggle-stop="${s.id}">
+                      <div class="stop-main">
+                        <div class="stop-meta">
+                          <span class="time-pill tnum">${esc(s.time)}</span>
+                          <span class="cat-badge ${tagCls(s.tag, s.confirmed)}">${esc(s.tag)}</span>
+                        </div>
+                        <h3 class="stop-title">${esc(s.title)}</h3>
+                        <p class="stop-summary">${esc(s.summary)}</p>
+                      </div>
+                      <span class="chevron">▾</span>
+                    </div>
+
+                    <div class="accordion-wrap">
+                      <div class="accordion-inner">
+                        <div class="stop-body">
+                          ${s.tip ? `<p class="tip-text">${esc(s.tip)}</p>` : ''}
+                          <textarea class="memo-area stop-memo-input" data-day="${day.id}" data-idx="${idx}"
+                            placeholder="寫低個人備忘（想買邊隻豆、幾點出發）...">${esc(s.memo || '')}</textarea>
+                          <div class="stop-actions-row">
+                            <label class="done-toggle-label">
+                              <input type="checkbox" class="done-checkbox" data-check-stop="${s.id}" ${s.done ? 'checked' : ''} />
+                              <span>已完成</span>
+                            </label>
+                            ${s.custom ? `<button type="button" class="del-custom-btn" data-del-stop="${s.id}">移除此地點</button>` : ''}
+                          </div>
+                          <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener noreferrer" class="nav-full-btn">
+                            Google Maps 導航 ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="add-stop-wrap">
+          ${isAdding ? `
+            <form id="addStopForm" class="add-stop-form" data-day="${day.id}">
+              <div class="add-row">
+                <input type="text" name="time" class="form-input tnum" placeholder="時間 (如 15:00)" />
+                <input type="text" name="title" class="form-input" placeholder="想去地點名稱（必填）" required />
+              </div>
+              <input type="text" name="summary" class="form-input" placeholder="一句備註（買豆、食飯）" />
+              <div class="form-btns">
+                <button type="button" class="btn-ghost" id="cancelAddStopBtn">取消</button>
+                <button type="submit" class="btn-solid">加入呢一日</button>
+              </div>
+            </form>
+          ` : `
+            <button type="button" class="add-stop-trigger" id="openAddStopBtn">+ 新增想去地點</button>
+          `}
+        </div>`;
+
+      setupScrollSync();
+    }
+
+    function renderApp() {
+      renderTabs();
+      renderHeaderMascot();
+      const splitEl = document.getElementById('splitView');
+      const gameEl = document.getElementById('gameView');
+
+      if (activeTab === 'game') {
+        if (cardObserver) cardObserver.disconnect();
+        splitEl.classList.add('hidden');
+        gameEl.classList.remove('hidden');
+        syncGameHud();
+        return;
+      }
+
+      cleanupGameTimersOnLeave();
+      gameEl.classList.add('hidden');
+      splitEl.classList.remove('hidden');
+
+      if (activeTab === 'overview') {
+        if (cardObserver) cardObserver.disconnect();
+        renderOverviewCol();
+      } else if (state.days[activeTab]) {
+        const day = state.days[activeTab];
+        if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0]?.id || null;
+        renderDayCol(day);
+      }
+      renderMapPanel(false, true);
+    }
+
+    /* =========================================================================
+       7. "🎮 打嘴仔" MINI-GAME ENGINE (MEME POSES + SILENT 2s AUTO-DESWELL)
+       ========================================================================= */
+    const DEADPAN_QUOTES = [
+      '…係咁咋？Makkha 揼骨都大力過你呀。',
+      '輕手到咁，當幫我敷面膜呀？',
+      '斜眼望住你…陣間唔分 Here Hai 蟹肉炒飯畀你！',
+      '拍兩下當醒神？我仲未飲 Phil Coffee 呀。'
+    ];
+    const FOOD_PANIC_QUOTES = [
+      '喂！腫緊啦！仲點飲 Phil Coffee 手沖呀！',
+      'Thong Smith 和牛船麵都吸唔到入口喇！',
+      '停手呀！Big C 啲椰子糖咁煙韌我點咬呀！',
+      '唔好打喇！20:00 IODE 啲紅酒會由嘴角漏出嚟㗎！',
+      'Harudot 買完 Nana 豆都試唔到味喇！'
+    ];
+    const ROAR_QUOTES = [
+      '呀——！！唔好再打我個嘴呀！！',
+      '救命呀——！！個嘴腫過 Emsphere 棵聖誕樹喇！！',
+      '停手呀——！！連 Makkha 師傅都按唔返平呀！！'
+    ];
+    const PITIFUL_QUOTES = [
+      '嗚…流晒鼻涕喇…可唔可以請我飲杯泰奶呀…',
+      '眼濕濕望住你…仲打我唔幫你拎椰子糖㗎喇…'
+    ];
+    const RECOVER_QUOTES = [
+      '呼…消返腫！好彩趕得切食 Thong Smith！',
+      '自動回血成功！即刻去飲杯手沖壓驚！'
+    ];
+    const PROP_QUOTES = {
+      chayen: ['冰凍泰奶救返條命！揸定紙巾飲少甜正到痺！', '咕嚕咕嚕～飲啖 Cha Yen 即刻消晒腫！'],
+      massage: ['師傅呢下正呀！直接癱平融化喺 Makkha～', '按到個人軟晒～一動都唔想郁喇…'],
+      chill: ['嘩…脹成個綠色氣球浮起咗…好想掃晒 Big C 椰子糖…', '好 Chill 呀…Peace & Love 啦～'],
+      mango: ['塞爆兩邊面珠！椰漿加甜芒果無敵！', '食飽脹成個圓波球！滿血復活！']
+    };
+
+    const game = {
+      score: 0, total: 0, combo: 0, swell: 0, afro: false, muted: false, tilt: 1,
+      lastQuote: '', lastSlapTime: 0, comboTimer: null, recoverTimer: null,
+      deflateInterval: null, propTimer: null, audioCtx: null
+    };
+
+    function pickQuote(pool) {
+      let next = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && next === game.lastQuote) next = pool[(pool.indexOf(next) + 1) % pool.length];
+      game.lastQuote = next;
+      return next;
+    }
+
+    function cleanupGameTimersOnLeave() {
+      clearTimeout(game.comboTimer); clearTimeout(game.recoverTimer); clearTimeout(game.propTimer);
+      if (game.deflateInterval) { clearInterval(game.deflateInterval); game.deflateInterval = null; }
+    }
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(GAME_KEY);
+        if (raw) { const p = JSON.parse(raw); game.total = Number(p.total) || 0; game.muted = Boolean(p.muted); }
+      } catch (e) {}
+    }
+    function saveGame() {
+      try { localStorage.setItem(GAME_KEY, JSON.stringify({ total: game.total, muted: game.muted })); } catch (e) {}
+    }
+
+    function getAudio() {
+      if (game.muted) return null;
+      if (!game.audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) game.audioCtx = new AC(); }
+      if (game.audioCtx && game.audioCtx.state === 'suspended') game.audioCtx.resume().catch(() => {});
+      return game.audioCtx;
+    }
+
+    function playSlapSfx(combo, roar = false) {
+      const ctx = getAudio(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        const base = roar ? 420 : (240 + Math.min(combo * 14, 220));
+        osc.type = roar ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.9, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.8, now + 0.14);
+        g.gain.setValueAtTime(roar ? 0.14 : 0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.16);
+      } catch (e) {}
+    }
+
+    function playPropSfx(type) {
+      const ctx = getAudio(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = type === 'chayen' ? [340, 440, 587, 880] : (type === 'massage' ? [261.6, 329.6, 392, 523.2] : (type === 'chill' ? [220, 196, 174] : [523, 659, 784, 1046]));
+        notes.forEach((hz, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = type === 'massage' || type === 'chill' ? 'sine' : 'triangle';
+          const t = type === 'massage' ? now : now + i * 0.07;
+          o.frequency.setValueAtTime(hz, t);
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    const ALL_EYES = ['eyesNormal', 'eyesBlink', 'eyesDeadpan', 'eyesWince', 'eyesTeary', 'eyesDizzy', 'eyesHappy', 'eyesBliss', 'eyesChill', 'eyesStarry'];
+    function setEyes(id) { ALL_EYES.forEach(k => document.getElementById(k)?.classList.toggle('hidden', k !== id)); }
+
+    function setSpeech(txt, rage = false) {
+      const b = document.getElementById('gameBubble');
+      document.getElementById('gameSpeech').textContent = txt;
+      b.classList.toggle('is-rage', Boolean(rage));
+      b.classList.remove('bubble-pop', 'bubble-shake'); void b.offsetWidth;
+      b.classList.add(rage ? 'bubble-shake' : 'bubble-pop');
+    }
+
+    function syncGameHud() {
+      document.getElementById('gameScore').textContent = game.score;
+      document.getElementById('gameTotal').textContent = game.total;
+      document.getElementById('gameMuteBtn').textContent = game.muted ? '🔇' : '🔊';
+    }
+
+    function setAfro(on) {
+      game.afro = on;
+      document.getElementById('gameHatGroup').classList.toggle('hidden', on);
+      document.getElementById('sootSmudges').classList.toggle('hidden', !on);
+      const afro = document.getElementById('gameAfroGroup');
+      afro.classList.toggle('hidden', !on);
+      if (on) { afro.classList.remove('afro-pop'); void afro.offsetWidth; afro.classList.add('afro-pop'); }
+    }
+
+    function updateSwellVisuals(hitNow = false) {
+      const s = game.swell;
+      const lips = document.getElementById('gameLipsGroup');
+      const u = document.getElementById('lipUpper'), l = document.getElementById('lipLower');
+      let col = '#97BC2E', scale = 1;
+      if (s >= 75) { col = '#C74C54'; scale = 1.44; }
+      else if (s >= 42) { col = '#D47276'; scale = 1.26; }
+      else if (s >= 15) { col = '#CFA17C'; scale = 1.12; }
+
+      u.setAttribute('fill', col); l.setAttribute('fill', col);
+      document.getElementById('lipGloss').setAttribute('opacity', s >= 40 ? '0.8' : '0');
+      document.getElementById('gameCheekFlush').setAttribute('opacity', s >= 12 ? '0.9' : '0');
+      document.getElementById('gameSweat').setAttribute('opacity', s >= 12 ? '1' : '0');
+      document.getElementById('gameDizzyStars').classList.toggle('hidden', s < 75);
+      document.getElementById('gameTrembleWrap').classList.toggle('trembling', s >= 75);
+
+      if (hitNow) {
+        lips.style.transform = `scale(${(scale * 1.16).toFixed(2)}, ${(scale * 0.78).toFixed(2)}) rotate(${game.tilt * 4}deg)`;
+        setTimeout(() => { lips.style.transform = `scale(${scale.toFixed(2)}, ${(scale * 1.03).toFixed(2)})`; }, 72);
+      } else {
+        lips.style.transform = `scale(${scale.toFixed(2)}, ${scale.toFixed(2)})`;
+      }
+    }
+
+    function spawnTapFx(clientX, clientY, combo) {
+      const stage = document.getElementById('gameStage'), layer = document.getElementById('gameFxLayer');
+      const r = stage.getBoundingClientRect();
+      const x = clientX ? clientX - r.left : r.width / 2;
+      const y = clientY ? clientY - r.top : r.height * 0.54;
+
+      const sp = document.createElement('div');
+      sp.className = 'fx-spark'; sp.style.left = `${x}px`; sp.style.top = `${y}px`;
+      sp.innerHTML = `<svg viewBox="0 0 80 80" width="72" height="72"><polygon points="40,6 47,26 68,18 55,36 75,44 54,50 64,69 44,57 38,76 32,57 12,67 24,49 5,41 25,35 14,16 34,26" fill="#FFFDF9" fill-opacity="0.9" stroke="${combo >= 20 ? '#C74C54' : '#9A5B4A'}" stroke-width="3.2"/></svg>`;
+      layer.appendChild(sp); setTimeout(() => sp.remove(), 350);
+
+      const pop = document.createElement('div');
+      pop.className = 'fx-pop'; pop.style.left = `${x + (Math.random() * 24 - 12)}px`; pop.style.top = `${y - 16}px`;
+      pop.style.fontSize = combo >= 20 ? '22px' : '19px';
+      pop.style.color = combo >= 20 ? '#C74C54' : '#1F3A32';
+      pop.textContent = combo % 3 === 0 ? '啪! +1 💥' : '+1';
+      layer.appendChild(pop); setTimeout(() => pop.remove(), 660);
+    }
+
+    function clearAllProps() {
+      ['propChaYen', 'propMassage', 'propChill', 'propMango', 'bodyBalloon', 'puffedCheeks', 'gameRoarMouth', 'gameRunnyNose'].forEach(id => {
+        const el = document.getElementById(id);
+        el?.classList.add('hidden');
+        el?.classList.remove('prop-anim');
+      });
+      document.getElementById('bodyPear').classList.remove('hidden');
+      document.getElementById('gameLipsGroup').classList.remove('hidden');
+      document.getElementById('gameStage').classList.remove('chill-tint');
+      const mw = document.getElementById('gameMotionWrap');
+      mw.classList.remove('anim-tiptoe', 'anim-flop', 'anim-chill', 'anim-chew');
+      mw.classList.add('idle-breath');
+      document.getElementById('groundShadow').style.transform = 'scale(1)';
+      document.getElementById('groundShadow').style.opacity = '1';
+    }
+
+    function ensureAutoDeflateLoop() {
+      if (game.deflateInterval) return;
+      game.deflateInterval = setInterval(() => {
+        if (game.swell <= 0) { clearInterval(game.deflateInterval); game.deflateInterval = null; return; }
+        if (Date.now() - game.lastSlapTime >= 2000) {
+          const wasSwollen = game.swell >= 15;
+          game.swell = Math.max(0, game.swell - 25);
+          updateSwellVisuals(false);
+          if (game.swell === 0) {
+            document.getElementById('gameRunnyNose').classList.add('hidden');
+            setEyes('eyesNormal');
+            if (wasSwollen) setSpeech(pickQuote(RECOVER_QUOTES), false);
+            clearInterval(game.deflateInterval); game.deflateInterval = null;
+          } else {
+            // Pitiful runny-nose cooling down state
+            document.getElementById('gameRoarMouth').classList.add('hidden');
+            document.getElementById('gameLipsGroup').classList.remove('hidden');
+            document.getElementById('gameRunnyNose').classList.remove('hidden');
+            setEyes('eyesTeary');
+            if (game.swell <= 50 && game.swell > 20) setSpeech(pickQuote(PITIFUL_QUOTES), false);
+          }
+        }
+      }, 850);
+    }
+
+    function onSlap(e) {
+      if (e) e.preventDefault();
+      clearAllProps();
+      game.lastSlapTime = Date.now();
+      game.score += 1;
+      game.total += 1;
+      game.combo += 1;
+      game.swell = Math.min(100, game.swell + 6.5);
+      game.tilt *= -1;
+      saveGame();
+      syncGameHud();
+
+      const scEl = document.getElementById('gameScore');
+      scEl.classList.remove('score-bump'); void scEl.offsetWidth; scEl.classList.add('score-bump');
+
+      const isRoar = game.combo >= 20 && game.combo < 40;
+      playSlapSfx(game.combo, isRoar);
+      spawnTapFx(e ? e.clientX : 0, e ? e.clientY : 0, game.combo);
+
+      const rig = document.getElementById('gameKuchiRig');
+      const hat = document.getElementById('gameHatGroup');
+      const fL = document.getElementById('footL'), fR = document.getElementById('footR');
+      const jumpY = isRoar ? -14 : -8;
+      rig.style.transform = `translate(${(game.tilt * 8).toFixed(1)}px, ${jumpY}px) scale(1.06, 0.93) rotate(${(game.tilt * (isRoar ? 10 : 6)).toFixed(1)}deg)`;
+      hat.style.transform = `translate(${(-game.tilt * 7).toFixed(1)}px, -9px) rotate(${(-game.tilt * 14).toFixed(1)}deg)`;
+      fL.style.transform = `translateY(-6px) rotate(${game.tilt > 0 ? -20 : 12}deg)`;
+      fR.style.transform = `translateY(-6px) rotate(${game.tilt > 0 ? -12 : 20}deg)`;
+
+      clearTimeout(game.recoverTimer);
+      game.recoverTimer = setTimeout(() => {
+        rig.style.transform = 'translate(0, 0) scale(1, 1) rotate(0deg)';
+        hat.style.transform = 'translate(0, 0) rotate(0deg)';
+        fL.style.transform = ''; fR.style.transform = '';
+      }, 125);
+
+      // Escalating Meme Poses
+      if (game.score > 0 && game.score % 50 === 0) {
+        setAfro(true);
+        setEyes('eyesDizzy');
+        setSpeech('BELL 整完個頭都畀你打散晒啦！！💥', true);
+      } else if (game.combo >= 40) {
+        setEyes('eyesDizzy');
+        if (game.combo % 3 === 0) setSpeech('見…見到星星…仲以為係 Emsphere 聖誕燈…', true);
+      } else if (isRoar) {
+        document.getElementById('gameLipsGroup').classList.add('hidden');
+        document.getElementById('gameRoarMouth').classList.remove('hidden');
+        setEyes('eyesWince');
+        if (game.combo === 20 || game.combo % 4 === 0) setSpeech(pickQuote(ROAR_QUOTES), true);
+      } else if (game.combo >= 11) {
+        setEyes('eyesWince');
+        if (game.combo === 11 || game.combo % 3 === 0) setSpeech(pickQuote(FOOD_PANIC_QUOTES), false);
+      } else {
+        setEyes('eyesDeadpan');
+        if (game.combo === 1 || game.combo % 3 === 0) setSpeech(pickQuote(DEADPAN_QUOTES), false);
+      }
+
+      updateSwellVisuals(true);
+      clearTimeout(game.comboTimer);
+      game.comboTimer = setTimeout(() => { game.combo = 0; }, 1800);
+      ensureAutoDeflateLoop();
+    }
+
+    function triggerProp(type) {
+      clearTimeout(game.propTimer);
+      clearAllProps();
+      setAfro(false);
+      playPropSfx(type);
+
+      game.swell = 0; game.combo = 0;
+      updateSwellVisuals(false);
+      setSpeech(pickQuote(PROP_QUOTES[type] || PROP_QUOTES.chayen), false);
+
+      const mw = document.getElementById('gameMotionWrap');
+      mw.classList.remove('idle-breath');
+
+      if (type === 'chayen') {
+        setEyes('eyesStarry');
+        mw.classList.add('anim-tiptoe');
+        const el = document.getElementById('propChaYen');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'massage') {
+        setEyes('eyesBliss');
+        mw.classList.add('anim-flop');
+        const el = document.getElementById('propMassage');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'chill') {
+        setEyes('eyesChill');
+        document.getElementById('bodyPear').classList.add('hidden');
+        document.getElementById('bodyBalloon').classList.remove('hidden');
+        document.getElementById('gameStage').classList.add('chill-tint');
+        document.getElementById('groundShadow').style.transform = 'scale(0.68)';
+        document.getElementById('groundShadow').style.opacity = '0.5';
+        mw.classList.add('anim-chill');
+        const el = document.getElementById('propChill');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+      } else if (type === 'mango') {
+        setEyes('eyesHappy');
+        document.getElementById('puffedCheeks').classList.remove('hidden');
+        mw.classList.add('anim-chew');
+        const el = document.getElementById('propMango');
+        el.classList.remove('hidden'); void el.offsetWidth; el.classList.add('prop-anim');
+        // Phase 2: puff into happy round full-belly ball!
+        setTimeout(() => {
+          if (game.swell === 0 && !document.getElementById('propMango').classList.contains('hidden')) {
+            document.getElementById('puffedCheeks').classList.add('hidden');
+            document.getElementById('bodyPear').classList.add('hidden');
+            document.getElementById('bodyBalloon').classList.remove('hidden');
+          }
+        }, 780);
+      }
+
+      game.propTimer = setTimeout(() => {
+        clearAllProps();
+        if (game.swell === 0) setEyes('eyesNormal');
+      }, 1750);
+    }
+
+    function startIdleBlink() {
+      setInterval(() => {
+        if (activeTab !== 'game' || game.swell > 0) return;
+        const normal = document.getElementById('eyesNormal');
+        if (normal && !normal.classList.contains('hidden')) {
+          setEyes('eyesBlink');
+          setTimeout(() => {
+            if (game.swell === 0 && !document.getElementById('eyesBlink').classList.contains('hidden')) setEyes('eyesNormal');
+          }, 150);
+        }
+      }, 3600);
+    }
+
+    /* =========================================================================
+       8. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-tab]');
+      if (tab) {
+        activeTab = tab.dataset.tab;
+        activeCandidate = null;
+        expandedStopId = null;
+        addingDayId = null;
+        if (state.days[activeTab]) activeStopId = state.days[activeTab].stops[0]?.id || null;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const modeBtn = e.target.closest('[data-map-mode]');
+      if (modeBtn) {
+        mapMode = modeBtn.dataset.mapMode;
+        syncMapControlsUi();
+        if (mapMode === 'gmap') updateGmapFrame(currentMapQuery, true);
+        return;
+      }
+
+      const zoomReg = e.target.closest('[data-zoom-region]');
+      if (zoomReg && activeTab === 'overview') {
+        const reg = OVERVIEW_CLUSTERS.find(r => r.id === zoomReg.dataset.zoomRegion);
+        if (reg && reg.zoomBox) {
+          mapMode = 'svg';
+          syncMapControlsUi();
+          animateVbTo(reg.zoomBox, 460);
+          showToast(`已放大至 ${reg.title}`);
+        }
+        return;
+      }
+
+      const ovPlaceBtn = e.target.closest('[data-ov-place]');
+      if (ovPlaceBtn && activeTab === 'overview') {
+        const pname = ovPlaceBtn.dataset.ovPlace;
+        for (const reg of OVERVIEW_CLUSTERS) {
+          const found = reg.places.find(p => p.name === pname);
+          if (found) {
+            focusedOverviewPlace = found;
+            syncOverviewRowFocusInPlace();
+            updateOverviewMapFocusInPlace(true, true);
+            break;
+          }
+        }
+        return;
+      }
+
+      const candEl = e.target.closest('[data-landmark-id]');
+      if (candEl && state.days[activeTab]) {
+        const list = CANDIDATE_LANDMARKS[activeTab] || [];
+        const found = list.find(c => c.id === candEl.dataset.landmarkId);
+        if (found) {
+          activeCandidate = found;
+          syncDayCardClassesInPlace();
+          updateDayMapFocusInPlace(true, true);
+        }
+        return;
+      }
+
+      const pin = e.target.closest('[data-pin-id]');
+      if (pin && state.days[activeTab]) {
+        const sid = pin.dataset.pinId;
+        scrollGuardUntil = Date.now() + 750;
+        activeCandidate = null;
+        activeStopId = sid;
+        expandedStopId = sid;
+        syncDayCardClassesInPlace();
+        updateDayMapFocusInPlace(true, true);
+        document.querySelector(`[data-stop-row="${sid}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const tog = e.target.closest('[data-toggle-stop]');
+      if (tog && state.days[activeTab]) {
+        const sid = tog.dataset.toggleStop;
+        scrollGuardUntil = Date.now() + 750;
+        activeCandidate = null;
+        expandedStopId = expandedStopId === sid ? null : sid;
+        activeStopId = sid;
+        syncDayCardClassesInPlace();
+        updateDayMapFocusInPlace(true, true);
+        return;
+      }
+
+      const dismissCel = e.target.closest('[data-dismiss-celebrate]');
+      if (dismissCel) {
+        state.dismissedCelebrations[dismissCel.dataset.dismissCelebrate] = true;
+        saveTrip();
+        if (state.days[activeTab]) renderDayCol(state.days[activeTab]);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-stop]');
+      if (delBtn && state.days[activeTab]) {
+        const sid = delBtn.dataset.delStop;
+        const day = state.days[activeTab];
+        day.stops = day.stops.filter(s => s.id !== sid);
+        if (activeStopId === sid) activeStopId = day.stops[0]?.id || null;
+        if (expandedStopId === sid) expandedStopId = null;
+        saveTrip();
+        renderDayCol(day);
+        renderMapPanel(true, true);
+        showToast('已移除自訂地點');
+        return;
+      }
+
+      if (e.target.id === 'openAddStopBtn' && state.days[activeTab]) {
+        addingDayId = activeTab;
+        renderDayCol(state.days[activeTab]);
+        document.querySelector('#addStopForm input[name="title"]')?.focus();
+        return;
+      }
+      if (e.target.id === 'cancelAddStopBtn' && state.days[activeTab]) {
+        addingDayId = null;
+        renderDayCol(state.days[activeTab]);
+        return;
+      }
+
+      const propBtn = e.target.closest('[data-prop]');
+      if (propBtn) { triggerProp(propBtn.dataset.prop); return; }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('stop-memo-input')) {
+        const d = e.target.dataset.day, i = Number(e.target.dataset.idx);
+        if (state.days[d] && state.days[d].stops[i]) {
+          state.days[d].stops[i].memo = e.target.value;
+          saveTrip();
+        }
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('done-checkbox') && state.days[activeTab]) {
+        const sid = e.target.dataset.checkStop;
+        const stop = state.days[activeTab].stops.find(s => s.id === sid);
+        if (stop) {
+          stop.done = e.target.checked;
+          if (!stop.done) state.dismissedCelebrations[activeTab] = false;
+          saveTrip();
+          renderDayCol(state.days[activeTab]);
+          renderHeaderMascot();
+        }
+        return;
+      }
+
+      if (e.target.classList.contains('assign-select')) {
+        const targetDay = e.target.value;
+        const placeId = e.target.dataset.assignPlace;
+        if (!targetDay) return;
+        for (const reg of OVERVIEW_CLUSTERS) {
+          const p = reg.places.find(x => x.id === placeId);
+          if (p) {
+            addStopToDay(targetDay, { title: p.name, tag: p.tag, query: p.query, tip: p.tip });
+            renderOverviewCol();
+            showToast(`已排入 ${targetDay.replace('day', 'D')}！`);
+            break;
+          }
+        }
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      if (e.target.id === 'addStopForm') {
+        e.preventDefault();
+        const dayId = e.target.dataset.day;
+        const fd = new FormData(e.target);
+        const title = String(fd.get('title') || '').trim();
+        if (!title) return;
+        const created = addStopToDay(dayId, {
+          time: String(fd.get('time') || '').trim() || '彈性',
+          title,
+          summary: String(fd.get('summary') || '').trim() || '自訂想去地點',
+          tag: '自訂'
+        });
+        activeStopId = created.id;
+        expandedStopId = created.id;
+        addingDayId = null;
+        renderDayCol(state.days[dayId]);
+        renderMapPanel(true, true);
+        showToast('已加入想去地點');
+      }
+    });
+
+    /* Add Candidate Landmark in 1 tap */
+    document.getElementById('addCandidateBtn').addEventListener('click', () => {
+      if (!activeCandidate || !state.days[activeTab]) return;
+      const created = addStopToDay(activeTab, {
+        title: activeCandidate.title,
+        short: activeCandidate.short,
+        tag: activeCandidate.tag,
+        query: activeCandidate.query,
+        tip: activeCandidate.tip,
+        x: activeCandidate.x,
+        y: activeCandidate.y
+      });
+      activeCandidate = null;
+      activeStopId = created.id;
+      expandedStopId = created.id;
+      renderDayCol(state.days[activeTab]);
+      renderMapPanel(true, true);
+      showToast(`已將「${created.short}」加入今日行程`);
+    });
+
+    /* Header Mascot Tap */
+    document.getElementById('headerMascotBtn').addEventListener('click', () => {
+      showToast(getHeaderMascotContext().quote);
+    });
+
+    /* Hotel Modal Controls */
+    document.getElementById('hotelBtn').addEventListener('click', () => document.getElementById('hotelModalBackdrop').classList.remove('hidden'));
+    document.getElementById('closeHotelModal').addEventListener('click', () => document.getElementById('hotelModalBackdrop').classList.add('hidden'));
+    document.getElementById('hotelModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'hotelModalBackdrop') document.getElementById('hotelModalBackdrop').classList.add('hidden');
+    });
+    document.getElementById('copyHotelBtn').addEventListener('click', () => {
+      copyText('โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36) 28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110', '已複製泰文地址');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('hotelModalBackdrop').classList.add('hidden');
+    });
+
+    /* Map Size & Real Zoom Controls */
+    document.getElementById('zoomToggleBtn').addEventListener('click', () => {
+      mapSize = mapSize === 'expanded' ? 'standard' : 'expanded';
+      syncMapControlsUi();
+      if (mapSize === 'expanded') {
+        if (activeTab === 'overview' && focusedOverviewPlace) focusCameraOnPoint(focusedOverviewPlace.x, focusedOverviewPlace.y, 400);
+        else if (state.days[activeTab]) {
+          const t = activeCandidate || state.days[activeTab].stops.find(s => s.id === activeStopId) || state.days[activeTab].stops[0];
+          if (t) focusCameraOnPoint(t.x, t.y, 440);
+        }
+      } else {
+        animateVbTo(BASE_VB, 360);
+      }
+    });
+    document.getElementById('collapseToggleBtn').addEventListener('click', () => { mapSize = 'collapsed'; syncMapControlsUi(); });
+    document.getElementById('expandCollapsedBtn').addEventListener('click', () => { mapSize = 'standard'; syncMapControlsUi(); });
+    document.getElementById('zoomInBtn').addEventListener('click', () => zoomAroundPoint(vb.x + vb.w / 2, vb.y + vb.h / 2, 0.72));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => zoomAroundPoint(vb.x + vb.w / 2, vb.y + vb.h / 2, 1.38));
+    document.getElementById('zoomResetBtn').addEventListener('click', () => animateVbTo(BASE_VB, 360));
+
+    /* Mini-Game Controls */
+    const tapArea = document.getElementById('gameTapArea');
+    tapArea.addEventListener('pointerdown', onSlap);
+    tapArea.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') onSlap(e); });
+    document.getElementById('gameMuteBtn').addEventListener('click', () => {
+      game.muted = !game.muted; saveGame(); syncGameHud(); showToast(game.muted ? '已靜音' : '已開啟音效');
+    });
+    document.getElementById('gameResetBtn').addEventListener('click', () => {
+      game.score = 0; game.combo = 0; game.swell = 0;
+      clearAllProps(); setAfro(false); syncGameHud(); updateSwellVisuals(false);
+      setEyes('eyesNormal'); setSpeech('過嚟呀！拍兩下當熱身，陣間仲要飲手沖！', false);
+      showToast('已重設本局分數');
+    });
+
+    window.addEventListener('resize', () => { syncTabsHeightVar(); setupScrollSync(); });
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGame();
+      bindMapPanZoom();
+      renderApp();
+      syncTabsHeightVar();
+      startIdleBlink();
+    });
+  </script>
+</body>
+</html>
