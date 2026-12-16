@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>曼谷聖誕手沖誌 2026 | BKK Xmas Hand-drip &amp; Gourmet Zine</title>
+  <style>
+    /* =========================================================================
+       1. RETRO EDITORIAL ZINE DESIGN TOKENS & BASE RESET
+       ========================================================================= */
+    :root {
+      --paper: #F6F1E7;
+      --card: #FCF9F2;
+      --pure: #FFFFFF;
+      --ink: #2C2A29;
+      --muted: #686259;
+      --line: #E3DACB;
+      --line-strong: #CFC2AD;
+
+      --teal: #2F5D62;
+      --teal-dark: #1F3E42;
+      --teal-soft: rgba(47, 93, 98, 0.11);
+      --coral: #E8745B;
+      --coral-deep: #D4583D;
+      --coral-soft: rgba(232, 116, 91, 0.14);
+      --ochre: #C48B3B;
+      --ochre-soft: rgba(196, 139, 59, 0.14);
+      --indigo: #4B5B8C;
+      --indigo-soft: rgba(75, 91, 140, 0.12);
+      --sage: #5A8263;
+      --sage-soft: rgba(90, 130, 99, 0.13);
+      --done-green: #2B6B4F;
+
+      --radius: 16px;
+      --pill: 999px;
+      --tabs-h: 50px;
+      --shadow-sm: 0 2px 10px rgba(44, 42, 41, 0.06);
+      --font-sans: "PingFang HK", "Noto Sans TC", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.52;
+      font-size: 14.5px;
+    }
+
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* =========================================================================
+       2. TOP HEADER & TWO PRIMARY MAIN TABS (🗺️ 總覽 / 👋 掌嘴遊戲)
+       ========================================================================= */
+    .brand-header {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hotel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--ink);
+      background: var(--teal);
+      color: #FFFDF8;
+      box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .hotel-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .main-tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 241, 231, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .main-tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 7px 0;
+    }
+
+    .main-tab-btn {
+      height: 36px;
+      border-radius: var(--pill);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--card);
+      border: 1.5px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .main-tab-btn:active { transform: scale(0.97); }
+    .main-tab-btn.active {
+      background: var(--teal);
+      color: #FFFDF8;
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .main-tab-btn.is-game.active {
+      background: var(--coral-deep);
+    }
+
+    /* =========================================================================
+       3. DAILY SUB-HEADER BAR (← 返回總覽 + D1..D5)
+       ========================================================================= */
+    .daily-subbar {
+      position: sticky;
+      top: var(--tabs-h);
+      z-index: 50;
+      background: rgba(252, 249, 242, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .daily-subbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .daily-subbar-inner::-webkit-scrollbar { display: none; }
+
+    .back-overview-btn {
+      flex-shrink: 0;
+      height: 31px;
+      padding: 0 11px;
+      border-radius: var(--pill);
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      color: var(--teal-dark);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .back-overview-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+
+    .day-pills-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .day-pill-btn {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: var(--pill);
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--paper);
+      border: 1.5px solid var(--line-strong);
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .day-pill-btn.active {
+      background: var(--coral-deep);
+      color: #FFFDF8;
+      border-color: var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    /* =========================================================================
+       4. SHARED ILLUSTRATED MAP STAGE & 60FPS ANIMATIONS
+       ========================================================================= */
+    .main-wrap {
+      padding-top: 12px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .map-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: 4px 4px 0 rgba(44, 42, 41, 0.15);
+      overflow: hidden;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-bottom: 1.5px solid var(--line);
+      background: var(--card);
+    }
+
+    .map-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-pill {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: var(--pill);
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--paper);
+      border: 1.5px solid var(--line-strong);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .ctrl-pill:active { transform: scale(0.95); }
+    .ctrl-pill.is-on {
+      background: var(--ochre-soft);
+      border-color: var(--ochre);
+      color: #6B4712;
+    }
+
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 345px;
+      background: #8FB2BE;
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .map-viewport.is-daily { background: #F3CFC3; }
+    .map-card.size-expanded .map-viewport { height: min(66vh, 520px); }
+    .map-card.size-collapsed .map-toolbar,
+    .map-card.size-collapsed .map-viewport { display: none; }
+
+    .svg-host {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .svg-host svg { width: 100%; height: 100%; display: block; }
+
+    .map-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      min-height: 42px;
+      border-top: 1.5px solid var(--line);
+      background: var(--card);
+      font-size: 12px;
+    }
+
+    .status-spot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral-deep);
+      flex-shrink: 0;
+    }
+
+    .expand-collapsed-btn {
+      display: none;
+      height: 27px;
+      padding: 0 11px;
+      border-radius: var(--pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--ochre-soft);
+      border: 1.5px solid var(--ochre);
+      color: #6B4712;
+    }
+    .map-card.size-collapsed .expand-collapsed-btn { display: inline-flex; align-items: center; }
+
+    /* Daily Split Layout */
+    .daily-split {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .daily-map-col {
+      position: sticky;
+      top: calc(var(--tabs-h) + 46px);
+      z-index: 40;
+      margin: 0 -14px;
+      padding: 0 14px 8px;
+      background: linear-gradient(180deg, var(--paper) 90%, rgba(246, 241, 231, 0) 100%);
+    }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 26px; }
+      .main-wrap { padding-top: 18px; }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: 52% 48%;
+        gap: 24px;
+        align-items: start;
+      }
+      .overview-map-col {
+        position: sticky;
+        top: calc(var(--tabs-h) + 16px);
+      }
+      .daily-split {
+        display: grid;
+        grid-template-columns: 51% 49%;
+        gap: 24px;
+        align-items: start;
+      }
+      .daily-map-col {
+        position: sticky;
+        top: calc(var(--tabs-h) + 60px);
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      .map-viewport { height: 470px; }
+      .map-card.size-expanded .map-viewport { height: 590px; }
+    }
+
+    /* SVG Camera & Landmark Animations */
+    #mapCamera {
+      will-change: transform;
+      transform-origin: 0px 0px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mapTwilightOverlay {
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .landmark-node {
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+    .landmark-node.is-dimmed { opacity: 0.48; }
+
+    .landmark-art-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.26s cubic-bezier(0.22, 1.45, 0.36, 1);
+    }
+    .landmark-node:hover .landmark-art-wrap { transform: scale(1.1) translateY(-2px); }
+    .landmark-node.is-active .landmark-art-wrap { transform: scale(1.17) translateY(-3px); }
+
+    .landmark-halo {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .landmark-node.is-active .landmark-halo { opacity: 1; }
+
+    .landmark-lantern {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .landmark-node.is-active.is-evening-glow .landmark-lantern { opacity: 1; }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.1) rotate(-25deg); opacity: 0; }
+      65% { transform: scale(0.88) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .landmark-done-stamp {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+    .landmark-node.is-done .landmark-done-stamp {
+      opacity: 1;
+      animation: stampPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+
+    @keyframes routeMarch {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .route-seg { transition: stroke 0.35s ease, opacity 0.35s ease; }
+    .route-seg.is-pending { animation: routeMarch 1.6s linear infinite; }
+
+    .kuchi-walker {
+      will-change: transform;
+      transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .kuchi-dir-wrap {
+      transform-origin: 0px 0px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes kuchiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3.5px); }
+    }
+    .kuchi-bob { animation: kuchiBob 2.2s ease-in-out infinite; }
+    @keyframes kuchiHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      32% { transform: translateY(-16px) scale(0.92, 1.1); }
+      72% { transform: translateY(-2px) scale(0.98, 1.03); }
+      88% { transform: translateY(2px) scale(1.08, 0.9); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    .kuchi-hop-wrap.is-hopping {
+      transform-origin: 0px 28px;
+      animation: kuchiHop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       5. OVERVIEW HUB: QUICK DAY STRIP + CATEGORIZED POINT-FORM DIRECTORY
+       ========================================================================= */
+    .quick-day-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .quick-day-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .quick-day-card {
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 2px 2px 0 rgba(44, 42, 41, 0.12);
+      transition: transform 0.12s ease, background-color 0.14s ease;
+    }
+    .quick-day-card:active { transform: translate(1px, 1px); }
+    .quick-day-card:hover { background: #FFFDF8; }
+    .qdc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--coral-deep);
+    }
+    .qdc-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dir-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 16px 0 10px;
+    }
+    @media (min-width: 1024px) {
+      .dir-section-head { margin-top: 0; }
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--coral-deep);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .directory-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dir-cat-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 3px 3px 0 rgba(44, 42, 41, 0.10);
+    }
+
+    .dir-cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      border-bottom: 1.5px solid var(--ink);
+      color: #FFFDF8;
+    }
+    .dir-cat-head.cat-coffee { background: var(--teal); }
+    .dir-cat-head.cat-eat { background: var(--coral-deep); }
+    .dir-cat-head.cat-art { background: var(--indigo); }
+    .dir-cat-head.cat-relax { background: var(--sage); }
+
+    .dir-cat-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dir-cat-count {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 8px;
+      border-radius: var(--pill);
+    }
+
+    .dir-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px dashed var(--line-strong);
+      transition: background-color 0.14s ease;
+    }
+    .dir-item:last-child { border-bottom: none; }
+    .dir-item:hover, .dir-item:active { background: var(--ochre-soft); }
+
+    .dir-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: #FFFDF8;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.5px solid var(--ink);
+    }
+    .dir-num.cat-coffee { background: var(--teal); }
+    .dir-num.cat-eat { background: var(--coral-deep); }
+    .dir-num.cat-art { background: var(--indigo); }
+    .dir-num.cat-relax { background: var(--sage); }
+
+    .dir-body { flex: 1; min-width: 0; }
+    .dir-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .dir-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+    .dir-day-pill {
+      flex-shrink: 0;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: var(--pill);
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--paper);
+      border: 1.5px solid var(--line-strong);
+      color: var(--teal-dark);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       6. DAILY ITINERARY CARDS
+       ========================================================================= */
+    .timeline-list { display: flex; flex-direction: column; gap: 11px; }
+
+    .stop-card {
+      background: var(--card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .stop-card.is-confirmed { border-color: var(--coral-deep); }
+    .stop-card.is-active {
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 rgba(44, 42, 41, 0.14);
+    }
+    .stop-card.is-done { opacity: 0.68; }
+
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .stop-num-badge {
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: var(--teal);
+      color: #FFFDF8;
+      border: 1.5px solid var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .stop-card.is-confirmed .stop-num-badge { background: var(--coral-deep); }
+    .stop-card.is-done .stop-num-badge { background: var(--done-green); }
+
+    .stop-main { flex: 1; min-width: 0; }
+    .stop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .time-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 1.5px 8px;
+      border-radius: var(--pill);
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1.5px 8px;
+      border-radius: var(--pill);
+      background: var(--paper);
+      color: var(--muted);
+    }
+    .tag-pill.confirmed { background: var(--coral-soft); color: var(--coral-deep); }
+    .tag-pill.grab { background: var(--ochre-soft); color: #7C5214; }
+    .tag-pill.art { background: var(--indigo-soft); color: var(--indigo); }
+
+    .stop-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.32;
+    }
+    .stop-card.is-done .stop-title { text-decoration: line-through; color: var(--muted); }
+
+    .stop-tip {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.46;
+    }
+
+    .stop-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px 10px;
+      border-top: 1px dashed var(--line);
+      flex-wrap: wrap;
+    }
+
+    .done-stamp-btn {
+      height: 29px;
+      padding: 0 11px;
+      border-radius: var(--pill);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+    .done-stamp-btn.is-done {
+      background: var(--done-green);
+      border-color: var(--ink);
+      color: #FFFDF8;
+    }
+
+    .stop-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .small-btn {
+      height: 29px;
+      padding: 0 10px;
+      border-radius: var(--pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .small-btn.locate {
+      background: var(--teal);
+      border-color: var(--ink);
+      color: #FFFDF8;
+    }
+
+    .memo-drawer { padding: 0 14px 12px; }
+    .memo-textarea {
+      width: 100%;
+      min-height: 58px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      font-size: 13px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+    .memo-textarea:focus { background: var(--pure); border-color: var(--teal); }
+
+    /* =========================================================================
+       7. DEDICATED "🚕 返酒店" MODAL (OAKWOOD STUDIOS SUKHUMVIT 36)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(31, 36, 35, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1.5px solid var(--line);
+      background: var(--card);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hotel-card-body { padding: 16px; }
+    .hotel-driver-box {
+      background: var(--pure);
+      border: 2.5px solid var(--teal);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 4px 4px 0 rgba(47, 93, 98, 0.16);
+    }
+    .hotel-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFDF8;
+      background: var(--coral-deep);
+      padding: 2px 10px;
+      border-radius: var(--pill);
+      margin-bottom: 10px;
+    }
+    .hotel-thai-main {
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1.32;
+    }
+    .hotel-thai-sub {
+      font-size: clamp(15px, 4vw, 17px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.42;
+    }
+    .hotel-en-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .copy-hotel-btn {
+      width: 100%;
+      height: 44px;
+      margin-top: 14px;
+      border-radius: var(--pill);
+      background: var(--teal);
+      color: #FFFDF8;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .copy-hotel-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    /* =========================================================================
+       8. DEDICATED TAB VIEW: "👋 掌嘴遊戲" KUCHIPATCHI MINI-GAME
+       ========================================================================= */
+    .game-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 rgba(44, 42, 41, 0.14);
+      overflow: hidden;
+    }
+
+    .game-hud {
+      padding: 11px 15px;
+      border-bottom: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+    }
+    .score-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .game-stage {
+      position: relative;
+      background: #F7F1E1;
+      background-image: radial-gradient(rgba(196, 139, 59, 0.25) 1px, transparent 1px);
+      background-size: 18px 18px;
+      padding: 14px 12px 8px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.4s ease;
+    }
+    .game-stage.chill-tint { background-color: #E5ECE1; }
+    .game-stage.fever-mode { background-color: #FCE8E2; }
+
+    .fever-banner {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      background: #C63B43;
+      color: #FFFDF8;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--pill);
+      box-shadow: 0 3px 10px rgba(198, 59, 67, 0.35);
+      white-space: nowrap;
+      animation: feverPulse 0.4s ease-in-out infinite alternate;
+    }
+    @keyframes feverPulse {
+      from { transform: translateX(-50%) scale(0.97); }
+      to { transform: translateX(-50%) scale(1.06); }
+    }
+
+    .fever-lines-bg {
+      position: absolute;
+      inset: -20%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      animation: feverSpin 1.8s linear infinite;
+    }
+    .game-stage.fever-mode .fever-lines-bg { opacity: 0.26; }
+    @keyframes feverSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .floating-snack {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: var(--pill);
+      background: #FFFDF8;
+      border: 2px solid var(--ochre);
+      box-shadow: 0 4px 12px rgba(44, 42, 41, 0.18);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      white-space: nowrap;
+      cursor: pointer;
+      animation: snackDrift 5.4s linear forwards;
+    }
+    @keyframes snackDrift {
+      0% { transform: translate(-110%, 0px); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(160px, -14px); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(460px, 6px); opacity: 0; }
+    }
+
+    .speech-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .speech-bubble {
+      position: relative;
+      background: var(--pure);
+      border: 2.5px solid #1E497C;
+      color: var(--ink);
+      padding: 11px 16px;
+      border-radius: 18px;
+      font-size: clamp(15.5px, 4.2vw, 18px);
+      font-weight: 800;
+      text-align: center;
+      max-width: 96%;
+      line-height: 1.38;
+      box-shadow: 0 4px 0 #1E497C;
+      transition: all 0.2s ease;
+    }
+    .speech-bubble.is-rage {
+      border-color: #C63B43;
+      background: #FFF6F5;
+      color: #841F26;
+      box-shadow: 0 4px 0 #C63B43;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-right: 2.5px solid #1E497C;
+      border-bottom: 2.5px solid #1E497C;
+    }
+    .speech-bubble.is-rage::after { border-right-color: #C63B43; border-bottom-color: #C63B43; }
+
+    .kuchi-stage-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 340 / 335;
+      cursor: pointer;
+    }
+
+    #gameKuchiRig { transform-origin: 170px 235px; transition: transform 0.13s cubic-bezier(0.18, 1.45, 0.36, 1); }
+    #gameHatGroup { transform-origin: 170px 66px; transition: transform 0.22s cubic-bezier(0.22, 1.5, 0.36, 1); }
+    #gameLipsGroup { transform-origin: 170px 170px; transition: transform 0.12s cubic-bezier(0.2, 1.7, 0.35, 1); }
+    @keyframes jellyWobble {
+      0%, 100% { transform: scale(1.38, 1.24); }
+      50% { transform: scale(1.24, 1.42); }
+    }
+    .game-stage.fever-mode #gameLipsGroup { animation: jellyWobble 0.14s ease-in-out infinite; }
+    #footL { transform-origin: 125px 270px; transition: transform 0.12s ease-out; }
+    #footR { transform-origin: 215px 270px; transition: transform 0.12s ease-out; }
+
+    @keyframes idleBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+    .idle-breath { transform-origin: 170px 298px; animation: idleBreath 3s ease-in-out infinite; }
+    @keyframes stageTremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 75% { transform: translate(2px, -1px); } }
+    .trembling { animation: stageTremble 0.14s linear infinite; }
+    @keyframes tickleWiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+    .anim-tickle { transform-origin: 170px 260px; animation: tickleWiggle 0.32s ease-in-out 2; }
+    @keyframes footKickL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-20deg) translateY(-5px); } }
+    @keyframes footKickR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(20deg) translateY(-5px); } }
+    .kick-l { animation: footKickL 0.28s ease-in-out 3; }
+    .kick-r { animation: footKickR 0.28s ease-in-out 3; animation-delay: 0.12s; }
+    @keyframes guardShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .guard-shake { animation: guardShake 0.18s ease-in-out; }
+
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 25; }
+    @keyframes floatPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      25% { opacity: 1; transform: translate(-50%, -95%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -185%) scale(0.92); }
+    }
+    .fx-pop { position: absolute; font-weight: 800; white-space: nowrap; animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes bubblePop { 0% { transform: scale(0.92); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    .bubble-pop { animation: bubblePop 0.2s ease-out; }
+    @keyframes bubbleShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .bubble-shake { animation: bubbleShake 0.2s ease-in-out; }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 12px 14px;
+      background: var(--card);
+      border-top: 1.5px solid var(--line);
+    }
+    .prop-btn {
+      height: 44px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s ease;
+    }
+    .prop-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .costume-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 14px;
+      background: var(--paper);
+      border-top: 1.5px solid var(--line);
+    }
+    .costume-pills { display: flex; align-items: center; gap: 8px; }
+    .costume-pill {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--line-strong);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .costume-pill.is-equipped {
+      border: 2px solid var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 2px rgba(47, 93, 98, 0.16);
+    }
+    .costume-pill.is-locked { opacity: 0.45; filter: grayscale(1); }
+    .costume-pill.is-locked::after {
+      content: '🔒';
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      font-size: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: var(--ink);
+      color: #FFFDF8;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: var(--pill);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP HEADER (ONLY "🚕 返酒店" UTILITY BUTTON) -->
+  <header class="brand-header">
+    <div class="container">
+      <div class="brand-inner">
+        <div class="brand-left">
+          <div id="headerMascot" class="brand-badge" aria-hidden="true"></div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">🎄 曼谷聖誕手沖誌 2026</h1>
+            <p class="brand-sub tnum">Oakwood Soi 36 · 12/23–12/27</p>
+          </div>
+        </div>
+        <button id="openHotelBtn" type="button" class="hotel-btn">🚕 返酒店</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. TWO PRIMARY MAIN TABS: "🗺️ 總覽" vs "👋 掌嘴遊戲" -->
+  <nav class="main-tabs-bar" aria-label="主分頁">
+    <div class="container">
+      <div class="main-tabs-row">
+        <button id="mainTabOverview" type="button" class="main-tab-btn active" data-main-tab="overview">🗺️ 總覽</button>
+        <button id="mainTabGame" type="button" class="main-tab-btn is-game" data-main-tab="game">👋 掌嘴遊戲</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. DAILY SUB-HEADER BAR (ONLY VISIBLE WHEN IN DAILY D1-D5 MODE) -->
+  <div id="dailySubbar" class="daily-subbar hidden">
+    <div class="container">
+      <div class="daily-subbar-inner">
+        <button id="backToOverviewBtn" type="button" class="back-overview-btn">← 返回總覽</button>
+        <div id="dayPillsGroup" class="day-pills-group"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DYNAMIC MAIN VIEWPORT -->
+  <main class="main-wrap">
+    <div class="container" id="appRoot"></div>
+  </main>
+
+  <!-- 5. DEDICATED "🚕 返酒店" TAXI / GRAB CARD MODAL -->
+  <div id="hotelModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="返酒店泰文司機卡">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="section-kicker">RETURN TO HOTEL · 司機出示卡</div>
+          <div style="font-size:15px; font-weight:800; color:var(--teal-dark);">🚕 返酒店（Oakwood Soi 36）</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="hotelModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="hotel-card-body">
+        <div class="hotel-driver-box">
+          <span class="hotel-badge">BTS Thong Lo · Sukhumvit Soi 36</span>
+          <div class="hotel-thai-main">ไปโรงแรม โอ๊ควูด สตูดิโอ สุขุมวิท 36</div>
+          <div class="hotel-thai-sub">ซอยสุขุมวิท 36 (ใกล้ BTS ทองหล่อ) เข้าซอยประมาณ 400 เมตร</div>
+          <div class="hotel-en-sub">Oakwood Studios Sukhumvit Bangkok — Sukhumvit Soi 36 (near BTS Thong Lo)</div>
+        </div>
+        <button id="copyHotelAddressBtn" type="button" class="copy-hotel-btn">📋 複製泰文酒店地址（貼入 Grab）</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. CUSTOM HAND-DRAWN SVG LANDMARK ILLUSTRATIONS (ZERO PLAIN CIRCLE DOTS)
+       ========================================================================= */
+    const INK = '#2C2A29';
+    const LANDMARK_SVGS = {
+      mtch: `
+        <path d="M-24,5 C-24,18 -4,22 6,16 C12,12 12,5 12,5 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+        <ellipse cx="-6" cy="5" rx="18" ry="6" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+        <circle cx="-11" cy="3" r="3.5" fill="#E8745B" stroke="${INK}" stroke-width="1.4"/>
+        <circle cx="-2" cy="4" r="3.5" fill="#E8745B" stroke="${INK}" stroke-width="1.4"/>
+        <rect x="10" y="-12" width="15" height="24" rx="3" fill="#8BB57A" stroke="${INK}" stroke-width="2.2"/>
+        <ellipse cx="17.5" cy="-12" rx="7.5" ry="2.5" fill="#E8F2DF" stroke="${INK}" stroke-width="1.8"/>
+        <path d="M18,-14 L22,-22" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+
+      akeen: `
+        <rect x="-20" y="-10" width="28" height="30" rx="2" fill="#FCF9F2" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-22,-10 L-6,-22 L10,-10 Z" fill="#E8745B" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="-14" y="2" width="16" height="18" fill="#C48B3B" stroke="${INK}" stroke-width="1.8"/>
+        <polygon points="10,-2 26,-2 21,10 15,10" fill="#FFFDF8" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="12" y="10" width="12" height="11" rx="2" fill="#8FB2BE" stroke="${INK}" stroke-width="2"/>
+        <path d="M18,-10 Q21,-14 18,-18" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`,
+
+      makkha: `
+        <path d="M-24,0 L0,-20 L24,0 Z" fill="#B5654B" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M-16,-6 L0,-22 L16,-6" fill="none" stroke="#F4C95D" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="-18" y="0" width="36" height="20" fill="#F2DEC1" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-8,18 C-14,10 -6,2 0,8 C6,2 14,10 8,18 Z" fill="#E89FA6" stroke="${INK}" stroke-width="1.8"/>
+        <circle cx="0" cy="13" r="3" fill="#F4C95D"/>`,
+
+      neua: `
+        <ellipse cx="0" cy="6" rx="24" ry="14" fill="#4A4947" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M-15,2 C-16,-6 4,-10 14,-2 C20,4 12,13 -2,13 C-12,13 -14,8 -15,2 Z" fill="#B8523E" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-8,-2 L-2,8 M0,-4 L6,6 M8,-1 L12,4" stroke="#4A251D" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-10,-16 Q-7,-22 -10,-26 M2,-18 Q5,-24 2,-28" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+
+      rungreung: `
+        <path d="M-22,-2 C-22,16 -12,22 0,22 C12,22 22,16 22,-2 Z" fill="#8FB2BE" stroke="${INK}" stroke-width="2.2"/>
+        <ellipse cx="0" cy="-2" rx="22" ry="6" fill="#F7E2C8" stroke="${INK}" stroke-width="2"/>
+        <circle cx="-8" cy="-3" r="4" fill="#FFFDF8" stroke="${INK}" stroke-width="1.6"/>
+        <circle cx="2" cy="-1" r="4" fill="#FFFDF8" stroke="${INK}" stroke-width="1.6"/>
+        <circle cx="10" cy="-4" r="3.5" fill="#E8745B" stroke="${INK}" stroke-width="1.4"/>
+        <line x1="-2" y1="-8" x2="22" y2="-22" stroke="#C48B3B" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="4" y1="-6" x2="26" y2="-16" stroke="#C48B3B" stroke-width="2.4" stroke-linecap="round"/>`,
+
+      bell: `
+        <path d="M-20,-10 L6,12 M-20,12 L6,-10" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="-18" cy="-13" r="5" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+        <circle cx="-18" cy="15" r="5" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+        <path d="M8,-14 L24,-10 L24,2 L8,6 Z" fill="#E8745B" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="13" y="4" width="6" height="15" rx="2" fill="#2F5D62" stroke="${INK}" stroke-width="2"/>`,
+
+      khaosoi: `
+        <path d="M-22,0 C-22,18 -10,22 0,22 C10,22 22,18 22,0 Z" fill="#2F5D62" stroke="${INK}" stroke-width="2.2"/>
+        <ellipse cx="0" cy="0" rx="22" ry="6.5" fill="#E39A32" stroke="${INK}" stroke-width="2"/>
+        <path d="M-12,-4 Q-4,-18 4,-6 Q10,-16 14,-3" fill="none" stroke="#F4C95D" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M-12,-4 Q-4,-18 4,-6 Q10,-16 14,-3" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="-12" cy="1" r="3" fill="#5A8263" stroke="${INK}" stroke-width="1.2"/>`,
+
+      bacc: `
+        <path d="M-22,18 L-22,-14 C-22,-22 22,-22 22,-14 L22,18 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-22,-6 Q0,2 22,-6 M-22,4 Q0,12 22,4" fill="none" stroke="#4B5B8C" stroke-width="2.4"/>
+        <rect x="-6" y="10" width="12" height="8" fill="#E8745B" stroke="${INK}" stroke-width="1.8"/>
+        <path d="M12,-14 C16,-22 24,-22 24,-12" fill="none" stroke="${INK}" stroke-width="2"/>`,
+
+      gokart: `
+        <rect x="-22" y="-2" width="44" height="14" rx="6" fill="#E8745B" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-10,-2 L-4,-13 L8,-13 L12,-2 Z" fill="#F4C95D" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="-13" cy="12" r="6" fill="#2C2A29" stroke="#FFFDF8" stroke-width="2"/>
+        <circle cx="13" cy="12" r="6" fill="#2C2A29" stroke="#FFFDF8" stroke-width="2"/>
+        <rect x="14" y="-22" width="12" height="9" fill="#FFFDF8" stroke="${INK}" stroke-width="1.6"/>
+        <rect x="14" y="-22" width="6" height="4.5" fill="${INK}"/><rect x="20" y="-17.5" width="6" height="4.5" fill="${INK}"/>`,
+
+      nana: `
+        <path d="M-22,18 L-22,-4 L0,-20 L22,-4 L22,18 Z" fill="#E3F0EC" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="0" y1="-20" x2="0" y2="18" stroke="${INK}" stroke-width="1.6"/>
+        <line x1="-22" y1="-4" x2="22" y2="-4" stroke="${INK}" stroke-width="1.6"/>
+        <circle cx="-12" cy="10" r="6" fill="#5A8263" stroke="${INK}" stroke-width="1.8"/>
+        <circle cx="12" cy="10" r="6" fill="#5A8263" stroke="${INK}" stroke-width="1.8"/>
+        <rect x="-5" y="4" width="10" height="12" rx="2" fill="#C48B3B" stroke="${INK}" stroke-width="1.8"/>`,
+
+      afteryou: `
+        <path d="M-20,6 C-20,18 20,18 20,6 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-18,6 C-16,-14 16,-14 18,6 Z" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+        <path d="M-11,-4 Q0,-10 11,-4" fill="none" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="0" cy="-13" r="4" fill="#E8745B" stroke="${INK}" stroke-width="1.6"/>`,
+
+      mikkeller: `
+        <rect x="-22" y="-6" width="22" height="24" fill="#F7E2C8" stroke="${INK}" stroke-width="2.2"/>
+        <polygon points="-24,-6 -11,-20 2,-6" fill="#5A8263" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="4" y="-8" width="18" height="26" rx="3" fill="#F4C95D" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M2,-8 C2,-16 24,-16 24,-8 Z" fill="#FFFDF8" stroke="${INK}" stroke-width="2"/>
+        <path d="M22,-2 C28,-2 28,10 22,10" fill="none" stroke="${INK}" stroke-width="2.2"/>`,
+
+      iode: `
+        <path d="M-16,-16 L-2,-16 C-2,-2 -16,-2 -16,-16 Z" fill="#B83D47" stroke="${INK}" stroke-width="2.2"/>
+        <line x1="-9" y1="-2" x2="-9" y2="16" stroke="${INK}" stroke-width="2.2"/>
+        <line x1="-15" y1="16" x2="-3" y2="16" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="12" cy="10" rx="14" ry="8" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+        <ellipse cx="12" cy="9" rx="7" ry="4" fill="#8FB2BE" stroke="${INK}" stroke-width="1.6"/>`,
+
+      mrjoe: `
+        <ellipse cx="0" cy="8" rx="24" ry="12" fill="#FFFDF8" stroke="${INK}" stroke-width="2.2"/>
+        <rect x="-16" y="-4" width="32" height="12" rx="3" fill="#E39A32" stroke="${INK}" stroke-width="2.2"/>
+        <rect x="-16" y="-8" width="32" height="5" rx="2" fill="#B8523E" stroke="${INK}" stroke-width="2"/>
+        <line x1="-6" y1="-8" x2="-6" y2="8" stroke="${INK}" stroke-width="1.8"/>
+        <line x1="6" y1="-8" x2="6" y2="8" stroke="${INK}" stroke-width="1.8"/>`,
+
+      onebkk: `
+        <rect x="-22" y="-20" width="14" height="38" rx="2" fill="#8FB2BE" stroke="${INK}" stroke-width="2.2"/>
+        <rect x="-6" y="-12" width="12" height="30" rx="2" fill="#4B5B8C" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="15" cy="4" r="10" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+        <path d="M10,14 L20,14" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+
+      mookata: `
+        <ellipse cx="0" cy="12" rx="23" ry="8" fill="#4A4947" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-16,10 C-14,-10 14,-10 16,10 Z" fill="#D4A359" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-8,2 C-2,-4 6,-2 8,4" fill="none" stroke="#E8745B" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M-6,-14 Q-3,-20 -6,-24 M6,-14 Q9,-20 6,-24" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`,
+
+      sourdough: `
+        <path d="M-22,12 C-22,-10 10,-14 14,12 Z" fill="#D49B54" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M-12,-2 Q-4,-8 4,-1 M-8,4 Q0,-1 8,5" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6,14 L22,-14" stroke="#C48B3B" stroke-width="9" stroke-linecap="round"/>
+        <path d="M6,14 L22,-14" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+
+      luggage: `
+        <rect x="-22" y="-12" width="18" height="30" rx="3" fill="#C48B3B" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="-13" cy="2" r="4" fill="#2F5D62" stroke="#FFFDF8" stroke-width="1.4"/>
+        <rect x="2" y="-6" width="20" height="24" rx="4" fill="#E8745B" stroke="${INK}" stroke-width="2.2"/>
+        <path d="M8,-6 L8,-14 L16,-14 L16,-6" fill="none" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="6" cy="20" r="2.5" fill="${INK}"/><circle cx="18" cy="20" r="2.5" fill="${INK}"/>`
+    };
+
+    /* =========================================================================
+       2. 5-DAY ITINERARY DATA & OVERVIEW DIRECTORY
+       ========================================================================= */
+    const STORAGE_KEY = 'bkk_xmas_zine_final_v11';
+
+    const DEFAULT_DAYS = {
+      day1: {
+        id: 'day1', shortTab: 'D1 12/23', code: 'D1 · 12/23 (三)', title: '酒店周邊休整 · Phrom Phong – Ekkamai',
+        mapBadge: 'DAY 1 · 酒店周邊休整',
+        stops: [
+          { id: 'd1-1', num: 1, icon: 'mtch', time: 'Morning · Grab', tag: 'Grab 外賣', cat: 'eat', period: 'day', prop: 'food', transit: '🚶 6m',
+            title: 'MTCH + Here Hai (Grab 外賣)', short: 'MTCH+Here Hai',
+            tip: '落機房內嘆招牌蟹肉炒飯＋宇治抹茶，免排隊回氣',
+            x: 340, y: 365, ovX: 590, ovY: 315, done: false, memo: '' },
+          { id: 'd1-2', num: 2, icon: 'akeen', time: 'Afternoon', tag: '手沖咖啡', cat: 'coffee', period: 'day', prop: 'coffee', transit: '🚇 BTS',
+            title: 'A KEEN HOUSE', short: 'A KEEN HOUSE',
+            tip: 'Sukhumvit Soi 40，由酒店步行 6 分鐘飲精品手沖',
+            x: 545, y: 365, ovX: 650, ovY: 375, done: false, memo: '' },
+          { id: 'd1-3', num: 3, icon: 'makkha', time: 'Afternoon', tag: '必預早訂位', cat: 'relax', period: 'day', prop: 'spa', transit: '🚕 10m',
+            title: 'Makkha Health & Spa', short: 'Makkha Spa',
+            tip: 'Phrom Phong (Soi 24/33)，聖誕檔期務必提早預約',
+            x: 205, y: 155, ovX: 525, ovY: 265, done: false, memo: '' },
+          { id: 'd1-4', num: 4, icon: 'neua', time: 'Dinner', tag: '建議訂位', cat: 'eat', period: 'evening', prop: 'wine', transit: '',
+            title: 'NEUA.NEUR.BKK', short: 'NEUA.NEUR',
+            tip: 'Ekkamai Soi 63 泰北炭烤牛扒與牛舌（開至 21:00，建議訂位）',
+            x: 635, y: 155, ovX: 720, ovY: 270, done: false, memo: '' }
+        ]
+      },
+      day2: {
+        id: 'day2', shortTab: 'D2 12/24', code: 'D2 · 12/24 (四・平安夜)', title: 'Phrom Phong → Siam → 朱拉隆功',
+        mapBadge: 'DAY 2 · SIAM 藝術與美食',
+        stops: [
+          { id: 'd2-1', num: 5, icon: 'rungreung', time: '08:15 · 早起版', tag: '地道粉麵', cat: 'eat', period: 'day', prop: 'food', transit: '🚶 10m',
+            title: '榮泰魚蛋粉 (Rung Reung)', short: '榮泰魚蛋粉',
+            tip: 'Soi 26 朝早 08:15 食招牌魚蛋粉（若想瞓耐啲可調去 D5 朝早）',
+            x: 645, y: 375, ovX: 545, ovY: 350, done: false, memo: '' },
+          { id: 'd2-2', num: 6, icon: 'bell', time: '10:00', tag: '★ 已確認', confirmed: true, cat: 'relax', period: 'day', prop: 'hair', transit: '🚇 BTS',
+            title: 'BELL otonagami salon ★', short: 'BELL 整頭★',
+            tip: '10:00 已預約整頭，位於 Sukhumvit Soi 39',
+            x: 645, y: 145, ovX: 580, ovY: 220, done: false, memo: '' },
+          { id: 'd2-3', num: 7, icon: 'khaosoi', time: 'Lunch', tag: '泰北金麵', cat: 'eat', period: 'day', prop: 'food', transit: '🚶 5m',
+            title: 'Khao-Sō-i (Siam Paragon)', short: 'Khao-Sō-i',
+            tip: '整完頭搭 BTS 直出 Siam，食極濃咖喱金麵配手工生麵',
+            x: 425, y: 155, ovX: 415, ovY: 205, done: false, memo: '' },
+          { id: 'd2-4', num: 8, icon: 'bacc', time: 'Afternoon', tag: 'BAB 2026', cat: 'art', period: 'day', prop: 'art', transit: '🚶 10m',
+            title: 'Siam Square & BACC + Gallery Drip', short: 'BACC+手沖',
+            tip: '逛 Siam Square，天橋直連 BACC 睇 BAB 2026《天使與魔羅》展＋1 樓飲手沖買豆',
+            x: 200, y: 155, ovX: 335, ovY: 195, done: false, memo: '' },
+          { id: 'd2-5', num: 9, icon: 'gokart', time: 'Evening / Night', tag: '先網購', cat: 'art', period: 'night', prop: 'kart', transit: '',
+            title: 'E-Gokart + 海鮮/Mookata + Jae Wan', short: 'E-Gokart+宵夜',
+            tip: 'Banthat Thong 一條街零塞車：電動卡丁車→海鮮/Mookata→Jae Wan 甜品',
+            x: 215, y: 375, ovX: 315, ovY: 285, done: false, memo: '' }
+        ]
+      },
+      day3: {
+        id: 'day3', shortTab: 'D3 12/25', code: 'D3 · 12/25 (五・聖誕節)', title: 'BTS Ari → Thong Lo – Ekkamai',
+        mapBadge: 'DAY 3 · ARI 手沖與微醺夜',
+        stops: [
+          { id: 'd3-1', num: 10, icon: 'nana', time: 'Morning', tag: '手沖買豆', cat: 'coffee', period: 'day', prop: 'coffee', transit: '🚇 BTS',
+            title: 'Nana Coffee Roasters Ari', short: 'Nana Ari',
+            tip: 'BTS 淺綠線直上 Ari 庭園旗艦店飲手沖＋買單品豆',
+            x: 185, y: 155, ovX: 375, ovY: 108, done: false, memo: '' },
+          { id: 'd3-2', num: 11, icon: 'afteryou', time: 'Afternoon', tag: '甜品/咖啡', cat: 'eat', period: 'day', prop: 'coffee', transit: '🚕 8m',
+            title: 'After You (J Avenue Thonglor)', short: 'After You',
+            tip: '返 Thong Lo 食招牌刨冰，或順路補飲 Roots / Phil Coffee',
+            x: 445, y: 160, ovX: 655, ovY: 225, done: false, memo: '' },
+          { id: 'd3-3', num: 12, icon: 'mikkeller', time: '17:30', tag: '手工啤', cat: 'relax', period: 'evening', prop: 'beer', transit: '🚕 8m',
+            title: 'Mikkeller Bar Bangkok', short: 'Mikkeller',
+            tip: 'Ekkamai Soi 10 飲手工啤做聖誕開胃酒',
+            x: 655, y: 160, ovX: 735, ovY: 210, done: false, memo: '' },
+          { id: 'd3-4', num: 13, icon: 'iode', time: '20:00', tag: '★ 已確認', confirmed: true, cat: 'eat', period: 'night', prop: 'wine', transit: '',
+            title: 'IODE 聖誕晚餐 ★', short: 'IODE 晚餐★',
+            tip: '20:00 已預約法式海鮮小館（Soi 38，由酒店步行 4 分鐘）',
+            x: 430, y: 375, ovX: 620, ovY: 350, done: false, memo: '' }
+        ]
+      },
+      day4: {
+        id: 'day4', shortTab: 'D4 12/26', code: 'D4 · 12/26 (六)', title: 'Chan Road → One Bangkok → 晚市',
+        mapBadge: 'DAY 4 · 燒腩仔與雙年展',
+        stops: [
+          { id: 'd4-1', num: 14, icon: 'mrjoe', time: 'Morning', tag: '趁早避龍', cat: 'eat', period: 'day', prop: 'food', transit: '🚕 15m',
+            title: 'Guay Jub Mr. Joe', short: 'Mr. Joe',
+            tip: 'Chan Road 趁早食招牌脆皮燒腩仔＋胡椒粿汁',
+            x: 245, y: 375, ovX: 255, ovY: 412, done: false, memo: '' },
+          { id: 'd4-2', num: 15, icon: 'onebkk', time: 'Afternoon', tag: 'BAB 2026', cat: 'art', period: 'day', prop: 'art', transit: '🚇 MRT',
+            title: 'One Bangkok (BAB 2026 + After You)', short: 'One Bangkok',
+            tip: 'MRT Lumphini 直達，睇雙年展當代裝置＋B1 層食 After You',
+            x: 545, y: 270, ovX: 465, ovY: 355, done: false, memo: '' },
+          { id: 'd4-3', num: 16, icon: 'mookata', time: 'Dinner', tag: '晚餐補漏', cat: 'eat', period: 'night', prop: 'food', transit: '',
+            title: '桌金 (Jok Kitchen) 或 Mookata', short: '桌金 / Mookata',
+            tip: '視乎訂位食唐人街私房海鮮，或補食炭燒 Mookata',
+            x: 365, y: 150, ovX: 275, ovY: 265, done: false, memo: '' }
+        ]
+      },
+      day5: {
+        id: 'day5', shortTab: 'D5 12/27', code: 'D5 · 12/27 (日・晚機返港)', title: '酸種外賣 ＋ 最後補貨',
+        mapBadge: 'DAY 5 · 酸種外賣 → 機場',
+        stops: [
+          { id: 'd5-1', num: 17, icon: 'sourdough', time: 'Morning · Grab', tag: 'Grab 酸種', cat: 'eat', period: 'day', prop: 'bread', transit: '🚇 彈性',
+            title: 'Holey / BARTELS Asok 酸種 (Grab)', short: 'Grab 酸種',
+            tip: 'Grab 外賣酸種麵包，備註 Whole loaf 原個唔切帶返港（後備補食榮泰）',
+            x: 430, y: 165, ovX: 495, ovY: 225, done: false, memo: '' },
+          { id: 'd5-2', num: 18, icon: 'luggage', time: 'Afternoon', tag: '晚機返港', cat: 'relax', period: 'evening', prop: 'plane', transit: '',
+            title: '最後補豆 & 返酒店拎行李 → BKK', short: '補豆→機場',
+            tip: '補買心水咖啡豆，週日傍晚提早出發去機場避塞車',
+            x: 620, y: 365, ovX: 605, ovY: 350, done: false, memo: '' }
+        ]
+      }
+    };
+
+    const DIRECTORY_CATS = [
+      { id: 'coffee', cls: 'cat-coffee', icon: '☕', title: 'iCOFFEE 手沖買豆', items: ['d1-2', 'd2-4', 'd3-1'] },
+      { id: 'eat', cls: 'cat-eat', icon: '🍜', title: 'iEAT 必食名店', items: ['d1-1', 'd1-4', 'd2-1', 'd2-3', 'd3-2', 'd3-4', 'd4-1', 'd4-3', 'd5-1'] },
+      { id: 'art', cls: 'cat-art', icon: '🎨', title: 'iART & PLAY 展覽玩樂', items: ['d2-4', 'd2-5', 'd4-2'] },
+      { id: 'relax', cls: 'cat-relax', icon: '🌿', title: 'iRELAX & PREP 造型按摩', items: ['d1-3', 'd2-2', 'd3-3', 'd5-2'] }
+    ];
+
+    /* =========================================================================
+       3. STATE & STORAGE PERSISTENCE
+       ========================================================================= */
+    let appState = loadAppState();
+    let mainTab = 'overview'; // 'overview' | 'game'
+    let viewMode = 'overview'; // 'overview' | 'daily'
+    let activeDayId = 'day1';
+    let activeStopId = 'd1-1';
+    let mapFocusZoom = true;
+    let mapSize = 'standard';
+    let openMemoId = null;
+    let renderedMapKey = '';
+    let lastKuchiX = null;
+
+    function loadAppState() {
+      const fresh = { days: JSON.parse(JSON.stringify(DEFAULT_DAYS)), gameTotal: 0, gameMuted: false, costume: 'santa' };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.days) {
+            Object.keys(fresh.days).forEach(dk => {
+              fresh.days[dk].stops.forEach(s => {
+                const m = saved.days[dk]?.stops?.find(x => x.id === s.id);
+                if (m) { s.done = Boolean(m.done); s.memo = m.memo || ''; }
+              });
+            });
+          }
+          fresh.gameTotal = Number(saved.gameTotal) || 0;
+          fresh.gameMuted = Boolean(saved.gameMuted);
+          if (saved.costume) fresh.costume = saved.costume;
+        }
+      } catch (e) {}
+      return fresh;
+    }
+
+    function saveAppState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function findStopById(id) {
+      for (const dk of Object.keys(appState.days)) {
+        const s = appState.days[dk].stops.find(x => x.id === id);
+        if (s) return { dayId: dk, stop: s };
+      }
+      return null;
+    }
+
+    function getAllStops() {
+      const list = [];
+      Object.keys(appState.days).forEach(dk => {
+        appState.days[dk].stops.forEach(s => list.push({ dayId: dk, stop: s }));
+      });
+      return list;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function copyText(text, msg = '已複製泰文酒店地址') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('請長按手動複製'); }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       4. KUCHIPATCHI MINI MASCOT FOR MAP
+       ========================================================================= */
+    function kuchiMiniSvg(includeProps = true) {
+      const props = includeProps ? `
+        <g id="kuchiPropWrap">
+          <g class="kprop" data-kprop="coffee" transform="translate(22, 0)">
+            <rect x="-5" y="-5" width="10" height="12" rx="2" fill="#FFFDF8" stroke="#1E497C" stroke-width="2"/><rect x="-5" y="-1" width="10" height="4" fill="#C48B3B"/>
+          </g>
+          <g class="kprop hidden" data-kprop="spa" transform="translate(0, -25)">
+            <path d="M-11,2 C-11,-5 11,-5 11,2 Z" fill="#FFFDF9" stroke="#1E497C" stroke-width="2"/>
+            <circle cx="-11" cy="2" r="3.5" fill="#F4EFE4" stroke="#1E497C" stroke-width="1.8"/><circle cx="11" cy="2" r="3.5" fill="#F4EFE4" stroke="#1E497C" stroke-width="1.8"/>
+          </g>
+          <g class="kprop hidden" data-kprop="hair" transform="translate(21, -18)">
+            <polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#EFE035" stroke="#1E497C" stroke-width="1.4"/>
+          </g>
+          <g class="kprop hidden" data-kprop="kart" transform="translate(0, -24)">
+            <path d="M-13,4 C-13,-8 13,-8 13,4 Z" fill="#E8745B" stroke="#1E497C" stroke-width="2"/><rect x="-9" y="0" width="18" height="4.5" rx="2" fill="#2A3E4C"/>
+          </g>
+          <g class="kprop hidden" data-kprop="art" transform="translate(0, -26) rotate(-8)">
+            <ellipse cx="0" cy="0" rx="12" ry="5" fill="#4B5B8C" stroke="#1E497C" stroke-width="2"/>
+          </g>
+          <g class="kprop hidden" data-kprop="wine" transform="translate(23, -2)">
+            <path d="M-4,-6 L4,-6 C4,0 -4,0 -4,-6 Z" fill="#B83D47" stroke="#1E497C" stroke-width="1.8"/><line x1="0" y1="0" x2="0" y2="7" stroke="#1E497C" stroke-width="1.8"/>
+          </g>
+          <g class="kprop hidden" data-kprop="beer" transform="translate(23, -1)">
+            <rect x="-5" y="-5" width="10" height="11" rx="1.5" fill="#F4C95D" stroke="#1E497C" stroke-width="1.8"/><rect x="-6" y="-7" width="12" height="3.5" rx="1.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.4"/>
+          </g>
+          <g class="kprop hidden" data-kprop="bread" transform="translate(23, 1)">
+            <path d="M-7,3 C-7,-4 7,-4 7,3 Z" fill="#D49B54" stroke="#1E497C" stroke-width="1.8"/>
+          </g>
+          <g class="kprop hidden" data-kprop="food" transform="translate(23, 1)">
+            <path d="M-7,-1 C-7,6 7,6 7,-1 Z" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.8"/><line x1="-2" y1="-2" x2="6" y2="-7" stroke="#7A5636" stroke-width="1.6"/>
+          </g>
+          <g class="kprop hidden" data-kprop="plane" transform="translate(22, -10) rotate(-20)">
+            <path d="M-7,0 L7,0 L2,-4 L-3,-4 Z" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.6"/>
+          </g>
+        </g>` : '';
+
+      return `
+        <ellipse cx="0" cy="30" rx="16" ry="4" fill="#1E497C" fill-opacity="0.18"/>
+        <path d="M-12,20 C-13,27 -10,30 -6.5,30 C-3,30 -1,27 -2,20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M2,20 C1,27 3,30 6.5,30 C10,30 13,27 12,20 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M0,-24 C13,-24 19,-15 19,-4 C19,3 22,10 19,16 C16,22 8,23 0,23 C-8,23 -16,22 -19,16 C-22,10 -19,3 -19,-4 C-19,-15 -13,-24 0,-24 Z"
+          fill="#97BC2E" stroke="#1E497C" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="-14" cy="-2" r="4.5" fill="#EFE035"/><circle cx="14" cy="-2" r="4.5" fill="#EFE035"/>
+        <circle cx="-10" cy="-13" r="2.5" fill="#1E497C"/><circle cx="10" cy="-13" r="2.5" fill="#1E497C"/>
+        <rect x="-10" y="-7.5" width="20" height="6.5" rx="3.2" fill="#97BC2E" stroke="#1E497C" stroke-width="2.6"/>
+        <rect x="-10" y="-1" width="20" height="6.5" rx="3.2" fill="#97BC2E" stroke="#1E497C" stroke-width="2.6"/>
+        <g id="kuchiDefaultHat" transform="translate(0, -25) rotate(-7)">
+          <path d="M-9,3 C-6,-7 4,-10 11,-3 L13,2 C6,1 -2,1.5 -9,3 Z" fill="#E8745B" stroke="#1E497C" stroke-width="2.1" stroke-linejoin="round"/>
+          <rect x="-10.5" y="0.5" width="21" height="4.5" rx="2.2" fill="#FFFDF9" stroke="#1E497C" stroke-width="1.9"/>
+        </g>
+        ${props}`;
+    }
+
+    /* =========================================================================
+       5. RENDER CLICKABLE HAND-DRAWN LANDMARK ILLUSTRATION NODE
+       ========================================================================= */
+    function renderLandmarkNode(stop, x, y, isAct, isDimmed, scale = 0.96, dataAttr = 'data-daily-landmark') {
+      const art = LANDMARK_SVGS[stop.icon] || LANDMARK_SVGS.akeen;
+      const bw = Math.max(80, (stop.short || stop.title).length * 10.5 + 18);
+      const isEvening = stop.period === 'evening' || stop.period === 'night';
+      const badgeFill = stop.confirmed ? '#D4583D' : (stop.cat === 'coffee' ? '#2F5D62' : (stop.cat === 'art' ? '#4B5B8C' : '#C48B3B'));
+
+      return `
+        <g class="landmark-node ${isAct ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''} ${stop.done ? 'is-done' : ''} ${isEvening ? 'is-evening-glow' : ''}"
+           ${dataAttr}="${stop.id}" transform="translate(${x}, ${y})">
+          <circle cx="0" cy="0" r="36" fill="transparent"/>
+          <circle class="landmark-lantern" cx="0" cy="0" r="56" fill="url(#lanternGlow)"/>
+          <circle class="landmark-halo" cx="0" cy="0" r="38" fill="#F4C95D" fill-opacity="0.45" stroke="#D4583D" stroke-width="2" stroke-dasharray="5 4"/>
+          <g class="landmark-art-wrap" filter="url(#softShadow)">
+            <g transform="scale(${scale})">
+              ${art}
+            </g>
+            <!-- Small Numbered Stamp Badge -->
+            <g transform="translate(-22, -22)">
+              <circle cx="0" cy="0" r="10.5" fill="${badgeFill}" stroke="${INK}" stroke-width="1.8"/>
+              <text x="0" y="3.8" font-size="10.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">${stop.num}</text>
+            </g>
+            <!-- Completed Ink-Green Stamp -->
+            <g class="landmark-done-stamp" transform="translate(22, -20)">
+              <circle cx="0" cy="0" r="11" fill="#2B6B4F" stroke="#FFFDF8" stroke-width="2"/>
+              <path d="M-4,0 L-1,3.5 L5,-3.5" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(0, 34)" filter="url(#softShadow)">
+            <rect class="lm-banner-bg" x="${-bw / 2}" y="-11" width="${bw}" height="22" rx="11"
+              fill="${isAct ? '#2F5D62' : '#FCF9F2'}" stroke="${INK}" stroke-width="1.6"/>
+            <text class="lm-banner-txt" x="0" y="3.8" font-size="11.5" font-weight="800"
+              fill="${isAct ? '#FFFDF8' : INK}" text-anchor="middle">${esc(stop.short)}</text>
+          </g>
+        </g>`;
+    }
+
+    /* =========================================================================
+       6. OVERVIEW POSTER MAP SVG (VINTAGE TRAVEL POSTER STYLE)
+       ========================================================================= */
+    function buildOverviewPosterSvg() {
+      const all = getAllStops();
+      return `
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#2C2A29" flood-opacity="0.2"/>
+            </filter>
+            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F4C95D" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#F4C95D" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="paperGrain" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="6" r="0.8" fill="#2C2A29" opacity="0.06"/>
+              <circle cx="16" cy="18" r="0.9" fill="#FFFDF8" opacity="0.15"/>
+              <circle cx="20" cy="5" r="0.7" fill="#2C2A29" opacity="0.05"/>
+            </pattern>
+          </defs>
+
+          <!-- Dusty Slate-Blue Water & Backdrop (#8FB2BE) -->
+          <rect width="800" height="500" fill="#8FB2BE"/>
+          <rect width="800" height="500" fill="url(#paperGrain)"/>
+
+          <!-- Coral-Terracotta Top Decorative Sky Banner (#E8745B) -->
+          <path d="M170,0 C250,66 490,74 665,0 Z" fill="#E8745B" opacity="0.94"/>
+
+          <!-- Warm Apricot-Cream Land Silhouette (#F5DFC2) -->
+          <path d="M108,118 C168,62 312,54 462,70 C612,86 732,114 766,210 C795,295 755,415 650,456 C520,492 360,472 230,456 C118,440 74,354 94,248 C104,194 84,154 108,118 Z"
+            fill="#F5DFC2" stroke="#2C2A29" stroke-width="2.2"/>
+
+          <!-- Winding Chao Phraya River with White Wave Ripples -->
+          <path d="M210,55 C235,140 165,210 190,295 C215,375 245,415 205,495"
+            fill="none" stroke="#769FA9" stroke-width="40" stroke-linecap="round"/>
+          <path d="M204,115 Q214,125 206,138 M184,235 Q194,248 186,262 M212,355 Q222,368 214,382"
+            fill="none" stroke="#FFFDF8" stroke-width="2.3" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- Wat Arun Silhouette (West Bank) -->
+          <g transform="translate(132, 272)" opacity="0.94">
+            <polygon points="0,-36 -13,18 13,18" fill="#FCF9F2" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="-10" y1="6" x2="10" y2="6" stroke="#E8745B" stroke-width="2.5"/>
+            <line x1="-7" y1="-6" x2="7" y2="-6" stroke="#2F5D62" stroke-width="2.5"/>
+            <line x1="-4" y1="-18" x2="4" y2="-18" stroke="#C48B3B" stroke-width="2"/>
+            <text x="0" y="32" font-size="10" font-weight="800" fill="#2F5D62" text-anchor="middle">Wat Arun</text>
+          </g>
+
+          <!-- Retro Tuk-Tuk (Bottom Left) -->
+          <g transform="translate(136, 405)">
+            <rect x="-18" y="-12" width="36" height="18" rx="4" fill="#2F5D62" stroke="${INK}" stroke-width="2"/>
+            <rect x="-14" y="-18" width="28" height="8" rx="3" fill="#F4C95D" stroke="${INK}" stroke-width="2"/>
+            <circle cx="-11" cy="8" r="5" fill="${INK}"/><circle cx="11" cy="8" r="5" fill="${INK}"/>
+          </g>
+
+          <!-- Palm Trees -->
+          <g transform="translate(730, 145)">
+            <path d="M0,26 Q4,10 0,-6" fill="none" stroke="#8C5E3C" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M0,-6 Q-14,-14 -18,-2 M0,-6 Q14,-14 18,-2 M0,-6 Q-8,-20 2,-22 M0,-6 Q12,-20 14,-12" fill="none" stroke="#4A7C59" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- BTS Skytrain Dashed Spine -->
+          <path d="M375,108 L375,205 L465,220 L560,265 L720,305"
+            fill="none" stroke="#4A7C59" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- Hand-Lettered "BANGKOK XMAS 2026" Poster Header -->
+          <g transform="translate(24, 24)">
+            <text x="0" y="26" font-size="25" font-weight="900" fill="#E8745B" stroke="${INK}" stroke-width="1.2" letter-spacing="1.2">BANGKOK XMAS 2026</text>
+            <rect x="0" y="34" width="206" height="23" rx="11.5" fill="#2F5D62" stroke="${INK}" stroke-width="1.6"/>
+            <text x="103" y="49" font-size="11.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">點擊任何手繪地標進入當日路線 →</text>
+          </g>
+
+          <!-- Clickable Hand-Drawn Landmark Illustrations (Jump directly to Daily View!) -->
+          ${all.map(({ stop }) => renderLandmarkNode(stop, stop.ovX, stop.ovY, false, false, 0.72, 'data-overview-stop')).join('')}
+        </svg>`;
+    }
+
+    /* =========================================================================
+       7. DAILY iDISCOVER STREET MAP SVG (D1–D5)
+       ========================================================================= */
+    function svgTreeCluster(x, y) {
+      return `
+        <g transform="translate(${x}, ${y})">
+          <line x1="0" y1="6" x2="0" y2="18" stroke="#4A3528" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-7" cy="2" r="8" fill="#2B5B56" stroke="${INK}" stroke-width="1.6"/>
+          <circle cx="7" cy="2" r="8" fill="#2B5B56" stroke="${INK}" stroke-width="1.6"/>
+          <circle cx="0" cy="-5" r="9" fill="#3A756E" stroke="${INK}" stroke-width="1.6"/>
+        </g>`;
+    }
+
+    function svgRetroBlock(x, y, w, h, fill = '#F7E7D5') {
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${INK}" stroke-width="1.4" opacity="0.72"/>`;
+    }
+
+    function svgStreet(d, w = 28, color = '#8FB596') {
+      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
+    function svgBtsBadge(x, y, label, type = 'bts') {
+      const bg = type === 'mrt' ? '#4B5B8C' : '#2F5D62';
+      const w = Math.max(78, label.length * 8.2 + 20);
+      return `
+        <g transform="translate(${x}, ${y})">
+          <rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="11" fill="${bg}" stroke="#FFFDF8" stroke-width="2"/>
+          <text x="0" y="3.8" font-size="10.5" font-weight="800" fill="#FFFDF8" text-anchor="middle">${esc(label)}</text>
+        </g>`;
+    }
+
+    function buildDailyRetroSvg(day) {
+      const stops = day.stops;
+      const cur = stops.find(s => s.id === activeStopId) || stops[0];
+      let streets = '';
+
+      if (day.id === 'day1') {
+        streets = `
+          ${svgRetroBlock(70, 95, 70, 42)} ${svgRetroBlock(410, 95, 85, 45, '#EFE0CE')} ${svgRetroBlock(680, 315, 75, 48)}
+          ${svgStreet('M 205 70 L 205 265 M 340 265 L 340 445 M 545 265 L 545 445 M 635 70 L 635 265', 18, '#B7CEB2')}
+          ${svgStreet('M 20 265 L 780 265', 32, '#8FB596')}
+          <text x="430" y="270" font-size="12" font-weight="800" fill="#1F3E42" letter-spacing="2" text-anchor="middle">SUKHUMVIT RD</text>
+          <text x="195" y="220" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 195 220)">Soi 33</text>
+          <text x="330" y="335" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 330 335)">Soi 36</text>
+          <text x="535" y="335" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 535 335)">Soi 40</text>
+          <text x="625" y="220" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 625 220)">Ekkamai Rd</text>
+          ${svgBtsBadge(205, 265, 'BTS Phrom Phong')} ${svgBtsBadge(440, 265, 'BTS Thong Lo')} ${svgBtsBadge(635, 265, 'BTS Ekkamai')}
+          ${svgTreeCluster(105, 340)} ${svgTreeCluster(725, 165)} ${svgTreeCluster(445, 145)}`;
+      } else if (day.id === 'day2') {
+        streets = `
+          ${svgRetroBlock(70, 95, 60, 40)} ${svgRetroBlock(510, 320, 62, 42)}
+          ${svgStreet('M 215 260 L 215 440 M 645 75 L 645 440', 18, '#B7CEB2')}
+          ${svgStreet('M 20 260 L 780 260', 32, '#8FB596')}
+          <text x="315" y="265" font-size="12" font-weight="800" fill="#1F3E42" letter-spacing="1.8" text-anchor="middle">RAMA I RD  →  SUKHUMVIT RD</text>
+          <text x="205" y="330" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 205 330)">Banthat Thong Rd</text>
+          <text x="635" y="215" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 635 215)">Soi 39 / 26</text>
+          ${svgBtsBadge(200, 260, 'National Stadium')} ${svgBtsBadge(425, 260, 'BTS Siam')} ${svgBtsBadge(645, 260, 'Phrom Phong')}
+          ${svgTreeCluster(95, 365)} ${svgTreeCluster(735, 210)}`;
+      } else if (day.id === 'day3') {
+        streets = `
+          ${svgRetroBlock(80, 325, 80, 45)} ${svgRetroBlock(680, 325, 70, 44)}
+          ${svgStreet('M 185 70 L 185 270 M 445 85 L 445 270 M 655 85 L 655 270 M 430 270 L 430 445', 18, '#B7CEB2')}
+          ${svgStreet('M 185 270 L 775 270', 32, '#8FB596')}
+          <text x="175" y="215" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 175 215)">Phahonyothin / Ari</text>
+          <text x="530" y="275" font-size="12" font-weight="800" fill="#1F3E42" letter-spacing="1.8" text-anchor="middle">SUKHUMVIT RD (THONG LO – EKKAMAI)</text>
+          <text x="420" y="340" font-size="10" font-weight="700" fill="#1F3E42" transform="rotate(-90 420 340)">Soi 38</text>
+          ${svgBtsBadge(185, 240, 'BTS Ari')} ${svgBtsBadge(430, 270, 'BTS Thong Lo')} ${svgBtsBadge(655, 270, 'BTS Ekkamai')}
+          ${svgTreeCluster(310, 155)} ${svgTreeCluster(275, 365)}`;
+      } else if (day.id === 'day4') {
+        streets = `
+          <path d="M115,0 C135,120 95,220 120,320 C140,400 150,450 125,500" fill="none" stroke="#8FB2BE" stroke-width="46" stroke-linecap="round"/>
+          ${svgStreet('M 190 375 L 545 270 L 770 270', 26, '#8FB596')}
+          ${svgStreet('M 365 95 L 440 270', 18, '#B7CEB2')}
+          <text x="355" y="335" font-size="11" font-weight="800" fill="#1F3E42" transform="rotate(-17 355 335)">CHAN RD → RAMA IV RD</text>
+          ${svgBtsBadge(220, 305, 'BTS Saphan Taksin')} ${svgBtsBadge(545, 315, 'MRT Lumphini', 'mrt')}
+          ${svgTreeCluster(665, 165)} ${svgTreeCluster(685, 375)}`;
+      } else {
+        streets = `
+          ${svgRetroBlock(110, 130, 75, 45)} ${svgRetroBlock(140, 330, 80, 44)}
+          ${svgStreet('M 430 95 L 430 270 M 620 270 L 620 435', 18, '#B7CEB2')}
+          ${svgStreet('M 30 270 L 770 270', 32, '#8FB596')}
+          <text x="350" y="275" font-size="12" font-weight="800" fill="#1F3E42" letter-spacing="1.8" text-anchor="middle">SUKHUMVIT RD → BKK AIRPORT</text>
+          ${svgBtsBadge(430, 270, 'BTS Asok / Phrom Phong')} ${svgBtsBadge(620, 270, 'BTS Thong Lo')}
+          ${svgTreeCluster(250, 175)} ${svgTreeCluster(290, 360)}`;
+      }
+
+      const segs = stops.slice(0, -1).map((s, i) => {
+        const next = stops[i + 1];
+        const doneSeg = Boolean(s.done && next.done);
+        const mx = (s.x + next.x) / 2;
+        const my = (s.y + next.y) / 2;
+        const tw = s.transit ? Math.max(52, s.transit.length * 9 + 14) : 0;
+        return `
+          <line class="route-seg ${doneSeg ? 'is-done' : 'is-pending'}" data-seg-idx="${i}"
+            x1="${s.x}" y1="${s.y}" x2="${next.x}" y2="${next.y}"
+            stroke="${doneSeg ? '#2B6B4F' : '#2C2A29'}" stroke-width="${doneSeg ? 4.2 : 3}"
+            stroke-dasharray="${doneSeg ? 'none' : '8 6'}" stroke-linecap="round" opacity="${doneSeg ? 0.92 : 0.65}"/>
+          ${s.transit ? `
+            <g transform="translate(${mx}, ${my})">
+              <rect x="${-tw / 2}" y="-10.5" width="${tw}" height="21" rx="10.5" fill="#FCF9F2" stroke="${INK}" stroke-width="1.4"/>
+              <text x="0" y="3.8" font-size="10.5" font-weight="800" fill="${INK}" text-anchor="middle">${esc(s.transit)}</text>
+            </g>` : ''}`;
+      }).join('');
+
+      const twilightOp = cur.period === 'night' ? '0.26' : (cur.period === 'evening' ? '0.15' : '0');
+
+      return `
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#2C2A29" flood-opacity="0.2"/>
+            </filter>
+            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F4C95D" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#F4C95D" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="retroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- Warm Terracotta-Blush Grid Paper (#F3CFC3) -->
+          <rect width="800" height="500" fill="#F3CFC3"/>
+          <rect width="800" height="500" fill="url(#retroGrid)"/>
+
+          <g id="mapCamera">
+            ${streets}
+            <rect id="mapTwilightOverlay" x="0" y="0" width="800" height="500" fill="#1F2E42" opacity="${twilightOp}"/>
+            ${segs}
+            ${stops.map(s => renderLandmarkNode(s, s.x, s.y, s.id === cur.id, mapFocusZoom && s.id !== cur.id, 1.0, 'data-daily-landmark')).join('')}
+
+            <!-- Animated Kuchipatchi Mascot -->
+            <g id="kuchiWalker" class="kuchi-walker" style="transform: translate(${Math.min(745, cur.x + 48)}px, ${Math.max(60, cur.y - 24)}px)">
+              <g id="kuchiHopWrap" class="kuchi-hop-wrap">
+                <g id="kuchiDirWrap" class="kuchi-dir-wrap">
+                  <g class="kuchi-bob" transform="scale(0.95)">${kuchiMiniSvg(true)}</g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Dark-Teal Oval Map Title Badge -->
+          <g transform="translate(560, 22)" filter="url(#softShadow)">
+            <rect x="0" y="0" width="220" height="32" rx="16" fill="#2F5D62" stroke="#FFFDF8" stroke-width="2"/>
+            <text x="110" y="20" font-size="12" font-weight="800" fill="#FFFDF8" text-anchor="middle">${esc(day.mapBadge)}</text>
+          </g>
+
+          <!-- Vintage Compass Rose -->
+          <g transform="translate(46, 454)">
+            <circle cx="0" cy="0" r="22" fill="#FCF9F2" stroke="${INK}" stroke-width="1.6"/>
+            <polygon points="0,-14 4,0 0,3 -4,0" fill="#E8745B"/>
+            <polygon points="0,14 4,0 0,-3 -4,0" fill="#2F5D62"/>
+            <text x="0" y="-14" font-size="8.5" font-weight="900" fill="#E8745B" text-anchor="middle">N</text>
+          </g>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       8. 60FPS DAILY MAP CAMERA, MASCOT & STAMP UPDATES
+       ========================================================================= */
+    function applyCamera(tx, ty) {
+      const cam = document.getElementById('mapCamera');
+      if (!cam) return;
+      if (!mapFocusZoom) {
+        cam.style.transform = 'translate(0px, 0px) scale(1)';
+        return;
+      }
+      const z = 1.34;
+      let dx = 400 - tx * z;
+      let dy = 250 - ty * z;
+      dx = Math.max(800 - 800 * z, Math.min(0, dx));
+      dy = Math.max(500 - 500 * z, Math.min(0, dy));
+      cam.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${z})`;
+    }
+
+    function updateKuchiProp(propType) {
+      const wrap = document.getElementById('kuchiPropWrap');
+      if (!wrap) return;
+      const headProps = ['spa', 'kart', 'art'];
+      const defHat = document.getElementById('kuchiDefaultHat');
+      if (defHat) defHat.classList.toggle('hidden', headProps.includes(propType));
+      wrap.querySelectorAll('.kprop').forEach(el => {
+        el.classList.toggle('hidden', el.dataset.kprop !== propType);
+      });
+    }
+
+    function moveKuchi(kx, ky) {
+      const walker = document.getElementById('kuchiWalker');
+      if (!walker) return;
+      const dirWrap = document.getElementById('kuchiDirWrap');
+      const hopWrap = document.getElementById('kuchiHopWrap');
+      if (dirWrap && lastKuchiX !== null && Math.abs(kx - lastKuchiX) > 4) {
+        dirWrap.style.transform = `scaleX(${kx < lastKuchiX ? -1 : 1})`;
+      }
+      walker.style.transform = `translate(${kx}px, ${ky}px)`;
+      if (hopWrap && lastKuchiX !== null && Math.abs(kx - lastKuchiX) > 2) {
+        hopWrap.classList.remove('is-hopping');
+        void hopWrap.offsetWidth;
+        hopWrap.classList.add('is-hopping');
+      }
+      lastKuchiX = kx;
+    }
+
+    function syncDailyMapInPlace() {
+      if (mainTab !== 'overview' || viewMode !== 'daily') return;
+      const day = appState.days[activeDayId];
+      const cur = day.stops.find(s => s.id === activeStopId) || day.stops[0];
+
+      const statusEl = document.getElementById('dailyStatusLabel');
+      if (statusEl) statusEl.textContent = `${cur.time} · ${cur.title}`;
+
+      document.querySelectorAll('#dailySvgHost [data-daily-landmark]').forEach(g => {
+        const sid = g.dataset.dailyLandmark;
+        const st = day.stops.find(x => x.id === sid);
+        const isAct = sid === cur.id;
+        g.classList.toggle('is-active', isAct);
+        g.classList.toggle('is-dimmed', mapFocusZoom && !isAct);
+        if (st) g.classList.toggle('is-done', Boolean(st.done));
+        const bg = g.querySelector('.lm-banner-bg');
+        const txt = g.querySelector('.lm-banner-txt');
+        if (bg) bg.setAttribute('fill', isAct ? '#2F5D62' : '#FCF9F2');
+        if (txt) txt.setAttribute('fill', isAct ? '#FFFDF8' : INK);
+      });
+
+      document.querySelectorAll('#dailySvgHost .route-seg').forEach(line => {
+        const i = Number(line.dataset.segIdx);
+        const doneSeg = Boolean(day.stops[i]?.done && day.stops[i + 1]?.done);
+        line.classList.toggle('is-done', doneSeg);
+        line.classList.toggle('is-pending', !doneSeg);
+        line.setAttribute('stroke', doneSeg ? '#2B6B4F' : '#2C2A29');
+        line.setAttribute('stroke-width', doneSeg ? '4.2' : '3');
+        line.setAttribute('stroke-dasharray', doneSeg ? 'none' : '8 6');
+        line.setAttribute('opacity', doneSeg ? '0.92' : '0.65');
+      });
+
+      const tw = document.getElementById('mapTwilightOverlay');
+      if (tw) tw.setAttribute('opacity', cur.period === 'night' ? '0.26' : (cur.period === 'evening' ? '0.15' : '0'));
+
+      moveKuchi(Math.min(745, cur.x + 48), Math.max(55, cur.y - 24));
+      updateKuchiProp(cur.prop || 'coffee');
+      applyCamera(cur.x, cur.y);
+    }
+
+    function syncMapControls() {
+      const card = document.getElementById('mapCard');
+      if (!card) return;
+      card.classList.toggle('size-expanded', mapSize === 'expanded');
+      card.classList.toggle('size-collapsed', mapSize === 'collapsed');
+      const sBtn = document.getElementById('sizeToggleBtn');
+      if (sBtn) sBtn.textContent = mapSize === 'expanded' ? '⤡ 標準' : '⤢ 放大地圖';
+      const fBtn = document.getElementById('focusZoomBtn');
+      if (fBtn) {
+        fBtn.textContent = mapFocusZoom ? '🗺️ 全景' : '🔍 聚焦';
+        fBtn.classList.toggle('is-on', mapFocusZoom);
+      }
+    }
+
+    /* =========================================================================
+       9. VIEW RENDERERS: OVERVIEW HUB, DAILY VIEW (D1-D5), AND GAME TAB
+       ========================================================================= */
+    function renderTopNav() {
+      document.getElementById('mainTabOverview').classList.toggle('active', mainTab === 'overview');
+      document.getElementById('mainTabGame').classList.toggle('active', mainTab === 'game');
+
+      const subbar = document.getElementById('dailySubbar');
+      if (mainTab === 'overview' && viewMode === 'daily') {
+        subbar.classList.remove('hidden');
+        document.getElementById('dayPillsGroup').innerHTML = Object.values(appState.days).map(d => `
+          <button type="button" class="day-pill-btn tnum ${activeDayId === d.id ? 'active' : ''}" data-select-day="${d.id}">${d.shortTab}</button>
+        `).join('');
+      } else {
+        subbar.classList.add('hidden');
+      }
+    }
+
+    /* --- 9A. OVERVIEW HUB (MAP FIRST -> QUICK DAY STRIP -> POINT-FORM LIST) --- */
+    function renderOverviewHub() {
+      const root = document.getElementById('appRoot');
+      root.innerHTML = `
+        <div class="overview-grid">
+          <!-- 1. MAP FIRST (Vintage Poster Map + Quick Day Strip) -->
+          <div class="overview-map-col">
+            <div id="mapCard" class="map-card">
+              <div class="map-toolbar">
+                <div class="map-heading">BANGKOK XMAS 2026 · 全區手繪海報</div>
+                <div class="map-controls">
+                  <button id="sizeToggleBtn" type="button" class="ctrl-pill">⤢ 放大地圖</button>
+                  <button id="collapseToggleBtn" type="button" class="ctrl-pill">收起</button>
+                </div>
+              </div>
+              <div class="map-viewport">
+                <div class="svg-host">${buildOverviewPosterSvg()}</div>
+              </div>
+              <div class="map-footer">
+                <div class="status-spot">
+                  <span class="status-dot"></span>
+                  <span>撳地圖地標或下方日子，即睇每日詳細路線</span>
+                </div>
+                <button id="expandCollapsedBtn" type="button" class="expand-collapsed-btn">展開地圖</button>
+              </div>
+            </div>
+
+            <!-- Quick Day Entry Strip -->
+            <div class="quick-day-strip">
+              ${Object.values(appState.days).map(d => {
+                const doneCnt = d.stops.filter(s => s.done).length;
+                return `
+                  <button type="button" class="quick-day-card" data-select-day="${d.id}">
+                    <div class="qdc-top tnum">
+                      <span>${d.shortTab}</span>
+                      <span>${doneCnt}/${d.stops.length}</span>
+                    </div>
+                    <div class="qdc-name">${esc(d.title.split('·')[0].trim())}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 2. CONCISE CATEGORIZED POINT-FORM DIRECTORY SECOND -->
+          <div>
+            <div class="dir-section-head">
+              <div>
+                <div class="section-kicker">FOLDOUT DIRECTORY · 分類總覽</div>
+                <h2 class="section-title">五日重點清單（點擊即跳入當日）</h2>
+              </div>
+            </div>
+
+            <div class="directory-grid">
+              ${DIRECTORY_CATS.map(cat => `
+                <div class="dir-cat-card">
+                  <div class="dir-cat-head ${cat.cls}">
+                    <div class="dir-cat-title"><span>${cat.icon}</span><span>${cat.title}</span></div>
+                    <span class="dir-cat-count tnum">${cat.items.length}</span>
+                  </div>
+                  <div>
+                    ${cat.items.map(sid => {
+                      const found = findStopById(sid);
+                      if (!found) return '';
+                      const s = found.stop;
+                      const dLabel = found.dayId.replace('day', 'D');
+                      return `
+                        <button type="button" class="dir-item" data-overview-stop="${s.id}">
+                          <span class="dir-num ${cat.cls} tnum">${s.done ? '✓' : s.num}</span>
+                          <div class="dir-body">
+                            <div class="dir-name">${esc(s.title)}</div>
+                            <div class="dir-note">${esc(s.tip)}</div>
+                          </div>
+                          <span class="dir-day-pill tnum">${dLabel} →</span>
+                        </button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+      syncMapControls();
+    }
+
+    /* --- 9B. DAILY VIEW (D1-D5 STREET MAP + INTERACTIVE STOP CARDS) --- */
+    function renderDailyView() {
+      const day = appState.days[activeDayId];
+      if (!day.stops.some(s => s.id === activeStopId)) activeStopId = day.stops[0].id;
+      const doneCnt = day.stops.filter(s => s.done).length;
+      lastKuchiX = null;
+
+      document.getElementById('appRoot').innerHTML = `
+        <div class="daily-split">
+          <aside class="daily-map-col">
+            <div id="mapCard" class="map-card">
+              <div class="map-toolbar">
+                <div class="map-heading">${esc(day.mapBadge)}</div>
+                <div class="map-controls">
+                  <button id="focusZoomBtn" type="button" class="ctrl-pill is-on">🗺️ 全景</button>
+                  <button id="sizeToggleBtn" type="button" class="ctrl-pill">⤢ 放大地圖</button>
+                  <button id="collapseToggleBtn" type="button" class="ctrl-pill">收起</button>
+                </div>
+              </div>
+              <div class="map-viewport is-daily">
+                <div id="dailySvgHost" class="svg-host">${buildDailyRetroSvg(day)}</div>
+              </div>
+              <div class="map-footer">
+                <div class="status-spot">
+                  <span class="status-dot"></span>
+                  <span id="dailyStatusLabel"></span>
+                </div>
+                <button id="expandCollapsedBtn" type="button" class="expand-collapsed-btn">展開地圖</button>
+              </div>
+            </div>
+          </aside>
+
+          <section>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <div class="section-kicker tnum">${esc(day.code)}</div>
+                <h2 class="section-title">${esc(day.title)}</h2>
+              </div>
+              <span class="tnum" style="font-size:12.5px; font-weight:800; color:var(--teal-dark);">${doneCnt}/${day.stops.length} 完成</span>
+            </div>
+
+            <div class="timeline-list">
+              ${day.stops.map(s => {
+                const isAct = activeStopId === s.id;
+                const isMemoOpen = openMemoId === s.id;
+                const tagCls = s.confirmed ? 'confirmed' : (s.tag.includes('Grab') ? 'grab' : (s.tag.includes('BAB') ? 'art' : ''));
+                return `
+                  <article class="stop-card ${s.confirmed ? 'is-confirmed' : ''} ${isAct ? 'is-active' : ''} ${s.done ? 'is-done' : ''}" data-card-id="${s.id}">
+                    <div class="stop-top" data-focus-daily-stop="${s.id}">
+                      <div class="stop-num-badge tnum">${s.done ? '✓' : s.num}</div>
+                      <div class="stop-main">
+                        <div class="stop-meta">
+                          <span class="time-pill tnum">${esc(s.time)}</span>
+                          <span class="tag-pill ${tagCls}">${esc(s.tag)}</span>
+                        </div>
+                        <h3 class="stop-title">${esc(s.title)}</h3>
+                        <p class="stop-tip">${esc(s.tip)}</p>
+                      </div>
+                    </div>
+
+                    <div class="stop-controls-bar">
+                      <button type="button" class="done-stamp-btn ${s.done ? 'is-done' : ''}" data-toggle-done="${s.id}">
+                        ${s.done ? '✓ 已完成（已蓋郵戳）' : '✓ 已完成'}
+                      </button>
+                      <div class="stop-btn-group">
+                        <button type="button" class="small-btn" data-toggle-memo="${s.id}">📝 個人備忘${s.memo ? ' •' : ''}</button>
+                        <button type="button" class="small-btn locate" data-focus-daily-stop="${s.id}">📍 定位</button>
+                      </div>
+                    </div>
+
+                    <div class="memo-drawer ${isMemoOpen ? '' : 'hidden'}">
+                      <textarea class="memo-textarea" data-memo-stop="${s.id}" placeholder="寫低個人備忘（想買邊隻豆、訂位編號...）">${esc(s.memo)}</textarea>
+                    </div>
+                  </article>`;
+              }).join('')}
+            </div>
+          </section>
+        </div>`;
+
+      syncMapControls();
+      syncDailyMapInPlace();
+    }
+
+    /* --- 9C. DEDICATED "👋 掌嘴遊戲" TAB VIEW --- */
+    function renderGameTabView() {
+      document.getElementById('appRoot').innerHTML = `
+        <div class="game-shell">
+          <div class="game-hud">
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <span id="gameScore" class="score-num tnum">${game.score}</span>
+              <span style="font-size:12px; font-weight:800; color:var(--muted);" class="tnum">累計 <strong id="gameTotal" style="color:var(--teal-dark);">${appState.gameTotal}</strong> 下</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="gameMuteBtn" type="button" class="ctrl-pill">${appState.gameMuted ? '🔇' : '🔊'}</button>
+              <button id="gameResetBtn" type="button" class="ctrl-pill">重設本局</button>
+            </div>
+          </div>
+
+          <div id="gameStage" class="game-stage">
+            <div id="feverBanner" class="fever-banner hidden">🔥 SUKHUMVIT 塞車暴走 FEVER! ×2</div>
+
+            <svg class="fever-lines-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#C63B43" stroke-width="5" stroke-linecap="round">
+                <line x1="200" y1="0" x2="200" y2="95" /><line x1="200" y1="305" x2="200" y2="400" />
+                <line x1="0" y1="200" x2="95" y2="200" /><line x1="305" y1="200" x2="400" y2="200" />
+                <line x1="55" y1="55" x2="128" y2="128" /><line x1="272" y1="272" x2="345" y2="345" />
+                <line x1="345" y1="55" x2="272" y2="128" /><line x1="128" y1="272" x2="55" y2="345" />
+              </g>
+            </svg>
+
+            <div class="speech-wrap">
+              <div id="gameBubble" class="speech-bubble">
+                <span id="gameSpeech">過嚟呀！拍兩下當熱身，陣間仲要去 A KEEN 飲手沖！</span>
+              </div>
+            </div>
+
+            <div id="gameTapArea" class="kuchi-stage-box" role="button" tabindex="0" aria-label="拍打 Kuchipatchi">
+              <svg viewBox="0 0 340 335" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <ellipse id="groundShadow" cx="170" cy="312" rx="90" ry="13" fill="#1E497C" fill-opacity="0.16" />
+                <g id="gameKuchiRig">
+                  <g id="gameMotionWrap" class="idle-breath">
+                    <g id="gameTrembleWrap">
+                      <!-- Feet -->
+                      <g id="footL">
+                        <path d="M 100 260 C 95 288, 106 308, 128 308 C 150 308, 158 290, 154 260 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="10.5" stroke-linejoin="round" />
+                      </g>
+                      <g id="footR">
+                        <path d="M 186 260 C 182 290, 190 308, 212 308 C 234 308, 245 288, 240 260 Z"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="10.5" stroke-linejoin="round" />
+                      </g>
+                      <!-- Normal Arms -->
+                      <g id="normalArms">
+                        <path d="M 74 174 C 34 182, 32 222, 66 228 C 80 230, 83 210, 79 194"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 266 174 C 306 182, 308 222, 274 228 C 260 230, 257 210, 261 194"
+                          fill="#97BC2E" stroke="#1E497C" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </g>
+                      <!-- Body -->
+                      <path d="M 170 60 C 234 60, 266 100, 266 154 C 266 186, 278 218, 264 248 C 248 274, 212 278, 170 278 C 128 278, 92 274, 76 248 C 62 218, 74 186, 74 154 C 74 100, 106 60, 170 60 Z"
+                        fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" />
+                      <!-- Cheeks -->
+                      <circle cx="101" cy="174" r="23" fill="#EFE035" />
+                      <circle cx="239" cy="174" r="23" fill="#EFE035" />
+                      <g id="gameCheekFlush" opacity="0" stroke="#C7545B" stroke-width="3.4" stroke-linecap="round">
+                        <line x1="88" y1="179" x2="94" y2="169" /><line x1="97" y1="179" x2="103" y2="169" /><line x1="106" y1="179" x2="112" y2="169" />
+                        <line x1="226" y1="179" x2="232" y2="169" /><line x1="235" y1="179" x2="241" y2="169" /><line x1="244" y1="179" x2="250" y2="169" />
+                      </g>
+
+                      <!-- 5 UNLOCKABLE COSTUMES -->
+                      <g id="gameHatGroup">
+                        <g id="costumeSanta" transform="translate(170, 52) rotate(-7)">
+                          <path d="M -46 13 C -30 -32, 24 -44, 58 -10 L 67 9 C 30 2, -11 5, -46 13 Z" fill="#E8745B" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                          <rect x="-52" y="3" width="104" height="21" rx="10.5" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                          <circle cx="71" cy="2" r="14" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" />
+                        </g>
+                        <g id="costumeHair" class="hidden" transform="translate(170, 56)">
+                          <path d="M -68 24 C -68 -16, -24 -30, 8 -24 C 34 -32, 70 -12, 68 24 C 46 10, 22 6, 0 12 C -24 6, -48 10, -68 24 Z" fill="#4A3528" stroke="#1E497C" stroke-width="7.5" stroke-linejoin="round" />
+                          <path d="M -26 -8 Q 0 -18 28 -6" fill="none" stroke="#8C6A54" stroke-width="4" stroke-linecap="round" />
+                        </g>
+                        <g id="costumeSpa" class="hidden" transform="translate(170, 54)">
+                          <path d="M -56 16 C -54 -14, 54 -14, 56 16 Z" fill="#FFFDF9" stroke="#1E497C" stroke-width="7.5" stroke-linejoin="round" />
+                          <circle cx="-54" cy="14" r="16" fill="#F4EFE4" stroke="#1E497C" stroke-width="6.5" />
+                          <circle cx="54" cy="14" r="16" fill="#F4EFE4" stroke="#1E497C" stroke-width="6.5" />
+                        </g>
+                        <g id="costumeKart" class="hidden" transform="translate(170, 62)">
+                          <path d="M -78 24 C -78 -30, 78 -30, 78 24 L 68 32 L -68 32 Z" fill="#E8745B" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                          <rect x="-56" y="6" width="112" height="24" rx="10" fill="#2A3E4C" stroke="#1E497C" stroke-width="5.5" />
+                        </g>
+                        <g id="costumeArt" class="hidden" transform="translate(170, 52) rotate(-8)">
+                          <ellipse cx="0" cy="4" rx="58" ry="22" fill="#4B5B8C" stroke="#1E497C" stroke-width="7.5" />
+                          <path d="M 0 -18 L 6 -28" stroke="#1E497C" stroke-width="7.5" stroke-linecap="round" />
+                        </g>
+                      </g>
+
+                      <!-- Eyes -->
+                      <g id="eyesNormal"><circle cx="120" cy="120" r="12" fill="#1E497C" /><circle cx="220" cy="120" r="12" fill="#1E497C" /></g>
+                      <g id="eyesWince" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="104,109 130,120 104,131" /><polyline points="236,109 210,120 236,131" />
+                      </g>
+                      <g id="eyesSurprised" class="hidden">
+                        <circle cx="120" cy="120" r="16" fill="#FFFDF9" stroke="#1E497C" stroke-width="6.5" /><circle cx="121" cy="120" r="5" fill="#1E497C" />
+                        <circle cx="220" cy="120" r="16" fill="#FFFDF9" stroke="#1E497C" stroke-width="6.5" /><circle cx="219" cy="120" r="5" fill="#1E497C" />
+                      </g>
+                      <g id="eyesHappy" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 126 Q 120 106 136 126" /><path d="M 204 126 Q 220 106 236 126" />
+                      </g>
+                      <g id="eyesBliss" class="hidden" fill="none" stroke="#1E497C" stroke-width="8.5" stroke-linecap="round">
+                        <path d="M 104 114 Q 120 132 136 114" /><path d="M 204 114 Q 220 132 236 114" />
+                      </g>
+
+                      <!-- Lips -->
+                      <g id="gameLipsGroup">
+                        <rect id="lipUpper" x="118" y="136" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="9.5" />
+                        <rect id="lipLower" x="118" y="167" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="9.5" />
+                      </g>
+
+                      <!-- Guard Arms Overlay -->
+                      <g id="guardArms" class="hidden">
+                        <path d="M 78 200 C 98 152, 146 144, 178 162 C 194 170, 184 200, 152 202 C 118 204, 92 212, 78 200 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="10" stroke-linejoin="round" />
+                        <path d="M 262 200 C 242 152, 194 144, 162 162 C 146 170, 156 200, 188 202 C 222 204, 248 212, 262 200 Z" fill="#97BC2E" stroke="#1E497C" stroke-width="10" stroke-linejoin="round" />
+                      </g>
+
+                      <!-- Multi-Zone Touch Hitboxes -->
+                      <rect data-zone="hat" x="75" y="8" width="190" height="80" fill="transparent" />
+                      <rect data-zone="face" x="64" y="88" width="212" height="120" fill="transparent" />
+                      <rect data-zone="belly" x="64" y="208" width="212" height="118" fill="transparent" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div id="gameFxLayer" class="fx-layer"></div>
+          </div>
+
+          <div class="prop-grid">
+            <button type="button" class="prop-btn" data-prop="chayen">🧋 泰奶消腫</button>
+            <button type="button" class="prop-btn" data-prop="massage">💆 泰式揼骨</button>
+            <button type="button" class="prop-btn" data-prop="mango">🥭 芒果糯米飯</button>
+            <button type="button" class="prop-btn" data-prop="coffee">☕ 手沖回魂</button>
+          </div>
+
+          <div class="costume-bar">
+            <span style="font-size:11.5px; font-weight:800; color:var(--muted);">行程解鎖造型</span>
+            <div id="costumePills" class="costume-pills"></div>
+          </div>
+        </div>`;
+
+      document.getElementById('gameTapArea').addEventListener('pointerdown', onGameTap);
+      renderCostumes();
+      updateSwell(false);
+      scheduleSnack();
+    }
+
+    function renderApp() {
+      renderTopNav();
+      clearTimeout(game.snackTimer);
+      if (mainTab === 'game') {
+        renderGameTabView();
+      } else if (viewMode === 'daily') {
+        renderDailyView();
+      } else {
+        renderOverviewHub();
+      }
+    }
+
+    /* =========================================================================
+       10. "👋 掌嘴遊戲" KUCHIPATCHI ENGINE
+       ========================================================================= */
+    const COSTUMES = [
+      { id: 'santa', icon: '🎅', name: '聖誕帽', svgId: 'costumeSanta', check: () => true, hint: '' },
+      { id: 'hair', icon: '💇', name: 'BELL 吹頭', svgId: 'costumeHair', check: () => findStopById('d2-2')?.stop.done, hint: '完成 D2 BELL 整頭解鎖' },
+      { id: 'spa', icon: '🧖', name: 'Spa 毛巾', svgId: 'costumeSpa', check: () => findStopById('d1-3')?.stop.done, hint: '完成 D1 Makkha Spa 解鎖' },
+      { id: 'kart', icon: '🏎️', name: '賽車頭盔', svgId: 'costumeKart', check: () => findStopById('d2-5')?.stop.done, hint: '完成 D2 E-Gokart 解鎖' },
+      { id: 'art', icon: '🎨', name: '畫家帽', svgId: 'costumeArt', check: () => findStopById('d2-4')?.stop.done || findStopById('d4-2')?.stop.done, hint: '完成 BACC 或 One Bangkok 解鎖' }
+    ];
+
+    const QUOTES = {
+      warmup: ['係咁咋？Makkha 揼骨都大力過你呀！', '打我呀？陣間唔分 Here Hai 蟹肉炒飯同 MTCH 畀你！', '輕手到咁，當幫我敷面膜呀？'],
+      panic: ['喂喂喂！腫緊啦！NEUA.NEUR 塊炭烤牛扒點咬呀！', 'Khao-Sō-i 啲泰北金麵辣到飛起，辣親個嘴死梗！', '停手呀！Gallery Drip 啲手沖漏晒出嚟喇！', '20:00 IODE 啲紅酒會由嘴角漏出嚟㗎！', 'Mr. Joe 燒腩仔咁脆，個嘴腫晒點咬呀！', 'After You 芒果刨冰溶緊啦！唔好再打！'],
+      extreme: ['唔…變咗孖膶腸點去 Mikkeller 飲手工啤…', '救命呀…Makkha 師傅都救唔返呢對香腸嘴…', '再打我連 Holey 酸種都拎唔返香港㗎喇！'],
+      milestone: {
+        10: '10 下啦！塊面開始發熱，快啲請我飲杯 Nana Ari 手沖！',
+        25: '25 下？！你當我係 E-Gokart 賽車軚盤咁拍呀？！',
+        50: '50 下！！變咗孖膶腸點去 IODE 食聖誕大餐呀！！',
+        100: '100 下達成！！你贏晒啦！快啲買杯泰奶救命！！'
+      },
+      fever: ['救命呀！！SUKHUMVIT 塞車暴走！！個嘴震緊音呀！！', '停手呀！！再打連泰奶飲管都含唔到呀！！'],
+      hat: ['喂！整亂我喺 BELL 整好個靚頭呀！', '頂帽飛甩啦！唔准拍頭呀！'],
+      belly: ['哈哈咪吱呀！啱啱食完 Mr. Joe 燒腩仔好飽呀！', '唔好篤肚腩！對腳仔忍唔住踢呀！'],
+      guard: ['封嘴！要留返個嘴今晚食 IODE 呀！', '唔畀打！陣間仲要食 Khao-Sō-i 金麵！'],
+      recover: ['呼…自動回血成功！趕得切食 Khao-Sō-i 金麵！', '個嘴消返腫啦，即刻去 Nana Ari 飲手沖壓驚！'],
+      chayen: ['冰凍泰奶救返條命！少甜少冰即刻消腫！'],
+      massage: ['師傅呢下正呀！啱啱好去 Makkha 鬆一鬆！'],
+      mango: ['椰漿加甜芒果無敵！食完再去 One Bangkok 睇展！'],
+      coffee: ['一口 A KEEN 手沖即刻醒神回魂！繼續再戰！']
+    };
+
+    const SNACKS = [
+      { label: '🦀 蟹炒飯', line: '喂！搶走我盒 Here Hai 蟹肉炒飯？！' },
+      { label: '🥓 燒腩仔', line: '還返件 Mr. Joe 燒腩仔畀我呀！！' },
+      { label: '🥭 芒果', line: '還返個芒果糯米飯畀我呀！！' },
+      { label: '🍜 金麵', line: '喂！碗 Khao-Sō-i 金麵我仲未飲湯呀！！' }
+    ];
+
+    const game = {
+      score: 0, combo: 0, swell: 0, tilt: 1, lastSlap: 0, lastQuote: '',
+      slapsSinceGuard: 0, nextGuardAt: 17, guarding: false, guardHits: 0,
+      taps: [], fever: false, feverCooldown: 0,
+      guardTimer: null, feverTimer: null, snackTimer: null, deflateLoop: null, audioCtx: null
+    };
+
+    function pickQ(arr) {
+      let q = arr[Math.floor(Math.random() * arr.length)];
+      if (q === game.lastQuote && arr.length > 1) q = arr[(arr.indexOf(q) + 1) % arr.length];
+      game.lastQuote = q;
+      return q;
+    }
+
+    function playTone(f1, f2, dur = 0.12, type = 'triangle') {
+      if (appState.gameMuted) return;
+      try {
+        if (!game.audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) game.audioCtx = new AC(); }
+        if (!game.audioCtx) return;
+        if (game.audioCtx.state === 'suspended') game.audioCtx.resume().catch(() => {});
+        const now = game.audioCtx.currentTime;
+        const o = game.audioCtx.createOscillator(), g = game.audioCtx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f1, now); o.frequency.exponentialRampToValueAtTime(f2, now + dur);
+        g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(game.audioCtx.destination); o.start(now); o.stop(now + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function setEyes(id) {
+      ['eyesNormal', 'eyesWince', 'eyesSurprised', 'eyesHappy', 'eyesBliss'].forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.classList.toggle('hidden', k !== id);
+      });
+    }
+
+    function setSpeech(txt, rage = false) {
+      const b = document.getElementById('gameBubble');
+      const sp = document.getElementById('gameSpeech');
+      if (!b || !sp) return;
+      sp.textContent = txt;
+      b.classList.toggle('is-rage', rage);
+      b.classList.remove('bubble-pop', 'bubble-shake'); void b.offsetWidth;
+      b.classList.add(rage ? 'bubble-shake' : 'bubble-pop');
+    }
+
+    function syncGameHud() {
+      const sc = document.getElementById('gameScore');
+      const tot = document.getElementById('gameTotal');
+      const mb = document.getElementById('gameMuteBtn');
+      if (sc) sc.textContent = game.score;
+      if (tot) tot.textContent = appState.gameTotal;
+      if (mb) mb.textContent = appState.gameMuted ? '🔇' : '🔊';
+    }
+
+    function renderCostumes() {
+      const container = document.getElementById('costumePills');
+      if (!container) return;
+      container.innerHTML = COSTUMES.map(c => {
+        const unlocked = c.check();
+        const eq = appState.costume === c.id && unlocked;
+        return `<button type="button" class="costume-pill ${eq ? 'is-equipped' : ''} ${unlocked ? '' : 'is-locked'}" data-costume="${c.id}" title="${c.name}">${c.icon}</button>`;
+      }).join('');
+      const activeC = COSTUMES.find(c => c.id === appState.costume && c.check()) || COSTUMES[0];
+      appState.costume = activeC.id;
+      COSTUMES.forEach(c => {
+        const el = document.getElementById(c.svgId);
+        if (el) el.classList.toggle('hidden', c.id !== activeC.id);
+      });
+    }
+
+    function updateSwell(hit = false) {
+      const u = document.getElementById('lipUpper'), l = document.getElementById('lipLower');
+      const lips = document.getElementById('gameLipsGroup');
+      if (!u || !l || !lips) return;
+      const s = game.swell;
+      let col = '#97BC2E', sc = 1;
+      if (s >= 75) { col = '#C63B43'; sc = 1.42; }
+      else if (s >= 40) { col = '#D96B6B'; sc = 1.24; }
+      else if (s >= 15) { col = '#CFA17C'; sc = 1.12; }
+      u.setAttribute('fill', col); l.setAttribute('fill', col);
+      document.getElementById('gameCheekFlush')?.setAttribute('opacity', s >= 20 ? String(Math.min(0.95, s / 65)) : '0');
+      document.getElementById('gameTrembleWrap')?.classList.toggle('trembling', s >= 75 || game.fever);
+      if (!game.fever) {
+        if (hit) {
+          lips.style.transform = `scale(${(sc * 1.15).toFixed(2)}, ${(sc * 0.8).toFixed(2)})`;
+          setTimeout(() => { lips.style.transform = `scale(${sc.toFixed(2)}, ${sc.toFixed(2)})`; }, 75);
+        } else {
+          lips.style.transform = `scale(${sc.toFixed(2)}, ${sc.toFixed(2)})`;
+        }
+      }
+    }
+
+    function spawnPop(cx, cy, text, color = '#2F5D62', size = '19px') {
+      const stage = document.getElementById('gameStage');
+      const fx = document.getElementById('gameFxLayer');
+      if (!stage || !fx) return;
+      const r = stage.getBoundingClientRect();
+      const pop = document.createElement('div');
+      pop.className = 'fx-pop';
+      pop.style.left = `${cx ? cx - r.left : r.width / 2}px`;
+      pop.style.top = `${cy ? cy - r.top - 14 : r.height * 0.48}px`;
+      pop.style.color = color; pop.style.fontSize = size; pop.textContent = text;
+      fx.appendChild(pop);
+      setTimeout(() => pop.remove(), 660);
+    }
+
+    function setGuard(on) {
+      game.guarding = on; game.guardHits = 0;
+      document.getElementById('guardArms')?.classList.toggle('hidden', !on);
+      document.getElementById('normalArms')?.classList.toggle('hidden', on);
+      clearTimeout(game.guardTimer);
+      if (on) {
+        setSpeech(pickQ(QUOTES.guard), false);
+        game.guardTimer = setTimeout(() => { setGuard(false); setEyes('eyesNormal'); }, 1500);
+      }
+    }
+
+    function scheduleSnack() {
+      clearTimeout(game.snackTimer);
+      if (mainTab !== 'game') return;
+      game.snackTimer = setTimeout(() => {
+        if (mainTab !== 'game') return;
+        const stage = document.getElementById('gameStage');
+        if (!stage) return;
+        const sn = SNACKS[Math.floor(Math.random() * SNACKS.length)];
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'floating-snack'; btn.textContent = sn.label;
+        btn.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault(); ev.stopPropagation(); btn.remove();
+          game.score += 3; appState.gameTotal += 3; saveAppState(); syncGameHud();
+          playTone(540, 980, 0.14); spawnPop(ev.clientX, ev.clientY, '+3 ✨', '#C48B3B', '22px');
+          setEyes('eyesSurprised'); setSpeech(sn.line, true);
+        });
+        stage.appendChild(btn);
+        setTimeout(() => btn.remove(), 5500);
+        scheduleSnack();
+      }, 9000 + Math.random() * 5000);
+    }
+
+    function startDeflateLoop() {
+      if (game.deflateLoop) return;
+      game.deflateLoop = setInterval(() => {
+        if (game.swell <= 0) { clearInterval(game.deflateLoop); game.deflateLoop = null; return; }
+        if (Date.now() - game.lastSlap >= 2000) {
+          const wasSwollen = game.swell >= 15;
+          game.swell = Math.max(0, game.swell - 26);
+          updateSwell(false);
+          if (game.swell === 0) {
+            setEyes('eyesNormal');
+            if (wasSwollen) setSpeech(pickQ(QUOTES.recover), false);
+            clearInterval(game.deflateLoop); game.deflateLoop = null;
+          }
+        }
+      }, 800);
+    }
+
+    function onGameTap(e) {
+      if (e) e.preventDefault();
+      const zone = e?.target?.dataset?.zone || 'face';
+      document.getElementById('gameStage')?.classList.remove('chill-tint');
+
+      if (zone === 'hat') {
+        playTone(340, 680, 0.14, 'sine');
+        const h = document.getElementById('gameHatGroup');
+        if (h) {
+          h.style.transform = `translate(${Math.random() > 0.5 ? 24 : -24}px, -26px) rotate(${Math.random() > 0.5 ? 34 : -34}deg)`;
+          setTimeout(() => { h.style.transform = 'translate(0,0) rotate(0deg)'; }, 260);
+        }
+        setEyes('eyesSurprised'); setSpeech(pickQ(QUOTES.hat), false);
+        spawnPop(e?.clientX, e?.clientY, '飛甩帽!', '#4B5B8C', '16px');
+        return;
+      }
+
+      if (zone === 'belly') {
+        playTone(440, 600, 0.12);
+        const mw = document.getElementById('gameMotionWrap');
+        if (mw) { mw.classList.remove('idle-breath'); mw.classList.add('anim-tickle'); }
+        document.getElementById('footL')?.classList.add('kick-l');
+        document.getElementById('footR')?.classList.add('kick-r');
+        setEyes('eyesHappy'); setSpeech(pickQ(QUOTES.belly), false);
+        spawnPop(e?.clientX, e?.clientY, '哈哈 😆', '#C48B3B', '17px');
+        setTimeout(() => {
+          if (mw) { mw.classList.remove('anim-tickle'); mw.classList.add('idle-breath'); }
+          document.getElementById('footL')?.classList.remove('kick-l');
+          document.getElementById('footR')?.classList.remove('kick-r');
+        }, 700);
+        return;
+      }
+
+      if (game.guarding) {
+        game.guardHits += 1; playTone(180, 110, 0.1, 'square');
+        const ga = document.getElementById('guardArms');
+        if (ga) { ga.classList.remove('guard-shake'); void ga.offsetWidth; ga.classList.add('guard-shake'); }
+        if (game.guardHits >= 2) { setGuard(false); spawnPop(e?.clientX, e?.clientY, '破防!', '#E8745B', '18px'); }
+        else spawnPop(e?.clientX, e?.clientY, '噹! 擋住', '#4B5B8C', '16px');
+        return;
+      }
+
+      const now = Date.now();
+      game.lastSlap = now;
+      game.taps.push(now);
+      game.taps = game.taps.filter(t => now - t <= 3000);
+      if (!game.fever && now >= game.feverCooldown && game.taps.length >= 14) {
+        game.fever = true;
+        document.getElementById('gameStage')?.classList.add('fever-mode');
+        document.getElementById('feverBanner')?.classList.remove('hidden');
+        setSpeech(pickQ(QUOTES.fever), true);
+        clearTimeout(game.feverTimer);
+        game.feverTimer = setTimeout(() => {
+          game.fever = false; game.feverCooldown = Date.now() + 5500;
+          document.getElementById('gameStage')?.classList.remove('fever-mode');
+          document.getElementById('feverBanner')?.classList.add('hidden');
+          updateSwell(false);
+        }, 4000);
+      }
+
+      const pts = game.fever ? 2 : 1;
+      game.score += pts; appState.gameTotal += pts; game.combo += 1; game.slapsSinceGuard += 1;
+      game.swell = Math.min(100, game.swell + 6.5); game.tilt *= -1;
+      saveAppState(); syncGameHud();
+      playTone(game.fever ? 380 : 250 + Math.min(game.combo * 12, 220), 480, 0.1);
+      spawnPop(e?.clientX, e?.clientY, game.fever ? '+2 🔥' : '+1 💥', game.fever ? '#C63B43' : '#2F5D62', game.fever ? '23px' : '19px');
+
+      const rig = document.getElementById('gameKuchiRig');
+      if (rig) {
+        rig.style.transform = `translate(${game.tilt * 8}px, -7px) scale(1.05, 0.94) rotate(${game.tilt * 6}deg)`;
+        setTimeout(() => { rig.style.transform = 'translate(0,0) scale(1,1) rotate(0deg)'; }, 120);
+      }
+
+      setEyes(game.combo % 2 === 0 ? 'eyesWince' : 'eyesSurprised');
+      updateSwell(true);
+
+      if (!game.fever && game.slapsSinceGuard >= game.nextGuardAt) {
+        game.slapsSinceGuard = 0; game.nextGuardAt = 16 + Math.floor(Math.random() * 5);
+        setGuard(true);
+      } else if (QUOTES.milestone[game.score]) {
+        setSpeech(QUOTES.milestone[game.score], game.score >= 50);
+      } else if (game.combo === 1 || game.combo % 3 === 0) {
+        if (game.fever) setSpeech(pickQ(QUOTES.fever), true);
+        else if (game.swell >= 75) setSpeech(pickQ(QUOTES.extreme), true);
+        else if (game.combo >= 5) setSpeech(pickQ(QUOTES.panic), game.combo >= 12);
+        else setSpeech(pickQ(QUOTES.warmup), false);
+      }
+      startDeflateLoop();
+    }
+
+    /* =========================================================================
+       11. EVENT DELEGATION & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('click', (e) => {
+      // Main Top Tabs ("🗺️ 總覽" vs "👋 掌嘴遊戲")
+      const mTab = e.target.closest('[data-main-tab]');
+      if (mTab) {
+        mainTab = mTab.dataset.mainTab;
+        if (mainTab === 'overview') viewMode = 'overview';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Back to Overview from Daily View
+      if (e.target.id === 'backToOverviewBtn') {
+        viewMode = 'overview';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Select Day Pill (Quick Day Strip or Daily Sub-header)
+      const selDay = e.target.closest('[data-select-day]');
+      if (selDay) {
+        mainTab = 'overview';
+        viewMode = 'daily';
+        activeDayId = selDay.dataset.selectDay;
+        activeStopId = appState.days[activeDayId].stops[0].id;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Click Landmark or Point-Form Item in Overview -> Jump straight to that Day & Stop!
+      const ovStop = e.target.closest('[data-overview-stop]');
+      if (ovStop) {
+        const found = findStopById(ovStop.dataset.overviewStop);
+        if (found) {
+          mainTab = 'overview';
+          viewMode = 'daily';
+          activeDayId = found.dayId;
+          activeStopId = found.stop.id;
+          renderApp();
+          setTimeout(() => {
+            document.querySelector(`[data-card-id="${activeStopId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        }
+        return;
+      }
+
+      // Click Landmark on Daily Map -> Focus & Scroll to Card
+      const dLm = e.target.closest('[data-daily-landmark]');
+      if (dLm) {
+        activeStopId = dLm.dataset.dailyLandmark;
+        syncDailyMapInPlace();
+        document.querySelectorAll('[data-card-id]').forEach(c => c.classList.toggle('is-active', c.dataset.cardId === activeStopId));
+        document.querySelector(`[data-card-id="${activeStopId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Focus Stop Card on Daily Map
+      const fDaily = e.target.closest('[data-focus-daily-stop]');
+      if (fDaily) {
+        activeStopId = fDaily.dataset.focusDailyStop;
+        syncDailyMapInPlace();
+        document.querySelectorAll('[data-card-id]').forEach(c => c.classList.toggle('is-active', c.dataset.cardId === activeStopId));
+        return;
+      }
+
+      // Toggle Done Stamp
+      const doneBtn = e.target.closest('[data-toggle-done]');
+      if (doneBtn) {
+        const found = findStopById(doneBtn.dataset.toggleDone);
+        if (found) {
+          found.stop.done = !found.stop.done;
+          saveAppState();
+          renderDailyView();
+          if (found.stop.done) showToast('已蓋上完成郵戳 ✓');
+        }
+        return;
+      }
+
+      // Toggle Memo Drawer
+      const memoBtn = e.target.closest('[data-toggle-memo]');
+      if (memoBtn) {
+        const sid = memoBtn.dataset.toggleMemo;
+        openMemoId = openMemoId === sid ? null : sid;
+        renderDailyView();
+        return;
+      }
+
+      // Map Controls
+      if (e.target.id === 'focusZoomBtn') {
+        mapFocusZoom = !mapFocusZoom; syncMapControls(); syncDailyMapInPlace(); return;
+      }
+      if (e.target.id === 'sizeToggleBtn') {
+        mapSize = mapSize === 'expanded' ? 'standard' : 'expanded'; syncMapControls(); return;
+      }
+      if (e.target.id === 'collapseToggleBtn') { mapSize = 'collapsed'; syncMapControls(); return; }
+      if (e.target.id === 'expandCollapsedBtn') { mapSize = 'standard'; syncMapControls(); return; }
+
+      // Hotel Modal
+      if (e.target.id === 'openHotelBtn') {
+        document.getElementById('hotelModal').classList.remove('hidden'); return;
+      }
+      if (e.target.id === 'copyHotelAddressBtn') {
+        copyText('ไปโรงแรม โอ๊ควูด สตูดิโอ สุขุมวิท 36 (ซอยสุขุมวิท 36 ใกล้ BTS ทองหล่อ)'); return;
+      }
+      const closeM = e.target.closest('[data-close-modal]');
+      if (closeM) {
+        document.getElementById(closeM.dataset.closeModal).classList.add('hidden'); return;
+      }
+
+      // Game Controls
+      if (e.target.id === 'gameMuteBtn') {
+        appState.gameMuted = !appState.gameMuted; saveAppState(); syncGameHud(); return;
+      }
+      if (e.target.id === 'gameResetBtn') {
+        game.score = 0; game.combo = 0; game.swell = 0; setGuard(false);
+        syncGameHud(); updateSwell(false); setEyes('eyesNormal');
+        setSpeech('過嚟呀！拍兩下當熱身，陣間仲要去 A KEEN 飲手沖！', false);
+        showToast('已重設本局分數'); return;
+      }
+      const cBtn = e.target.closest('[data-costume]');
+      if (cBtn) {
+        const c = COSTUMES.find(x => x.id === cBtn.dataset.costume);
+        if (!c) return;
+        if (!c.check()) { showToast(c.hint); return; }
+        appState.costume = c.id; saveAppState(); renderCostumes();
+        showToast(`已換上「${c.name}」`); return;
+      }
+      const pBtn = e.target.closest('[data-prop]');
+      if (pBtn) {
+        const p = pBtn.dataset.prop;
+        setGuard(false); game.swell = 0; game.combo = 0; updateSwell(false);
+        playTone(420, 680, 0.16, 'sine');
+        document.getElementById('gameStage')?.classList.toggle('chill-tint', p === 'coffee');
+        setEyes(p === 'massage' ? 'eyesBliss' : 'eyesHappy');
+        setSpeech(pickQ(QUOTES[p]), false);
+        return;
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.dataset.memoStop) {
+        const found = findStopById(e.target.dataset.memoStop);
+        if (found) { found.stop.memo = e.target.value; saveAppState(); }
+      }
+    });
+
+    document.getElementById('hotelModal').addEventListener('click', (e) => {
+      if (e.target.id === 'hotelModal') e.target.classList.add('hidden');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerMascot').innerHTML = `<svg viewBox="-34 -36 68 70" width="28" height="28">${kuchiMiniSvg(false)}</svg>`;
+      renderApp();
+    });
+  </script>
+</body>
+</html>
