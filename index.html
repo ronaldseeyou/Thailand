@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="apple-mobile-web-app-title" content="曼谷手沖誌" />
+  <meta name="apple-mobile-web-app-title" content="曼谷" />
   <meta name="theme-color" content="#F4F3EF" />
   <title>曼谷聖誕 · Dec 22–27, 2026</title>
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" data-fallback="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%23F4F3EF%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2298%22%20r%3D%2246%22%20fill%3D%22%2397BC2E%22%20stroke%3D%22%231E497C%22%20stroke-width%3D%227%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2284%22%20r%3D%226%22%20fill%3D%22%231E497C%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%2284%22%20r%3D%226%22%20fill%3D%22%231E497C%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22106%22%20r%3D%2210%22%20fill%3D%22%23EFE035%22%2F%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22106%22%20r%3D%2210%22%20fill%3D%22%23EFE035%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2294%22%20width%3D%2248%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%2397BC2E%22%20stroke%3D%22%231E497C%22%20stroke-width%3D%226%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%23F4F3EF%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2298%22%20r%3D%2246%22%20fill%3D%22%2397BC2E%22%20stroke%3D%22%231E497C%22%20stroke-width%3D%227%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2284%22%20r%3D%226%22%20fill%3D%22%231E497C%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%2284%22%20r%3D%226%22%20fill%3D%22%231E497C%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22106%22%20r%3D%2210%22%20fill%3D%22%23EFE035%22%2F%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22106%22%20r%3D%2210%22%20fill%3D%22%23EFE035%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2294%22%20width%3D%2248%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%2397BC2E%22%20stroke%3D%22%231E497C%22%20stroke-width%3D%226%22%2F%3E%3C%2Fsvg%3E" />
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS — CLEAN NATIVE iOS TRAVEL APP + WARM CANVAS
+       1. DESIGN TOKENS — NATIVE iOS TRAVEL APP + WARM CANVAS
        ========================================================================= */
     :root {
       --bg-canvas: #F4F3EF;
@@ -30,8 +27,7 @@
       --gold-soft: rgba(166, 130, 70, 0.13);
       --ink: #1C1E1D;
       --muted: #6E6D68;
-      --nav-h: 48px;
-      --tab-h: 58px;
+      --nav-h: 46px;
       --radius-card: 14px;
       --radius-map: 18px;
       --radius-pill: 999px;
@@ -52,6 +48,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -66,8 +63,6 @@
       line-height: 1.42;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-text-size-adjust: 100%;
       touch-action: manipulation;
     }
 
@@ -79,81 +74,50 @@
     .tnum { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. NATIVE iOS APP SHELL (TOP NAV + STAGE + BOTTOM 3-TAB BAR)
+       2. NATIVE iOS APP SHELL (CLEAN TOP NAV + STAGE + BOTTOM 4-TAB BAR)
        ========================================================================= */
     .top-nav {
       flex-shrink: 0;
       z-index: 40;
       background: rgba(244, 243, 239, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--hairline);
       padding-top: env(safe-area-inset-top);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
     }
 
     .top-nav-inner {
       height: var(--nav-h);
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      padding: 0 16px;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      position: relative;
     }
 
-    .nav-left { display: flex; align-items: center; justify-content: flex-start; }
-    .nav-right { display: flex; align-items: center; justify-content: flex-end; }
+    .nav-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+    }
 
-    .nav-chip { font-size: 11.5px; font-weight: 700; color: var(--pine); background: rgba(31,58,50,.07); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
-    .tab-enter { animation: tabIn .22s ease-out; }
-    @keyframes tabIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .map-float-bl { position: absolute; left: 10px; bottom: 10px; z-index: 15; display: flex; flex-direction: column; background: rgba(255,255,255,.9); border: 1px solid rgba(31,58,50,.14); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.09); overflow: hidden; }
-    .map-float-bl button { width: 34px; height: 32px; font-size: 18px; font-weight: 700; color: var(--pine); }
-    .map-float-bl button + button { border-top: 1px solid rgba(31,58,50,.12); }
-    .map-float-bl button:active { background: rgba(31,58,50,.12); }
-    .sheet-grab { position: relative; }
-    .sheet-grab::after { content: ""; position: absolute; inset: -14px -60px; }
-    .sheet-grab, .sheet-head { touch-action: none; }
     .nav-title {
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       white-space: nowrap;
     }
 
-    .nav-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
+    .nav-subtitle {
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--pine);
-      background: rgba(31, 58, 50, 0.07);
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      color: var(--muted);
+      letter-spacing: 0.03em;
     }
-    .nav-pill-btn:active { transform: scale(0.94); background: rgba(31, 58, 50, 0.14); }
-
-    .nav-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 400;
-      color: var(--pine);
-      background: rgba(31, 58, 50, 0.07);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-    .nav-icon-btn:active { transform: scale(0.92); background: rgba(31, 58, 50, 0.14); }
 
     .app-stage {
       flex: 1;
@@ -164,23 +128,36 @@
       overflow: hidden;
     }
 
-    /* FIX 1: Bottom 3-Tab Bar — Left-aligned pill dock on mobile (<768px) to clear Netlify badge */
+    .tab-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      animation: tabFadeIn 0.16s ease-out;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0.35; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Native 4-Tab Bar: 酒店 | 行程 | 旅程 | 小遊戲 */
     .bottom-bar {
       flex-shrink: 0;
       z-index: 50;
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--hairline);
-      padding: 5px 0 calc(5px + env(safe-area-inset-bottom));
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
     }
 
     .bottom-bar-inner {
-      width: calc(100% - 132px);
-      max-width: 320px;
-      margin: 0 0 0 10px;
-      height: 48px;
-      background: rgba(31, 58, 50, 0.06);
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      height: 50px;
+      background: rgba(31, 58, 50, 0.055);
       border-radius: var(--radius-pill);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -188,40 +165,178 @@
       gap: 2px;
     }
 
-    @media (min-width: 768px) {
-      .bottom-bar-inner {
-        width: 400px;
-        max-width: 400px;
-        margin: 0 auto;
-      }
-    }
-
     .tab-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       border-radius: var(--radius-pill);
       color: var(--muted);
       transition: color 0.15s ease, transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
     .tab-item:active { transform: scale(0.92); }
     .tab-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
-    .tab-label { font-size: 10px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+    .tab-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
     .tab-item.active {
       color: var(--pine);
       background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(31, 58, 50, 0.12);
+      box-shadow: 0 1px 5px rgba(31, 58, 50, 0.13);
     }
     .tab-item.game-tab.active {
       color: var(--terra);
       background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(194, 89, 74, 0.14);
+      box-shadow: 0 1px 5px rgba(194, 89, 74, 0.15);
     }
 
     /* =========================================================================
-       3. TAB 1 ("行程") — FIXED INTERACTIVE MAP + SCROLLABLE MINIMAL CARDS
+       3. TAB 0 ("酒店") — DEDICATED NATIVE HOTEL & TAXI CARD VIEW
+       ========================================================================= */
+    .hotel-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 14px 16px 28px;
+    }
+
+    .hotel-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hotel-hero-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+    }
+
+    .hotel-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hotel-name-en {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+
+    .hotel-sub-meta {
+      font-size: 12.5px;
+      color: var(--pine);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .taxi-card-box {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--pine);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .taxi-hint-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--pine);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .thai-name {
+      font-size: clamp(20px, 5.2vw, 24px);
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1.32;
+    }
+
+    .thai-addr {
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .hotel-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hotel-btn-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Fullscreen Driver Mode Overlay */
+    .driver-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #FFFDF7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+      animation: tabFadeIn 0.16s ease-out;
+    }
+    .driver-fs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .driver-fs-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 16px 0;
+    }
+    .driver-fs-thai {
+      font-size: clamp(28px, 7.6vw, 40px);
+      font-weight: 900;
+      color: var(--pine);
+      line-height: 1.28;
+    }
+    .driver-fs-addr {
+      font-size: clamp(18px, 4.8vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
+      max-width: 560px;
+    }
+    .driver-fs-bts {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--terra-soft);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* =========================================================================
+       4. TAB 1 ("行程") — GPU-ACCELERATED MAP + SCROLLABLE CARDS
        ========================================================================= */
     .itinerary-shell {
       flex: 1;
@@ -237,31 +352,111 @@
     .map-pane {
       flex-shrink: 0;
       padding: 10px 12px 6px;
+      transition: padding 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .map-frame {
       position: relative;
       width: 100%;
-      height: clamp(200px, 34dvh, 295px);
+      height: clamp(205px, 34dvh, 290px);
       border-radius: var(--radius-map);
       background: #EFECE3;
       border: 1px solid var(--hairline);
       box-shadow: var(--shadow-map);
       overflow: hidden;
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .map-frame.is-collapsed {
+      height: 52px;
+    }
+    .map-frame.is-collapsed .svg-host,
+    .map-frame.is-collapsed .gmap-host,
+    .map-frame.is-collapsed .map-float-tr,
+    .map-frame.is-collapsed .map-float-br {
+      opacity: 0;
+      pointer-events: none;
     }
 
+    .map-collapsed-bar {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+    .map-frame.is-collapsed .map-collapsed-bar {
+      display: flex;
+    }
+    .map-collapsed-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .map-collapsed-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--pine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* GPU-Accelerated Transform Viewport (no laggy viewBox repaints!) */
     .svg-host {
       width: 100%;
       height: 100%;
       position: relative;
       touch-action: none;
       cursor: grab;
+      overflow: hidden;
+      transition: opacity 0.18s ease;
     }
     .svg-host.is-dragging { cursor: grabbing; }
-    .svg-host svg { width: 100%; height: 100%; display: block; }
 
-    .gmap-host { width: 100%; height: 100%; background: #EAE7DF; }
+    .map-camera-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 900px;
+      height: 540px;
+      transform-origin: 0 0;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .map-camera-layer svg {
+      width: 900px;
+      height: 540px;
+      display: block;
+    }
+
+    .gmap-host { width: 100%; height: 100%; background: #EAE7DF; transition: opacity 0.18s ease; }
     .gmap-host iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .map-float-tl {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 15;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(31, 58, 50, 0.14);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pine);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease;
+    }
+    .map-float-tl:active { transform: scale(0.94); }
+    .map-frame.is-collapsed .map-float-tl { display: none; }
 
     .map-float-tr {
       position: absolute;
@@ -324,7 +519,7 @@
 
     .kuchi-walker {
       will-change: transform;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .kuchi-dir-wrap { transform-origin: 0px 0px; transition: transform 0.18s ease; }
@@ -336,7 +531,7 @@
       82% { transform: translateY(2px) scale(1.1, 0.88); }
       100% { transform: translateY(0) scale(1, 1); }
     }
-    .kuchi-hop-wrap.is-hopping { transform-origin: 0px 26px; animation: kuchiHop 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .kuchi-hop-wrap.is-hopping { transform-origin: 0px 26px; animation: kuchiHop 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .list-pane {
       flex: 1;
@@ -365,7 +560,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--hairline);
       transition: all 0.15s ease;
     }
@@ -421,8 +616,8 @@
     .place-card.is-done { opacity: 0.52; }
 
     .place-thumb {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 11px;
       flex-shrink: 0;
       overflow: hidden;
@@ -494,7 +689,8 @@
     @media (min-width: 960px) {
       .itinerary-shell { flex-direction: row; gap: 20px; padding: 16px 20px; }
       .map-pane { flex: 1.15; padding: 0; display: flex; }
-      .map-frame { height: 100%; }
+      .map-frame, .map-frame.is-collapsed { height: 100%; }
+      .map-float-tl { display: none; }
       .list-pane {
         flex: 0.85;
         background: rgba(255, 255, 255, 0.42);
@@ -505,7 +701,7 @@
     }
 
     /* =========================================================================
-       4. TAB 2 ("旅程") — CLEAN iOS INSET-GROUPED OVERVIEW
+       5. TAB 2 ("旅程") — CLEAN iOS INSET-GROUPED OVERVIEW
        ========================================================================= */
     .overview-scroll {
       flex: 1;
@@ -522,6 +718,28 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+    }
+
+    .trip-progress-card {
+      background: var(--pine);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(31, 58, 50, 0.18);
+    }
+    .trip-prog-title { font-size: 14.5px; font-weight: 700; }
+    .trip-prog-sub { font-size: 12px; opacity: 0.82; margin-top: 2px; }
+    .trip-prog-badge {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
     .ios-group-title {
@@ -580,7 +798,7 @@
     .ios-action-btn:active { transform: scale(0.95); }
 
     /* =========================================================================
-       5. TAB 3 ("打嘴仔") — KUCHIPATCHI MINI-GAME + COSTUMES + 60FPS MORPH
+       6. TAB 3 ("小遊戲") — KUCHIPATCHI 120FPS SPRING PHYSICS + COSTUMES
        ========================================================================= */
     .game-pane {
       flex: 1;
@@ -615,7 +833,7 @@
       gap: 8px;
     }
     .score-block { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .score-num { font-size: 27px; font-weight: 800; color: var(--pine); line-height: 1; display: inline-block; }
+    .score-num { font-size: 27px; font-weight: 800; color: var(--pine); line-height: 1; display: inline-block; will-change: transform; }
     .hud-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .hud-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hud-pill {
@@ -628,8 +846,8 @@
       border: 1px solid var(--hairline-strong);
       color: var(--pine);
     }
+    .hud-pill:active { transform: scale(0.94); }
 
-    /* FIX 4: Compact Scrollable Costume Selector Strip */
     .outfit-bar {
       flex-shrink: 0;
       display: flex;
@@ -640,19 +858,20 @@
       border-bottom: 1px solid var(--hairline);
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .outfit-bar::-webkit-scrollbar { display: none; }
     .outfit-pill {
       flex-shrink: 0;
-      height: 27px;
-      padding: 0 10px;
+      height: 28px;
+      padding: 0 11px;
       border-radius: var(--radius-pill);
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       background: #FFFFFF;
       border: 1px solid var(--hairline-strong);
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .outfit-pill:active { transform: scale(0.94); }
     .outfit-pill.active {
@@ -679,6 +898,8 @@
       transition: background-color 0.45s ease;
     }
     .game-stage.chill-tint { background-color: #E7ECE0; }
+    .game-stage.doom-tint { background-color: #EAEFE9; }
+    .game-stage.dune-tint { background-color: #F4E9D2; }
 
     .speech-wrap {
       flex-shrink: 0;
@@ -697,12 +918,13 @@
       color: var(--ink);
       padding: 7px 14px;
       border-radius: 16px;
-      font-size: clamp(13px, 3.6vw, 15.5px);
+      font-size: clamp(13px, 3.6vw, 15px);
       font-weight: 800;
       text-align: center;
       max-width: 96%;
       line-height: 1.34;
       box-shadow: 0 3px 0 #1E497C;
+      will-change: transform;
     }
     .speech-bubble.is-rage { border-color: #B83D47; background: #FFF8F7; color: #7A232B; box-shadow: 0 3px 0 #B83D47; }
     .speech-bubble::after {
@@ -731,110 +953,42 @@
       justify-content: center;
       cursor: pointer;
       outline: none;
+      touch-action: manipulation;
     }
     .kuchi-stage-svg-box svg { max-height: 100%; max-width: 100%; width: auto; height: 100%; display: block; }
 
     #gameKuchiSvg { overflow: visible; }
-    #gameMotionWrap, #gameLipsInner, #groundShadow, #armL, #armR, #cheekL, #cheekR, #gameBodyOutfit { transform-box: view-box; }
-    #gameMotionWrap { will-change: transform; }
+    #gameKuchiRig, #gameMotionWrap, #gameHatGroup, #gameLipsGroup, #gameLipsInner,
+    #footL, #footR, #groundShadow, #armL, #armR, #cheekL, #cheekR, #gameBodyOutfit {
+      transform-box: view-box;
+      will-change: transform;
+    }
+    #gameKuchiRig { transform-origin: 170px 235px; }
+    #gameMotionWrap { transform-origin: 170px 260px; }
+    #gameHatGroup { transform-origin: 170px 66px; }
+    #gameLipsGroup { transform-origin: 170px 168px; }
     #gameLipsInner { transform-origin: 170px 168px; }
-    #groundShadow { transform-origin: 170px 316px; will-change: transform, opacity; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease; }
+    #footL { transform-origin: 125px 270px; }
+    #footR { transform-origin: 215px 270px; }
+    #groundShadow { transform-origin: 170px 316px; }
     #gameBodyOutfit { transform-origin: 170px 174px; }
-    #gameTapArea { touch-action: none; -webkit-tap-highlight-color: transparent; }
-
-    @keyframes idleBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
-    .idle-breath { transform-origin: 170px 298px; animation: idleBreath 3s ease-in-out infinite; }
-    @keyframes stageTremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 0.8px); } 75% { transform: translate(2px, -0.8px); } }
-    .trembling { animation: stageTremble 0.14s linear infinite; }
-
-    @keyframes tiptoeBounce {
-      0%, 100% { transform: translateY(0) scale(1, 1); }
-      10% { transform: translateY(2px) scale(1.03, 0.96); }
-      24%, 52%, 78% { transform: translateY(-11px) scale(0.97, 1.04); }
-      38%, 65%, 90% { transform: translateY(1px) scale(1.02, 0.98); }
-    }
-    .anim-tiptoe { transform-origin: 170px 298px; animation: tiptoeBounce 2.1s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards; }
-
-    @keyframes lipSip {
-      0%, 100% { transform: scale(1, 1); }
-      18%, 46%, 74% { transform: scale(0.86, 1.12); }
-      32%, 60%, 88% { transform: scale(1.05, 0.94); }
-    }
-    .anim-lip-sip { animation: lipSip 2.1s ease-in-out 1; }
-
-    @keyframes shadowBounce {
-      0%, 38%, 65%, 90%, 100% { transform: scale(1, 1); opacity: 1; }
-      24%, 52%, 78% { transform: scale(0.84, 0.86); opacity: 0.72; }
-    }
-    .shadow-bounce { animation: shadowBounce 2.1s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards; }
-
-    @keyframes flopFlatMelt {
-      0%, 100% { transform: translate(0px, 0px) scale(1, 1) rotate(0deg); }
-      10% { transform: translate(4px, 5px) scale(1.03, 0.95) rotate(-10deg); }
-      26%, 74% { transform: translate(30px, 42px) scale(1.05, 0.82) rotate(-86deg); }
-      50% { transform: translate(31px, 44px) scale(1.07, 0.79) rotate(-87.5deg); }
-      88% { transform: translate(8px, 10px) scale(0.98, 1.03) rotate(-14deg); }
-    }
-    .anim-flop { transform-origin: 170px 200px; animation: flopFlatMelt 2.4s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards; }
-
-    @keyframes shadowMelt {
-      0%, 100% { transform: translateX(0px) scale(1, 1); opacity: 1; }
-      26%, 74% { transform: translateX(2px) scale(1.42, 0.92); opacity: 0.88; }
-    }
-    .shadow-melt { animation: shadowMelt 2.4s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards; }
-
-    @keyframes chillFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
-      20% { transform: translateY(-11px) rotate(-2.2deg) scale(1.02, 1.02); }
-      45% { transform: translateY(-18px) rotate(2.4deg) scale(1.04, 1.03); }
-      70% { transform: translateY(-13px) rotate(-2deg) scale(1.03, 1.02); }
-      88% { transform: translateY(-3px) rotate(0.6deg) scale(1.01, 1.01); }
-    }
-    .anim-chill { transform-origin: 170px 190px; animation: chillFloat 2.4s ease-in-out 1 forwards; }
-
-    @keyframes shadowFloat {
-      0%, 100% { transform: scale(1, 1); opacity: 1; }
-      24%, 72% { transform: scale(0.66, 0.7); opacity: 0.45; }
-    }
-    .shadow-float { animation: shadowFloat 2.4s ease-in-out 1 forwards; }
-
-    @keyframes mangoFeast {
-      0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
-      10%, 30% { transform: translateY(2px) scale(1.07, 0.94) rotate(-2deg); }
-      20%, 40% { transform: translateY(-3px) scale(0.97, 1.04) rotate(2deg); }
-      58% { transform: translateY(-10px) scale(1.05, 1.04) rotate(-1.5deg); }
-      68% { transform: translateY(2px) scale(1.07, 0.95) rotate(1.5deg); }
-      80% { transform: translateY(-5px) scale(1.03, 1.02) rotate(-1deg); }
-      90% { transform: translateY(1px) scale(1.02, 0.98) rotate(0deg); }
-    }
-    .anim-chew { transform-origin: 170px 260px; animation: mangoFeast 2.4s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards; }
-
-    @keyframes lipChew {
-      0%, 100% { transform: scale(1, 1); }
-      10%, 26%, 42% { transform: scale(1.12, 0.78); }
-      18%, 34%, 50% { transform: scale(0.94, 1.14); }
-    }
-    .anim-lip-chew { animation: lipChew 2.4s ease-in-out 1; }
 
     @keyframes snotSway { 0%, 100% { transform: rotate(-6deg) scaleY(1); } 50% { transform: rotate(6deg) scaleY(1.12); } }
     .anim-snot { transform-origin: 170px 175px; animation: snotSway 1.2s ease-in-out infinite; }
     @keyframes afroPop { 0% { transform: scale(0.2) translateY(24px); opacity: 0; } 55% { transform: scale(1.12) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
-    .afro-pop { transform-origin: 170px 76px; animation: afroPop 0.36s cubic-bezier(0.22, 1.5, 0.36, 1) forwards; }
+    .afro-pop { transform-origin: 170px 76px; animation: afroPop 0.34s cubic-bezier(0.22, 1.5, 0.36, 1) forwards; }
     @keyframes dizzySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .dizzy-l { transform-origin: 120px 120px; animation: dizzySpin 0.85s linear infinite; }
     .dizzy-r { transform-origin: 220px 120px; animation: dizzySpin 0.85s linear infinite reverse; }
     @keyframes starOrbit { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(12deg); } }
     .orbit-stars { animation: starOrbit 1.1s ease-in-out infinite; }
 
-    .prop-overlay { transform-box: fill-box; transform-origin: center center; will-change: transform, opacity; }
-    @keyframes propFloatIn {
-      0% { opacity: 0; transform: translateY(10px) scale(0.84); }
-      15% { opacity: 1; transform: translateY(0px) scale(1.02); }
-      84% { opacity: 1; transform: translateY(-2px) scale(1); }
-      100% { opacity: 0; transform: translateY(-8px) scale(0.92); }
+    .prop-overlay {
+      transform-box: fill-box;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: opacity 0.24s ease;
     }
-    .prop-anim { animation: propFloatIn 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .prop-anim-long { animation: propFloatIn 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .prop-grid {
       flex-shrink: 0;
@@ -863,19 +1017,13 @@
     .prop-btn.is-active { background: var(--pine); border-color: var(--pine); color: #FFFFFF; }
 
     .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 25; }
-    @keyframes floatPop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); } 24% { opacity: 1; transform: translate(-50%, -95%) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -185%) scale(0.92); } }
-    .fx-pop { position: absolute; font-weight: 800; line-height: 1; white-space: nowrap; animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes sparkBurst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); } 60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15) rotate(14deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(22deg); } }
-    .fx-spark { position: absolute; width: 72px; height: 72px; animation: sparkBurst 0.34s ease-out forwards; }
-    @keyframes scoreBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
-    .score-bump { animation: scoreBump 0.17s ease-out; }
-    @keyframes bubblePop { 0% { transform: translateY(5px) scale(0.92); opacity: 0.72; } 55% { transform: translateY(-2px) scale(1.04); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
-    .bubble-pop { animation: bubblePop 0.2s cubic-bezier(0.22, 1.4, 0.36, 1); }
-    @keyframes bubbleShake { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-4px) rotate(-1.5deg); } 75% { transform: translateX(4px) rotate(1.5deg); } }
-    .bubble-shake { animation: bubbleShake 0.22s ease-in-out; }
+    @keyframes floatPop { 0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(0.75); } 24% { opacity: 1; transform: translate3d(-50%, -95%, 0) scale(1.2); } 100% { opacity: 0; transform: translate3d(-50%, -185%, 0) scale(0.92); } }
+    .fx-pop { position: absolute; font-weight: 800; line-height: 1; white-space: nowrap; will-change: transform, opacity; animation: floatPop 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes sparkBurst { 0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg); } 60% { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(1.15) rotate(14deg); } 100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.42) rotate(22deg); } }
+    .fx-spark { position: absolute; width: 72px; height: 72px; will-change: transform, opacity; animation: sparkBurst 0.32s ease-out forwards; }
 
     /* =========================================================================
-       6. NATIVE iOS SLIDE-UP BOTTOM SHEETS & TOAST
+       7. NATIVE iOS SLIDE-UP BOTTOM SHEETS (WITH SWIPE-DOWN) & TOAST
        ========================================================================= */
     .sheet-backdrop {
       position: fixed;
@@ -887,6 +1035,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      transition: opacity 0.2s ease;
     }
     .bottom-sheet {
       width: 100%;
@@ -897,37 +1046,39 @@
       padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
       max-height: 86dvh;
       overflow-y: auto;
+      will-change: transform;
       animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .sheet-grab { width: 38px; height: 4.5px; border-radius: 99px; background: rgba(31, 58, 50, 0.18); margin: 0 auto 12px; }
+    .sheet-grab-zone {
+      padding: 4px 0 12px;
+      cursor: grab;
+      touch-action: none;
+    }
+    .sheet-grab { width: 38px; height: 4.5px; border-radius: 99px; background: rgba(31, 58, 50, 0.2); margin: 0 auto; }
     .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .sheet-kicker { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.05em; }
     .sheet-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.3; }
     .sheet-close { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-canvas); font-size: 13px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-    .thai-box { background: var(--bg-canvas); border: 1.5px solid var(--pine); border-radius: 14px; padding: 16px 14px; text-align: center; margin-bottom: 12px; }
-    .thai-name { font-size: clamp(19px, 5vw, 23px); font-weight: 800; color: var(--pine); line-height: 1.32; }
-    .thai-addr { font-size: clamp(13.5px, 3.6vw, 15.5px); font-weight: 600; color: var(--ink); margin-top: 7px; line-height: 1.48; }
-    .en-box { background: var(--bg-canvas); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; margin-bottom: 14px; }
 
     .sheet-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .sheet-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
       background: var(--bg-canvas); color: var(--pine);
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .sheet-btn.primary { background: var(--pine); color: #FFFFFF; }
     .sheet-btn.danger { background: var(--terra-soft); color: var(--terra); }
-    .sheet-btn:active { opacity: 0.85; }
+    .sheet-btn:active { transform: scale(0.97); opacity: 0.88; }
 
     .form-stack { display: flex; flex-direction: column; gap: 11px; }
     .form-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
-    .form-input, .form-textarea, .form-select {
+    .form-textarea {
       width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--hairline-strong);
       background: var(--bg-canvas); font-size: 14px; color: var(--ink); outline: none;
     }
-    .form-input:focus, .form-textarea:focus, .form-select:focus { background: #FFFFFF; border-color: var(--pine); }
+    .form-textarea:focus { background: #FFFFFF; border-color: var(--pine); }
 
     .detail-tip { background: var(--bg-canvas); border-radius: 12px; padding: 11px 13px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
     .detail-check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
@@ -939,7 +1090,7 @@
       top: calc(var(--nav-h) + env(safe-area-inset-top) + 12px);
       left: 50%;
       transform: translateX(-50%);
-      z-index: 120;
+      z-index: 160;
       background: var(--pine);
       color: #FFFFFF;
       font-size: 13px;
@@ -955,56 +1106,102 @@
 </head>
 <body>
 
-  <!-- 1. TOP FROSTED-GLASS NAV BAR -->
+  <!-- 1. CLEAN TOP FROSTED-GLASS NAV BAR -->
   <header class="top-nav">
     <div class="top-nav-inner">
-      <div class="nav-left"></div>
-      <div class="nav-title tnum">曼谷 · 12.22–27</div>
-      <div class="nav-right"><span id="tripChip" class="nav-chip tnum"></span></div>
+      <div class="nav-title-wrap">
+        <div id="topNavTitle" class="nav-title tnum">曼谷 · 12.22–27</div>
+        <div id="topNavSub" class="nav-subtitle"></div>
+      </div>
     </div>
   </header>
 
   <!-- 2. MAIN APP STAGE -->
   <main class="app-stage">
+
     <!-- TAB 0: 酒店 -->
-    <section id="tab-hotel" class="overview-scroll hidden">
-      <div class="overview-inner">
-        <div>
-          <div class="ios-group-title">直接出示畀的士司機睇</div>
-          <div class="thai-box">
+    <section id="tab-hotel" class="tab-view hotel-scroll hidden">
+      <div class="hotel-inner">
+        <div class="hotel-hero-card">
+          <div class="hotel-kicker">HOTEL &amp; TAXI CARD</div>
+          <div class="hotel-name-en">Oakwood Studios Sukhumvit Bangkok</div>
+          <div class="hotel-sub-meta">BTS Thong Lo (ทองหล่อ) 2 號出口步行約 5 分鐘</div>
+
+          <div class="taxi-card-box">
+            <div class="taxi-hint-pill">直接出示給的士 / Grab 司機</div>
             <div class="thai-name">โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36)</div>
             <div class="thai-addr">28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</div>
           </div>
+
+          <div class="hotel-btn-grid">
+            <button id="copyHotelBtn" type="button" class="sheet-btn">📋 複製泰文地址</button>
+            <button id="driverFsBtn" type="button" class="sheet-btn">🔍 放大給司機睇</button>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="sheet-btn primary hotel-btn-full">
+              Google Maps 即時導航回酒店 ↗
+            </a>
+          </div>
         </div>
-        <div class="en-box" style="margin-bottom:0;background:var(--bg-card);border:1px solid var(--hairline);">
-          <div style="font-weight:700; color:var(--ink);">Oakwood Studios Sukhumvit Bangkok</div>
-          <div style="color:var(--muted); margin-top:2px;">28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110</div>
-          <div style="color:var(--pine); font-weight:700; margin-top:5px;">BTS Thong Lo (ทองหล่อ) 2 號出口行 5 分鐘</div>
-        </div>
-        <div class="sheet-btn-grid">
-          <button id="copyHotelBtn" type="button" class="sheet-btn">複製泰文地址</button>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=Oakwood+Studios+Sukhumvit+Bangkok" target="_blank" rel="noopener noreferrer" class="sheet-btn primary">Google Maps 導航 ↗</a>
-        </div>
-        <div class="ios-inset-group">
-          <div class="ios-row"><div class="ios-row-left"><span class="ios-row-icon">✈️</span><div><div class="ios-row-title tnum">12/22 抵埗</div><div class="ios-row-sub tnum">UO734 23:40 BKK · 記住通知 Late Check-in</div></div></div></div>
+
+        <div>
+          <div class="ios-group-title">住宿資訊</div>
+          <div class="ios-inset-group">
+            <div class="ios-row">
+              <div class="ios-row-left">
+                <span class="ios-row-icon">📍</span>
+                <div>
+                  <div class="ios-row-title">英文地址</div>
+                  <div class="ios-row-sub">28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110</div>
+                </div>
+              </div>
+              <button id="copyHotelEnBtn" type="button" class="ios-action-btn">複製</button>
+            </div>
+            <div class="ios-row">
+              <div class="ios-row-left">
+                <span class="ios-row-icon">🌙</span>
+                <div>
+                  <div class="ios-row-title tnum">12/22 深夜入住提醒</div>
+                  <div class="ios-row-sub">UO734 23:40 抵 BKK，出發前記得預先通知酒店 Late Check-in</div>
+                </div>
+              </div>
+            </div>
+            <div class="ios-row">
+              <div class="ios-row-left">
+                <span class="ios-row-icon">🚶</span>
+                <div>
+                  <div class="ios-row-title">步行直達周邊</div>
+                  <div class="ios-row-sub">Soi 38 IODE（3–5 分鐘）· Soi 40 A KEEN HOUSE · BTS Thong Lo</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- TAB 1: 行程 -->
-    <section id="tab-itinerary" class="itinerary-shell">
+    <section id="tab-itinerary" class="tab-view itinerary-shell">
       <div class="map-pane">
-        <div class="map-frame">
-          <div id="svgHost" class="svg-host"></div>
+        <div id="mapFrame" class="map-frame">
+          <div id="svgHost" class="svg-host">
+            <div id="mapCameraLayer" class="map-camera-layer"></div>
+          </div>
           <div id="gmapHost" class="gmap-host hidden">
             <iframe id="gmapIframe" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
+          <button id="mapCollapseBtn" type="button" class="map-float-tl">收合</button>
           <div class="map-float-tr" role="tablist" aria-label="地圖模式">
             <button type="button" class="map-seg-btn active" data-map-mode="svg">手繪</button>
             <button type="button" class="map-seg-btn" data-map-mode="gmap">Google</button>
           </div>
           <button id="mapResetBtn" type="button" class="map-float-br">全覽</button>
-          <div id="mapZoomGroup" class="map-float-bl"><button id="mapZoomIn" type="button" aria-label="放大">+</button><button id="mapZoomOut" type="button" aria-label="縮小">−</button></div>
+
+          <div id="mapCollapsedBar" class="map-collapsed-bar">
+            <div class="map-collapsed-left">
+              <span>🗺️</span>
+              <span id="mapCollapsedLabel" class="map-collapsed-label">展開曼谷手繪地圖</span>
+            </div>
+            <span class="ios-action-btn" style="display:inline-flex;align-items:center;">展開</span>
+          </div>
         </div>
       </div>
 
@@ -1015,10 +1212,10 @@
     </section>
 
     <!-- TAB 2: 旅程 -->
-    <section id="tab-overview" class="overview-scroll hidden"></section>
+    <section id="tab-overview" class="tab-view overview-scroll hidden"></section>
 
-    <!-- TAB 4: 小遊戲 -->
-    <section id="tab-game" class="game-pane hidden">
+    <!-- TAB 3: 小遊戲 -->
+    <section id="tab-game" class="tab-view game-pane hidden">
       <div class="game-card">
         <div class="game-hud">
           <div class="score-block">
@@ -1039,9 +1236,9 @@
           <button type="button" class="outfit-pill" data-outfit="thai">🇹🇭 泰式</button>
           <button type="button" class="outfit-pill" data-outfit="muaythai">🥊 泰拳</button>
           <button type="button" class="outfit-pill" data-outfit="resort">🕶️ 度假</button>
-          <button type="button" class="outfit-pill" data-outfit="doom">🦹 末日降臨</button>
+          <button type="button" class="outfit-pill" data-outfit="doomsday">🛡️ 末日降臨</button>
           <button type="button" class="outfit-pill" data-outfit="dune">🏜️ 沙丘3</button>
-          <button type="button" class="outfit-pill" data-outfit="bare">🚫 無</button>
+          <button type="button" class="outfit-pill" data-outfit="bare">無</button>
         </div>
 
         <div id="gameStage" class="game-stage">
@@ -1052,12 +1249,26 @@
           </div>
 
           <div id="gameTapArea" class="kuchi-stage-svg-box" role="button" tabindex="0" aria-label="拍打 Kuchipatchi 嘴唇">
-            <svg id="gameKuchiSvg" viewBox="0 -16 340 366" xmlns="http://www.w3.org/2000/svg">
+            <svg id="gameKuchiSvg" viewBox="0 -22 340 374" xmlns="http://www.w3.org/2000/svg">
               <ellipse id="groundShadow" cx="170" cy="316" rx="92" ry="14" fill="#1E497C" fill-opacity="0.16" />
 
               <g id="gameKuchiRig">
-                <g id="gameMotionWrap" class="idle-breath">
+                <g id="gameMotionWrap">
                   <g id="gameTrembleWrap">
+                    <!-- Back Cloak Layer (Doomsday & Dune behind body) -->
+                    <g id="cloak-doomsday" class="hidden">
+                      <path d="M 88 94 C 50 144, 42 232, 56 292 Q 170 308 284 292 C 298 232, 290 144, 252 94 Z"
+                        fill="#1A5438" stroke="#1E497C" stroke-width="9" stroke-linejoin="round" />
+                      <path d="M 96 118 C 72 174, 68 238, 76 286 M 244 118 C 268 174, 272 238, 264 286"
+                        fill="none" stroke="#103824" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+                    </g>
+                    <g id="cloak-dune" class="hidden">
+                      <path d="M 92 100 C 56 150, 48 228, 60 288 Q 170 302 280 288 C 292 228, 284 150, 248 100 Z"
+                        fill="#B89E72" stroke="#1E497C" stroke-width="9" stroke-linejoin="round" />
+                      <path d="M 92 260 Q 170 278 248 260" fill="none" stroke="#8C744E" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+                    </g>
+
+                    <!-- Feet -->
                     <g id="footL">
                       <path d="M 100 264 C 95 292, 106 312, 128 312 C 150 312, 158 294, 154 264 Z"
                         fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
@@ -1067,6 +1278,7 @@
                         fill="#97BC2E" stroke="#1E497C" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
                     </g>
 
+                    <!-- Arms -->
                     <g id="gameArmsNormal">
                       <g id="armL">
                         <path d="M 74 172 C 30 148, 22 186, 56 208 C 68 214, 78 202, 78 186"
@@ -1078,7 +1290,7 @@
                       </g>
                     </g>
 
-                    <!-- FIX 5: Single 4-curve Cubic Bezier Body Path for 60fps Morphing -->
+                    <!-- Morphable 4-curve Cubic Bezier Body -->
                     <path id="bodyMain" d="M 170 60 C 236 60 272 104 272 174 C 272 246 244 282 170 282 C 96 282 68 246 68 174 C 68 104 104 60 170 60 Z"
                       fill="#97BC2E" stroke="#1E497C" stroke-width="11.5" stroke-linejoin="round" />
 
@@ -1087,19 +1299,7 @@
 
                     <!-- Body / Face Outfit Accessories -->
                     <g id="gameBodyOutfit">
-                      <g id="outfit-doom" class="hidden">
-                        <path d="M 80 212 Q 170 252 260 212 L 268 250 Q 170 292 72 250 Z" fill="#3E6B4A" stroke="#1E497C" stroke-width="7" stroke-linejoin="round" />
-                        <path d="M 104 222 Q 170 252 236 222" fill="none" stroke="#2A4A33" stroke-width="4" stroke-linecap="round" />
-                        <circle cx="170" cy="246" r="11" fill="#A9B3BA" stroke="#1E497C" stroke-width="4.5" />
-                        <circle cx="170" cy="246" r="4" fill="#5B656C" />
-                      </g>
-                      <g id="outfit-dune" class="hidden">
-                        <path d="M 100 214 Q 170 244 240 214 L 238 266 Q 170 296 102 266 Z" fill="#4A4C52" stroke="#1E497C" stroke-width="6" stroke-linejoin="round" />
-                        <path d="M 126 228 L 122 272 M 148 234 L 146 280 M 192 234 L 194 280 M 214 228 L 218 272" fill="none" stroke="#2B2C30" stroke-width="3.5" stroke-linecap="round" />
-                        <path d="M 96 146 C 82 186, 112 214, 128 238 C 146 252, 160 246, 166 238" fill="none" stroke="#1E497C" stroke-width="9" stroke-linecap="round" />
-                        <path d="M 96 146 C 82 186, 112 214, 128 238 C 146 252, 160 246, 166 238" fill="none" stroke="#7B7E86" stroke-width="4.5" stroke-linecap="round" />
-                      </g>
-                                            <!-- Thai Phuang Malai Floral Neck Garland -->
+                      <!-- Thai Phuang Malai Floral Neck Garland -->
                       <g id="outfit-thai" class="hidden">
                         <path d="M 102 198 Q 170 236 238 198" fill="none" stroke="#FFFDF9" stroke-width="16" stroke-linecap="round" />
                         <path d="M 102 198 Q 170 236 238 198" fill="none" stroke="#1E497C" stroke-width="20" stroke-linecap="round" opacity="0.22" />
@@ -1141,6 +1341,57 @@
                           <circle cx="0" cy="1" r="5" fill="#EFE035" stroke="#1E497C" stroke-width="2.5" />
                         </g>
                       </g>
+
+                      <!-- Avengers: Doomsday (Doctor Doom Armor + Mask + Gold Clasps) -->
+                      <g id="outfit-doomsday" class="hidden">
+                        <!-- Metallic Silver Faceplate (leaves thick lips fully visible underneath!) -->
+                        <path d="M 90 100 C 110 86, 230 86, 250 100 L 254 142 C 236 146, 224 140, 214 134 L 184 134 L 170 144 L 156 134 L 126 134 C 116 140, 104 146, 86 142 Z"
+                          fill="#C7D1D9" stroke="#1E497C" stroke-width="5.5" stroke-linejoin="round" />
+                        <path d="M 102 104 L 144 109 M 238 104 L 196 109" stroke="#5E6E7C" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M 164 94 L 170 134 L 176 94" fill="#9AA7B2" opacity="0.65" />
+                        <!-- Metallic rivets -->
+                        <circle cx="96" cy="126" r="2.8" fill="#5E6E7C" />
+                        <circle cx="244" cy="126" r="2.8" fill="#5E6E7C" />
+                        <!-- Chest Armor Tunic + Belt -->
+                        <path d="M 78 212 Q 170 232 262 212 L 256 268 Q 170 284 84 268 Z"
+                          fill="#206342" stroke="#1E497C" stroke-width="6" stroke-linejoin="round" />
+                        <path d="M 80 242 Q 170 256 260 242" fill="none" stroke="#5A4230" stroke-width="11" />
+                        <rect x="150" y="232" width="40" height="22" rx="5" fill="#D9AC3E" stroke="#1E497C" stroke-width="4" />
+                        <!-- Signature Doom Twin Gold Cloak Clasps & Chain -->
+                        <path d="M 114 218 Q 170 238 226 218" fill="none" stroke="#E5B53B" stroke-width="5.5" stroke-dasharray="6 4" stroke-linecap="round" />
+                        <circle cx="110" cy="215" r="13" fill="#E5B53B" stroke="#1E497C" stroke-width="4.5" />
+                        <circle cx="110" cy="215" r="5" fill="#1E497C" opacity="0.35" />
+                        <circle cx="230" cy="215" r="13" fill="#E5B53B" stroke="#1E497C" stroke-width="4.5" />
+                        <circle cx="230" cy="215" r="5" fill="#1E497C" opacity="0.35" />
+                        <!-- Mystic Green Energy Sparks near hands -->
+                        <circle cx="42" cy="188" r="10" fill="#5BE38A" fill-opacity="0.55" stroke="#1F9E4E" stroke-width="2.5" />
+                        <circle cx="298" cy="188" r="10" fill="#5BE38A" fill-opacity="0.55" stroke="#1F9E4E" stroke-width="2.5" />
+                      </g>
+
+                      <!-- Dune: Part Three (Fremen Stillsuit + Spice Blue Eyes Aura + Crysknife) -->
+                      <g id="outfit-dune" class="hidden">
+                        <!-- Subtle Glowing Spice-Blue Eyes of Ibad Aura -->
+                        <circle cx="120" cy="120" r="19" fill="#38A3FF" fill-opacity="0.45" />
+                        <circle cx="220" cy="120" r="19" fill="#38A3FF" fill-opacity="0.45" />
+                        <!-- Fremen Stillsuit Tactical Torso + Tubes -->
+                        <path d="M 78 206 Q 170 226 262 206 L 254 270 Q 170 286 86 270 Z"
+                          fill="#3B3E42" stroke="#1E497C" stroke-width="6" stroke-linejoin="round" />
+                        <path d="M 104 214 L 122 268 M 236 214 L 218 268" stroke="#5A5E63" stroke-width="5" stroke-linecap="round" />
+                        <rect x="148" y="218" width="44" height="30" rx="8" fill="#52565C" stroke="#1E497C" stroke-width="4" />
+                        <line x1="158" y1="227" x2="182" y2="227" stroke="#A6B0BA" stroke-width="3" stroke-linecap="round" />
+                        <line x1="158" y1="237" x2="182" y2="237" stroke="#A6B0BA" stroke-width="3" stroke-linecap="round" />
+                        <!-- Stillsuit Catchpocket Tube curving to shoulder -->
+                        <path d="M 106 206 C 90 190, 88 156, 102 146" fill="none" stroke="#2D3033" stroke-width="6.5" stroke-linecap="round" />
+                        <path d="M 234 206 C 250 190, 252 156, 238 146" fill="none" stroke="#2D3033" stroke-width="6.5" stroke-linecap="round" />
+                        <!-- Desert Scarf Draped Around Shoulders -->
+                        <path d="M 80 196 Q 170 224 260 196 L 252 214 Q 170 240 88 214 Z"
+                          fill="#D4BC91" stroke="#1E497C" stroke-width="5" stroke-linejoin="round" />
+                        <!-- Crysknife tucked at waist -->
+                        <g transform="translate(216, 246) rotate(22)">
+                          <path d="M -28 0 C -10 -7, 14 -6, 30 0 C 14 6, -10 7, -28 0 Z" fill="#F6F2E8" stroke="#1E497C" stroke-width="3.5" />
+                          <rect x="-38" y="-4" width="14" height="8" rx="3" fill="#4A3F35" stroke="#1E497C" stroke-width="3" />
+                        </g>
+                      </g>
                     </g>
 
                     <g id="sootSmudges" class="hidden" opacity="0.52" fill="#3B3A37">
@@ -1154,24 +1405,8 @@
                       <line x1="226" y1="181" x2="232" y2="171" /><line x1="235" y1="181" x2="241" y2="171" /><line x1="244" y1="181" x2="250" y2="171" />
                     </g>
 
-                    <!-- Headwear Group (Bounces on slaps, hides during Afro) -->
+                    <!-- Headwear Group (Bounces with spring follow-through, hides during Afro) -->
                     <g id="gameHatGroup">
-                      <g id="hat-doom" class="hidden">
-                        <path d="M 70 190 C 56 100, 108 50, 170 50 C 232 50, 284 100, 270 190" fill="none" stroke="#1E497C" stroke-width="36" stroke-linecap="round" />
-                        <path d="M 70 190 C 56 100, 108 50, 170 50 C 232 50, 284 100, 270 190" fill="none" stroke="#3E6B4A" stroke-width="25" stroke-linecap="round" />
-                        <path d="M 138 56 Q 170 108 202 56 Z" fill="#3E6B4A" stroke="#1E497C" stroke-width="6" stroke-linejoin="round" />
-                        <path d="M 112 84 L 228 84 L 222 100 L 118 100 Z" fill="#A9B3BA" stroke="#1E497C" stroke-width="6" stroke-linejoin="round" />
-                        <circle cx="124" cy="92" r="3" fill="#5B656C" /><circle cx="216" cy="92" r="3" fill="#5B656C" /><circle cx="170" cy="92" r="4" fill="#5B656C" />
-                      </g>
-                      <g id="hat-dune" class="hidden">
-                        <path d="M 76 118 C 72 68, 118 50, 170 50 C 222 50, 268 68, 264 118 C 230 98, 110 98, 76 118 Z" fill="#C9A66B" stroke="#1E497C" stroke-width="7.5" stroke-linejoin="round" />
-                        <path d="M 92 100 C 140 84, 200 84, 248 100 M 84 84 C 140 66, 200 66, 256 84" fill="none" stroke="#8C6A3A" stroke-width="4.5" stroke-linecap="round" />
-                        <path d="M 70 190 C 62 150, 66 130, 76 118" fill="none" stroke="#1E497C" stroke-width="30" stroke-linecap="round" />
-                        <path d="M 70 190 C 62 150, 66 130, 76 118" fill="none" stroke="#3A3C42" stroke-width="19" stroke-linecap="round" />
-                        <path d="M 270 190 C 278 150, 274 130, 264 118" fill="none" stroke="#1E497C" stroke-width="30" stroke-linecap="round" />
-                        <path d="M 270 190 C 278 150, 274 130, 264 118" fill="none" stroke="#3A3C42" stroke-width="19" stroke-linecap="round" />
-                      </g>
-                      
                       <g id="hat-xmas">
                         <g transform="translate(170, 52) rotate(-7)">
                           <path d="M -46 13 C -30 -32, 24 -44, 58 -10 L 67 9 C 30 2, -11 5, -46 13 Z"
@@ -1201,6 +1436,21 @@
                           <circle cx="0" cy="14" r="9" fill="#E5B53B" stroke="#1E497C" stroke-width="4.5" />
                         </g>
                       </g>
+
+                      <!-- Avengers: Doomsday Hood -->
+                      <g id="hat-doomsday" class="hidden">
+                        <path d="M 74 134 C 66 74, 108 32, 170 30 C 232 32, 274 74, 266 134 C 254 106, 236 86, 170 84 C 104 86, 86 106, 74 134 Z"
+                          fill="#1F6341" stroke="#1E497C" stroke-width="8.5" stroke-linejoin="round" />
+                        <path d="M 102 68 Q 170 46 238 68" fill="none" stroke="#2D8559" stroke-width="4.5" stroke-linecap="round" opacity="0.7" />
+                      </g>
+
+                      <!-- Dune: Part Three Fremen Desert Hood / Headwrap -->
+                      <g id="hat-dune" class="hidden">
+                        <path d="M 74 130 C 70 76, 110 38, 170 36 C 230 38, 270 76, 266 130 C 250 100, 224 84, 170 82 C 116 84, 90 100, 74 130 Z"
+                          fill="#D4BC91" stroke="#1E497C" stroke-width="8" stroke-linejoin="round" />
+                        <path d="M 96 74 Q 170 54 244 74" fill="none" stroke="#A68B60" stroke-width="5" stroke-linecap="round" />
+                        <path d="M 108 58 Q 170 42 232 58" fill="none" stroke="#EDE0C4" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+                      </g>
                     </g>
 
                     <g id="gameAfroGroup" class="hidden">
@@ -1212,8 +1462,7 @@
                       <circle cx="256" cy="22" r="11" fill="#9E9B95" opacity="0.6" />
                     </g>
 
-                    <g id="duneEyeGlow" class="hidden"><circle cx="120" cy="120" r="21" fill="#2F6BFF" fill-opacity="0.85" /><circle cx="220" cy="120" r="21" fill="#2F6BFF" fill-opacity="0.85" /></g>
-                    <!-- 10 Eye Expressions -->
+                    <!-- Eye Expressions -->
                     <g id="eyesNormal"><circle cx="120" cy="120" r="12.5" fill="#1E497C" /><circle cx="220" cy="120" r="12.5" fill="#1E497C" /></g>
                     <g id="eyesBlink" class="hidden" fill="none" stroke="#1E497C" stroke-width="8" stroke-linecap="round"><line x1="106" y1="120" x2="134" y2="120" /><line x1="206" y1="120" x2="234" y2="120" /></g>
                     <g id="eyesDeadpan" class="hidden">
@@ -1265,6 +1514,7 @@
                       <path d="M 275 104 C 284 117, 286 126, 276 128 C 266 130, 266 118, 275 104 Z" fill="#A3C6C9" stroke="#1E497C" stroke-width="3.8" />
                     </g>
 
+                    <!-- Signature Thick Lips (ALWAYS kept visible even during heavy slaps!) -->
                     <g id="gameLipsGroup">
                       <g id="gameLipsInner">
                         <rect id="lipUpper" x="118" y="136" width="104" height="33" rx="16.5" fill="#97BC2E" stroke="#1E497C" stroke-width="10" />
@@ -1276,25 +1526,21 @@
                       </g>
                     </g>
 
-                    <g id="gameRoarMouth" class="hidden">
-                      <rect x="122" y="132" width="96" height="74" rx="28" fill="#B84B52" stroke="#1E497C" stroke-width="10" />
-                      <path d="M 138 188 Q 170 172 202 188 C 194 202, 146 202, 138 188 Z" fill="#E38B8E" />
-                    </g>
-
                     <g id="gameRunnyNose" class="hidden anim-snot">
                       <path d="M 170 166 C 178 186, 184 204, 170 208 C 156 204, 162 186, 170 166 Z"
                         fill="#D4ECF2" fill-opacity="0.92" stroke="#1E497C" stroke-width="4.2" />
                       <circle cx="166" cy="195" r="3" fill="#FFFDF9" />
                     </g>
 
-                    <!-- Attached Prop: Cha Yen -->
+                    <!-- FIXED Cha Yen Prop: Clean side cup + curved straw to right corner of lips (NO rogue white polygon under mouth!) -->
                     <g id="propChaYen" class="prop-overlay hidden">
-                                            <path d="M 255 194 C 254 178 242 172 226 173" fill="none" stroke="#1E497C" stroke-width="10.5" stroke-linecap="round" />
-                      <path d="M 255 194 C 254 178 242 172 226 173" fill="none" stroke="#2D7A4D" stroke-width="6" stroke-linecap="round" />
-                      <g transform="translate(226, 186) rotate(-7)">
-                        <polygon points="8,16 52,16 46,72 14,72" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
-                        <polygon points="10.5,26 49.5,26 44.5,70 15.5,70" fill="#D9722E" />
+                      <path d="M 218 168 Q 248 162 264 196" fill="none" stroke="#2D7A4D" stroke-width="7.5" stroke-linecap="round" />
+                      <g transform="translate(238, 190) rotate(-6)">
+                        <polygon points="8,16 52,16 46,74 14,74" fill="#FFFDF9" stroke="#1E497C" stroke-width="4" stroke-linejoin="round" />
+                        <polygon points="10.5,27 49.5,27 44.5,72 15.5,72" fill="#D9722E" />
                         <rect x="10.5" y="21" width="39" height="7" rx="3.5" fill="#F4E3C1" />
+                        <rect x="18" y="34" width="9" height="9" rx="2" fill="#FFFDF9" fill-opacity="0.55" transform="rotate(14 22 38)" />
+                        <rect x="31" y="42" width="8" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.5" transform="rotate(-12 35 46)" />
                         <path d="M 6 16 C 6 2, 54 2, 54 16 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#1E497C" stroke-width="3.5" />
                       </g>
                     </g>
@@ -1345,12 +1591,12 @@
     </section>
   </main>
 
-  <!-- 3. FIXED BOTTOM 3-TAB BAR -->
+  <!-- 3. FIXED BOTTOM 4-TAB BAR: 酒店 | 行程 | 旅程 | 小遊戲 -->
   <nav class="bottom-bar" aria-label="主導覽">
     <div class="bottom-bar-inner">
       <button type="button" class="tab-item" data-main-tab="hotel">
         <span class="tab-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M15 11h4a2 2 0 0 1 2 2v8"/><path d="M3 21h18"/><path d="M8 9h2M8 13h2M8 17h2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>
         </span>
         <span class="tab-label">酒店</span>
       </button>
@@ -1375,14 +1621,28 @@
     </div>
   </nav>
 
-  <!-- 4. BOTTOM SHEETS -->
+  <!-- 4. FULLSCREEN DRIVER CARD OVERLAY -->
+  <div id="driverFullscreen" class="driver-fullscreen hidden" role="dialog" aria-modal="true">
+    <div class="driver-fs-top">
+      <span class="hotel-kicker">TAXI DRIVER CARD</span>
+      <button id="closeDriverFsBtn" type="button" class="sheet-close" aria-label="關閉">✕</button>
+    </div>
+    <div class="driver-fs-center">
+      <div class="driver-fs-thai">โอ๊ควูด สตูดิโอส์<br/>สุขุมวิท กรุงเทพฯ<br/>(ซอย 36)</div>
+      <div class="driver-fs-addr">28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์)<br/>แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</div>
+      <div class="driver-fs-bts">BTS ทองหล่อ (Thong Lo) ซอย 36</div>
+    </div>
+    <button id="closeDriverFsBottomBtn" type="button" class="sheet-btn primary" style="width:100%;">返回酒店頁</button>
+  </div>
+
+  <!-- 5. BOTTOM SHEETS (DETAIL + BACKUP) -->
   <div id="sheetDetail" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="bottom-sheet" id="detailSheetContent"></div>
   </div>
 
   <div id="sheetBackup" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
     <div class="bottom-sheet">
-      <div class="sheet-grab"></div>
+      <div class="sheet-grab-zone"><div class="sheet-grab"></div></div>
       <div class="sheet-head">
         <div>
           <div class="sheet-kicker">DATA BACKUP</div>
@@ -1392,7 +1652,7 @@
       </div>
       <div class="form-stack">
         <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">
-          複製備份碼保存個人備忘與自訂地點，或傳給旅伴同步最新行程。
+          複製備份碼保存個人備忘與預約狀態，或傳給旅伴同步最新行程。
         </p>
         <button id="copyBackupBtn" type="button" class="sheet-btn primary" style="width:100%;">📋 一鍵複製備份碼</button>
         <div>
@@ -1411,18 +1671,39 @@
 
   <script>
     /* =========================================================================
-       0. SAFE RUNTIME MANIFEST INJECTION (ZERO RAW-QUOTE HTML PARSING RISK)
+       0. SAFE RUNTIME MANIFEST INJECTION
        ========================================================================= */
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-    }
+    (function injectManifest() {
+      try {
+        const m = {
+          name: '曼谷聖誕手沖誌',
+          short_name: '曼谷手沖誌',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F4F3EF',
+          theme_color: '#F4F3EF'
+        };
+        const blob = new Blob([JSON.stringify(m)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
 
     /* =========================================================================
-       1. EXACT UPDATED 5-DAY ITINERARY DATA
+       1. 5-DAY ITINERARY DATA
        ========================================================================= */
-    const STORAGE_KEY = 'bkk_ios_app_v2';
-    const GAME_KEY = 'bkk_kuchi_slap_v10';
+    const STORAGE_KEY = 'bkk_ios_app_v3';
+    const GAME_KEY = 'bkk_kuchi_slap_v11';
     const DAY_ORDER = ['day1', 'day2', 'day3', 'day4', 'day5'];
+
+    const TAB_META = {
+      hotel: { title: 'Oakwood Soi 36', sub: '酒店與司機卡' },
+      itinerary: { title: '曼谷 · 12.22–27', sub: '聖誕手沖誌' },
+      overview: { title: '旅程總覽', sub: '航班・預約・備份' },
+      game: { title: '大嘴小遊戲', sub: '拍打減壓模式' }
+    };
 
     const DEFAULT_STATE = {
       bookings: [
@@ -1492,21 +1773,16 @@
     let dayFilter = 'all';
     let selectedStopId = 'd1-1';
     let mapMode = 'svg';
+    let mapCollapsed = false;
+    let mapInitialized = false;
     let lastKuchiPos = null;
     let resetConfirmPending = false;
-    let itDirty = true;
-    const UI_KEY = 'bkk_ui_v1';
-
-    const BASE_VB = { x: 0, y: 0, w: 900, h: 540 };
-    let vb = { ...BASE_VB };
-    let vbAnimId = null;
-    let dragState = null;
 
     function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     function loadState() {
       const fresh = cloneDefault();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bkk_ios_app_v2');
         if (!raw) return fresh;
         const saved = JSON.parse(raw);
         if (saved && saved.days && saved.bookings) return saved;
@@ -1515,16 +1791,18 @@
     }
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
     function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function haptic(ms = 10) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2100);
     }
 
     async function copyTextSafe(text, successMsg = '已複製') {
+      haptic(12);
       if (navigator.clipboard && window.isSecureContext) {
         try { await navigator.clipboard.writeText(text); showToast(successMsg); return; } catch (e) {}
       }
@@ -1539,7 +1817,13 @@
       document.body.removeChild(ta);
     }
 
-    function openSheet(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function openSheet(id) {
+      const bd = document.getElementById(id);
+      if (!bd) return;
+      const sh = bd.querySelector('.bottom-sheet');
+      if (sh) { sh.style.transition = ''; sh.style.transform = ''; }
+      bd.classList.remove('hidden');
+    }
     function closeSheet(id) { document.getElementById(id)?.classList.add('hidden'); }
 
     function getAllVisibleStops() {
@@ -1560,7 +1844,7 @@
     }
 
     /* =========================================================================
-       3. INLINE SVG THUMBNAILS & FIX 2: FULL KUCHIPATCHI MAP SPRITE WITH ARMS
+       3. INLINE SVG THUMBNAILS & KUCHIPATCHI MAP SPRITE
        ========================================================================= */
     function getThumbSvg(type) {
       const map = {
@@ -1584,7 +1868,7 @@
         plane: { bg: '#E7EFF2', svg: '<path d="M14 29 L38 19 L31 35 L26 29 L14 29 Z" fill="#4B6B7C" stroke="#1F3A32" stroke-width="1.8" stroke-linejoin="round"/>' }
       };
       const item = map[type] || map.cafe;
-      return `<div class="place-thumb" style="background:${item.bg}"><svg viewBox="0 0 54 54" width="54" height="54">${item.svg}</svg></div>`;
+      return `<div class="place-thumb" style="background:${item.bg}"><svg viewBox="0 0 54 54" width="52" height="52">${item.svg}</svg></div>`;
     }
 
     function kuchiMiniSvg() {
@@ -1607,8 +1891,80 @@
     }
 
     /* =========================================================================
-       4. INTERACTIVE BANGKOK VECTOR SVG MAP + CAMERA ENGINE
+       4. GPU-ACCELERATED BANGKOK VECTOR MAP CAMERA ENGINE (ZERO VIEWBOX JANK)
        ========================================================================= */
+    const MAP_W = 900, MAP_H = 540;
+    const cam = { x: 0, y: 0, scale: 1, animId: null };
+
+    function getHostSize() {
+      const host = document.getElementById('svgHost');
+      const r = host ? host.getBoundingClientRect() : { width: 390, height: 240 };
+      return { w: Math.max(200, r.width), h: Math.max(120, r.height) };
+    }
+
+    function getMinCoverScale() {
+      const { w, h } = getHostSize();
+      return Math.max(w / MAP_W, h / MAP_H);
+    }
+
+    function clampCam(x, y, scale) {
+      const { w, h } = getHostSize();
+      const minS = getMinCoverScale();
+      const s = Math.max(minS, Math.min(minS * 3.2, scale));
+      const scaledW = MAP_W * s;
+      const scaledH = MAP_H * s;
+      const cx = scaledW <= w ? (w - scaledW) / 2 : Math.min(0, Math.max(w - scaledW, x));
+      const cy = scaledH <= h ? (h - scaledH) / 2 : Math.min(0, Math.max(h - scaledH, y));
+      return { x: cx, y: cy, scale: s };
+    }
+
+    function applyCamImmediate(x, y, scale) {
+      const c = clampCam(x, y, scale);
+      cam.x = c.x; cam.y = c.y; cam.scale = c.scale;
+      const layer = document.getElementById('mapCameraLayer');
+      if (layer) {
+        layer.style.transform = `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, 0) scale(${cam.scale.toFixed(4)})`;
+      }
+    }
+
+    function animateCamTo(tx, ty, ts, dur = 360) {
+      if (cam.animId) cancelAnimationFrame(cam.animId);
+      const sx = cam.x, sy = cam.y, ss = cam.scale;
+      const target = clampCam(tx, ty, ts);
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        applyCamImmediate(
+          sx + (target.x - sx) * ease,
+          sy + (target.y - sy) * ease,
+          ss + (target.scale - ss) * ease
+        );
+        if (p < 1) cam.animId = requestAnimationFrame(step);
+        else cam.animId = null;
+      }
+      cam.animId = requestAnimationFrame(step);
+    }
+
+    function resetMapOverview(animate = true) {
+      const { w, h } = getHostSize();
+      const s = getMinCoverScale();
+      const tx = (w - MAP_W * s) / 2;
+      const ty = (h - MAP_H * s) / 2;
+      if (animate) animateCamTo(tx, ty, s, 360);
+      else applyCamImmediate(tx, ty, s);
+    }
+
+    function focusCameraOnStop(stop, zoomMult = 1.75, animate = true) {
+      if (!stop) return;
+      const { w, h } = getHostSize();
+      const s = getMinCoverScale() * zoomMult;
+      const tx = w / 2 - stop.x * s;
+      const ty = h / 2 - (stop.y - 10) * s;
+      if (animate) animateCamTo(tx, ty, s, 380);
+      else applyCamImmediate(tx, ty, s);
+    }
+
     function buildBangkokSvg() {
       const stops = getAllVisibleStops();
       const cur = stops.find(s => s.id === selectedStopId) || stops[0];
@@ -1619,6 +1975,7 @@
         ? `<path d="M ${stops.map(s => `${s.x} ${s.y}`).join(' L ')}" fill="none" stroke="#1F3A32" stroke-opacity="0.32" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" />`
         : '';
 
+      /* Removed expensive SVG feDropShadow filter -> crisp lightweight shadow rect for 60fps mobile GPU */
       const pinsSvg = stops.map(s => {
         const isAct = cur && s.id === cur.id;
         const fill = s.confirmed ? '#C2594A' : '#1F3A32';
@@ -1628,21 +1985,17 @@
         return `
           <g class="map-pill-pin ${isAct ? 'is-active' : ''}" data-map-pin="${s.id}" data-fill="${fill}">
             <circle class="pin-pulse" cx="${s.x}" cy="${s.y}" r="14" fill="none" stroke="${fill}" stroke-width="2.5" />
+            <rect x="${s.x - w / 2}" y="${s.y - h - 6}" width="${w}" height="${h}" rx="13" fill="#1F3A32" fill-opacity="0.12" />
             <polygon class="pin-stem" points="${s.x - 5},${s.y - 10} ${s.x + 5},${s.y - 10} ${s.x},${s.y}" fill="${isAct ? fill : '#FFFFFF'}" stroke="${fill}" stroke-width="1.5" />
             <rect class="pin-bg" x="${s.x - w / 2}" y="${s.y - h - 8}" width="${w}" height="${h}" rx="13"
-              fill="${isAct ? fill : '#FFFFFF'}" stroke="${fill}" stroke-width="${isAct ? 2.2 : 1.6}" filter="url(#mapShadow)" />
+              fill="${isAct ? fill : '#FFFFFF'}" stroke="${fill}" stroke-width="${isAct ? 2.2 : 1.6}" />
             <text class="pin-txt" x="${s.x}" y="${s.y - 17}" font-size="11.5" font-weight="700"
               fill="${isAct ? '#FFFFFF' : '#1C1E1D'}" text-anchor="middle">${esc(txt)}</text>
           </g>`;
       }).join('');
 
       return `
-        <svg viewBox="0 0 900 540" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="150%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F3A32" flood-opacity="0.16" />
-            </filter>
-          </defs>
+        <svg viewBox="0 0 900 540" width="900" height="540" xmlns="http://www.w3.org/2000/svg">
           <rect width="900" height="540" fill="#EFECE3" />
           <path d="M 154 0 C 176 110, 118 210, 146 318 C 172 414, 152 480, 134 540" fill="none" stroke="#BBDCE4" stroke-width="56" stroke-linecap="round" />
           <path d="M 154 0 C 176 110, 118 210, 146 318 C 172 414, 152 480, 134 540" fill="none" stroke="#9AC8D4" stroke-width="38" stroke-linecap="round" />
@@ -1666,7 +2019,7 @@
             <text x="804" y="104" fill="#4B6B7C">✈ BKK</text>
           </g>
           <g transform="translate(656, 336)">
-            <circle r="7" fill="#FFFFFF" stroke="#1F3A32" stroke-width="2.5" />
+            <circle r="7.5" fill="#FFFFFF" stroke="#1F3A32" stroke-width="2.5" />
             <text x="0" y="3.5" font-size="8.5" text-anchor="middle">🏨</text>
           </g>
           ${routePath}
@@ -1681,40 +2034,13 @@
         </svg>`;
     }
 
-    function clampVb(box) {
-      const w = Math.max(240, Math.min(900, box.w));
-      const h = w * (540 / 900);
-      return { x: Math.max(0, Math.min(900 - w, box.x)), y: Math.max(0, Math.min(540 - h, box.y)), w, h };
-    }
-    function applyVbImmediate(box) {
-      vb = clampVb(box);
-      const svg = document.querySelector('#svgHost svg');
-      if (svg) svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
-    }
-    function animateVbTo(target, dur = 420) {
-      if (vbAnimId) cancelAnimationFrame(vbAnimId);
-      const s = { ...vb }, e = clampVb(target), t0 = performance.now();
-      function step(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        const ease = 1 - Math.pow(1 - p, 3);
-        applyVbImmediate({ x: s.x + (e.x - s.x) * ease, y: s.y + (e.y - s.y) * ease, w: s.w + (e.w - s.w) * ease, h: s.h + (e.h - s.h) * ease });
-        if (p < 1) vbAnimId = requestAnimationFrame(step);
-        else vbAnimId = null;
-      }
-      vbAnimId = requestAnimationFrame(step);
-    }
-    function focusCameraOnStop(stop, zoomW = 440) {
-      if (!stop) return;
-      const w = Math.max(240, Math.min(900, zoomW));
-      const h = w * (540 / 900);
-      animateVbTo({ x: stop.x - w / 2, y: stop.y - h / 2 - 12, w, h }, 440);
-    }
     function updateGoogleIframe(stop) {
       if (!stop || mapMode !== 'gmap') return;
       const iframe = document.getElementById('gmapIframe');
       const nextSrc = `https://maps.google.com/maps?q=${encodeURIComponent(stop.query || stop.title)}&hl=zh-HK&z=15&output=embed`;
       if (iframe && iframe.dataset.src !== nextSrc) { iframe.src = nextSrc; iframe.dataset.src = nextSrc; }
     }
+
     function moveKuchiToStop(stop) {
       const walker = document.getElementById('kuchiWalker');
       if (!walker || !stop) return;
@@ -1727,13 +2053,16 @@
       }
       walker.style.transform = `translate(${kx}px, ${ky}px)`;
       if (hopWrap && lastKuchiPos && Math.hypot(kx - lastKuchiPos.x, ky - lastKuchiPos.y) > 4) {
-        hopWrap.classList.remove('is-hopping'); void hopWrap.offsetWidth; hopWrap.classList.add('is-hopping');
+        hopWrap.classList.remove('is-hopping');
+        requestAnimationFrame(() => hopWrap.classList.add('is-hopping'));
       }
       lastKuchiPos = { x: kx, y: ky };
     }
+
     function updateMapSelectionInPlace(stop, shouldPan = true) {
       if (!stop) return;
-      document.querySelectorAll('#svgHost [data-map-pin]').forEach(g => {
+      document.getElementById('mapCollapsedLabel').textContent = `已選：${stop.title}（按此展開地圖）`;
+      document.querySelectorAll('#mapCameraLayer [data-map-pin]').forEach(g => {
         const isAct = g.dataset.mapPin === stop.id;
         const fill = g.dataset.fill;
         g.classList.toggle('is-active', isAct);
@@ -1743,81 +2072,145 @@
         g.querySelector('.pin-txt')?.setAttribute('fill', isAct ? '#FFFFFF' : '#1C1E1D');
       });
       moveKuchiToStop(stop);
-      if (shouldPan) focusCameraOnStop(stop, 440);
+      if (shouldPan) focusCameraOnStop(stop, 1.75, true);
       updateGoogleIframe(stop);
     }
 
-    function scrollCardIntoView(sid) {
-      const c = document.getElementById('cardsScroll');
-      const el = c && c.querySelector(`.place-card[data-card-id="${sid}"]`);
-      if (!el) return;
-      const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect();
-      c.scrollTo({ top: c.scrollTop + (er.top - cr.top) - (c.clientHeight - er.height) / 2, behavior: 'smooth' });
-    }
-    function zoomMap(f) {
-      const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
-      const nw = Math.max(240, Math.min(900, vb.w * f)), nh = nw * (540 / 900);
-      animateVbTo({ x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh }, 240);
-    }
     function bindMapGestures() {
       const host = document.getElementById('svgHost');
       if (!host || host.dataset.bound) return;
       host.dataset.bound = '1';
-      let ptrs = new Map(), pinchDist = 0, pinchVb = null;
+
+      const ptrs = new Map();
+      let drag = null;
+      let pinch = null;
+      let lastTapTime = 0;
+
       host.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.map-pill-pin')) return;
+        if (mapMode !== 'svg') return;
+        if (cam.animId) { cancelAnimationFrame(cam.animId); cam.animId = null; }
+        try { host.setPointerCapture(e.pointerId); } catch (err) {}
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        try { host.setPointerCapture(e.pointerId); } catch (_) {}
+
         if (ptrs.size === 2) {
-          const pts = Array.from(ptrs.values());
-          pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          pinchVb = { ...vb }; dragState = null;
+          const arr = Array.from(ptrs.values());
+          const r = host.getBoundingClientRect();
+          const midX = (arr[0].x + arr[1].x) / 2 - r.left;
+          const midY = (arr[0].y + arr[1].y) / 2 - r.top;
+          pinch = {
+            dist: Math.max(20, Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y)),
+            startScale: cam.scale,
+            mapX: (midX - cam.x) / cam.scale,
+            mapY: (midY - cam.y) / cam.scale
+          };
+          drag = null;
+          host.classList.remove('is-dragging');
         } else if (ptrs.size === 1) {
-          dragState = { id: e.pointerId, sx: e.clientX, sy: e.clientY, startVb: { ...vb } };
-          host.classList.add('is-dragging');
+          const pinEl = e.target.closest('[data-map-pin]');
+          drag = {
+            id: e.pointerId,
+            sx: e.clientX,
+            sy: e.clientY,
+            startX: cam.x,
+            startY: cam.y,
+            moved: 0,
+            pinId: pinEl ? pinEl.dataset.mapPin : null
+          };
         }
       });
+
       host.addEventListener('pointermove', (e) => {
         if (!ptrs.has(e.pointerId)) return;
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (ptrs.size === 2 && pinchDist > 0 && pinchVb) {
+
+        if (ptrs.size === 2 && pinch) {
           e.preventDefault();
-          const pts = Array.from(ptrs.values());
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          const nw = pinchVb.w * (pinchDist / Math.max(20, dist));
-          const nh = nw * (540 / 900);
-          applyVbImmediate({ x: pinchVb.x + pinchVb.w / 2 - nw / 2, y: pinchVb.y + pinchVb.h / 2 - nh / 2, w: nw, h: nh });
-        } else if (dragState && dragState.id === e.pointerId) {
+          const arr = Array.from(ptrs.values());
           const r = host.getBoundingClientRect();
-          if (!r.width) return;
-          const sc = Math.max(r.width / dragState.startVb.w, r.height / dragState.startVb.h);
-          const dx = (e.clientX - dragState.sx) / sc;
-          const dy = (e.clientY - dragState.sy) / sc;
-          applyVbImmediate({ x: dragState.startVb.x - dx, y: dragState.startVb.y - dy, w: dragState.startVb.w, h: dragState.startVb.h });
+          const midX = (arr[0].x + arr[1].x) / 2 - r.left;
+          const midY = (arr[0].y + arr[1].y) / 2 - r.top;
+          const dist = Math.max(20, Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y));
+          const nextScale = pinch.startScale * (dist / pinch.dist);
+          applyCamImmediate(midX - pinch.mapX * nextScale, midY - pinch.mapY * nextScale, nextScale);
+        } else if (drag && drag.id === e.pointerId) {
+          const dx = e.clientX - drag.sx;
+          const dy = e.clientY - drag.sy;
+          drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+          if (drag.moved > 5) {
+            host.classList.add('is-dragging');
+            applyCamImmediate(drag.startX + dx, drag.startY + dy, cam.scale);
+          }
         }
       });
-      const endP = (e) => {
+
+      const endPtr = (e) => {
+        try { host.releasePointerCapture(e.pointerId); } catch (err) {}
         ptrs.delete(e.pointerId);
-        if (dragState && dragState.id === e.pointerId) { dragState = null; host.classList.remove('is-dragging'); }
-        if (ptrs.size < 2) { pinchDist = 0; pinchVb = null; }
+
+        if (drag && drag.id === e.pointerId) {
+          const wasTap = drag.moved <= 6;
+          const tappedPin = drag.pinId;
+          drag = null;
+          host.classList.remove('is-dragging');
+
+          if (wasTap) {
+            if (tappedPin) {
+              haptic(8);
+              const found = findStopById(tappedPin);
+              if (found) {
+                selectedStopId = tappedPin;
+                document.querySelectorAll('.place-card').forEach(c => c.classList.toggle('is-selected', c.dataset.cardId === tappedPin));
+                updateMapSelectionInPlace(found.stop, true);
+                document.querySelector(`.place-card[data-card-id="${tappedPin}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            } else {
+              const now = Date.now();
+              if (now - lastTapTime < 280) {
+                const minS = getMinCoverScale();
+                if (cam.scale > minS * 1.35) {
+                  resetMapOverview(true);
+                } else {
+                  const r = host.getBoundingClientRect();
+                  const lx = e.clientX - r.left, ly = e.clientY - r.top;
+                  const mapX = (lx - cam.x) / cam.scale, mapY = (ly - cam.y) / cam.scale;
+                  const ns = minS * 2.0;
+                  animateCamTo(r.width / 2 - mapX * ns, r.height / 2 - mapY * ns, ns, 300);
+                }
+                lastTapTime = 0;
+              } else {
+                lastTapTime = now;
+              }
+            }
+          }
+        }
+        if (ptrs.size < 2) pinch = null;
       };
-      host.addEventListener('pointerup', endP);
-      host.addEventListener('pointercancel', endP);
+
+      host.addEventListener('pointerup', endPtr);
+      host.addEventListener('pointercancel', endPtr);
+
       host.addEventListener('wheel', (e) => {
         if (mapMode !== 'svg') return;
         e.preventDefault();
-        const factor = e.deltaY > 0 ? 1.18 : 0.84;
-        const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
-        const nw = Math.max(240, Math.min(900, vb.w * factor)), nh = nw * (540 / 900);
-        animateVbTo({ x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh }, 220);
+        const r = host.getBoundingClientRect();
+        const lx = e.clientX - r.left, ly = e.clientY - r.top;
+        const mapX = (lx - cam.x) / cam.scale, mapY = (ly - cam.y) / cam.scale;
+        const factor = e.deltaY > 0 ? 0.86 : 1.16;
+        const ns = cam.scale * factor;
+        applyCamImmediate(lx - mapX * ns, ly - mapY * ns, ns);
       }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        if (activeMainTab === 'itinerary' && !mapCollapsed) {
+          applyCamImmediate(cam.x, cam.y, cam.scale);
+        }
+      });
     }
 
     /* =========================================================================
        5. RENDERERS: TAB 1 (行程), TAB 2 (旅程) & DETAIL SHEET
        ========================================================================= */
     function renderItineraryTab(resetCamera = false) {
-      itDirty = false;
       const visibleStops = getAllVisibleStops();
       if (!visibleStops.some(s => s.id === selectedStopId)) selectedStopId = visibleStops[0]?.id || null;
       const curStop = visibleStops.find(s => s.id === selectedStopId) || visibleStops[0];
@@ -1828,17 +2221,19 @@
           ${c.label}
         </button>`).join('');
 
-      document.getElementById('svgHost').innerHTML = buildBangkokSvg();
-      if (resetCamera || dayFilter === 'all') {
-        applyVbImmediate(BASE_VB);
-      } else if (curStop) {
-        const w = 540, h = w * (540 / 900);
-        applyVbImmediate({ x: curStop.x - w / 2, y: curStop.y - h / 2, w, h });
-      }
+      document.getElementById('mapCameraLayer').innerHTML = buildBangkokSvg();
+      mapInitialized = true;
+
       if (curStop) {
+        document.getElementById('mapCollapsedLabel').textContent = `已選：${curStop.title}（按此展開地圖）`;
         lastKuchiPos = { x: Math.max(48, Math.min(852, curStop.x + 34)), y: Math.max(48, Math.min(492, curStop.y - 26)) };
         updateGoogleIframe(curStop);
       }
+
+      requestAnimationFrame(() => {
+        if (resetCamera || dayFilter === 'all') resetMapOverview(false);
+        else if (curStop) focusCameraOnStop(curStop, 1.55, false);
+      });
 
       const dayIds = dayFilter === 'all' ? DAY_ORDER : [dayFilter];
       document.getElementById('cardsScroll').innerHTML = dayIds.map(dId => {
@@ -1881,7 +2276,7 @@
       const { stop, dayId } = found;
       const q = encodeURIComponent(stop.query || stop.title);
       document.getElementById('detailSheetContent').innerHTML = `
-        <div class="sheet-grab"></div>
+        <div class="sheet-grab-zone"><div class="sheet-grab"></div></div>
         <div class="sheet-head">
           <div>
             <div class="sheet-kicker tnum">${esc(state.days[dayId].chip)} · ${esc(stop.time)}</div>
@@ -1900,7 +2295,6 @@
               <input type="checkbox" class="done-checkbox detail-done-chk" data-done-id="${stop.id}" ${stop.done ? 'checked' : ''} />
               <span>標記為已完成</span>
             </label>
-            ${stop.custom ? `<button type="button" class="ios-action-btn" style="background:var(--terra-soft); color:var(--terra);" data-delete-stop="${stop.id}">刪除地點</button>` : ''}
           </div>
           <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener noreferrer" class="sheet-btn primary" style="width:100%;">
             Google Maps 導航 ↗
@@ -1910,8 +2304,20 @@
     }
 
     function renderOverviewTab() {
+      const allStops = DAY_ORDER.flatMap(id => state.days[id].stops);
+      const doneCount = allStops.filter(s => s.done).length;
+      const confirmedBk = state.bookings.filter(b => b.confirmed).length;
+
       document.getElementById('tab-overview').innerHTML = `
         <div class="overview-inner">
+          <div class="trip-progress-card">
+            <div>
+              <div class="trip-prog-title">曼谷 5 日行程進度</div>
+              <div class="trip-prog-sub tnum">已完成 ${doneCount} / ${allStops.length} 個地點 · 已確認 ${confirmedBk} / ${state.bookings.length} 項預約</div>
+            </div>
+            <div class="trip-prog-badge tnum">${Math.round((doneCount / Math.max(1, allStops.length)) * 100)}%</div>
+          </div>
+
           <div>
             <div class="ios-group-title">航班與住宿</div>
             <div class="ios-inset-group">
@@ -1932,7 +2338,7 @@
                     <div class="ios-row-sub">記住通知 Late Check-in</div>
                   </div>
                 </div>
-                <button type="button" class="ios-action-btn" id="ovHotelCardBtn">泰文地址</button>
+                <button type="button" class="ios-action-btn" id="ovGoHotelBtn">酒店頁</button>
               </div>
               <div class="ios-row">
                 <div class="ios-row-left">
@@ -1984,7 +2390,7 @@
     }
 
     /* =========================================================================
-       6. TAB 3 ("打嘴仔") — COSTUMES + 60FPS 4-CURVE BEZIER MORPH ENGINE
+       6. TAB 3 ("小遊戲") — BUTTER-SMOOTH SPRING PHYSICS + NEW COSTUMES
        ========================================================================= */
     const DEADPAN_QUOTES = [
       '…係咁咋？Makkha 揼骨都大力過你呀。',
@@ -1999,10 +2405,10 @@
       '唔好打喇！20:00 IODE 啲紅酒會由嘴角漏出嚟㗎！',
       'Nana Ari 買完豆都試唔到味喇！'
     ];
-    const ROAR_QUOTES = [
-      '呀——！！唔好再打我個嘴呀！！',
-      '救命呀——！！個嘴腫過 One Bangkok 棵聖誕樹喇！！',
-      '停手呀——！！連 Makkha 師傅都按唔返平呀！！'
+    const HEAVY_SLAP_QUOTES = [
+      '嗚唔唔——！！個厚嘴唇腫到嘟晒出嚟喇！！',
+      '唔好再拍我個嘴啦！！腫過 One Bangkok 棵聖誕樹喇！！',
+      '嘴唇震晒喇——！！連 Makkha 師傅都按唔返平呀！！'
     ];
     const PITIFUL_QUOTES = [
       '嗚…流晒鼻涕喇…可唔可以請我飲杯泰奶呀…',
@@ -2013,7 +2419,7 @@
       '自動回血成功！即刻去 Mikkeller 飲杯手工啤壓驚！'
     ];
     const PROP_QUOTES = {
-      chayen: ['冰凍泰奶救返條命！揸定紙巾飲少甜正到痺！', '咕嚕咕嚕～飲啖 Cha Yen 即刻消晒腫！'],
+      chayen: ['冰凍泰奶救返條命！飲少甜正到痺！', '咕嚕咕嚕～飲啖 Cha Yen 即刻消晒腫！'],
       massage: ['師傅呢下正呀！直接癱平融化喺 Makkha～', '按到個人軟晒～一動都唔想郁喇…'],
       chill: ['嘩…脹成個綠色氣球浮起咗…好想喺 One Bangkok 嘆 After You…', '好 Chill 呀…去 Mikkeller 飲返杯啦～'],
       mango: ['塞爆兩邊面珠！椰漿加甜芒果無敵！', '食飽脹成個圓波球！滿血復活去玩 E-Gokart！']
@@ -2023,12 +2429,11 @@
       thai: 'Sawasdee krub～戴埋泰式金冠同花環去打卡！🇹🇭',
       muaythai: '綁好泰拳頭帶！今次唔怕你打我個嘴啦！🥊',
       resort: '戴副黑超去 Ari 飲手沖，型到爆晒燈！🕶️',
-      doom: '披上暗綠斗篷，末日降臨！連 Nana Ari 都要聽我話！🦹',
-      dune: '穿好 stillsuit，沙漠中都要搵杯泰奶先！🏜️',
-      bare: '乜都唔戴，最輕鬆！大嘴出動！'
+      doomsday: '末日博士降臨！地球交畀我管治……不過飲埋杯手沖先！🛡️',
+      dune: 'Lisan al-Gaib！香料必須流動，曼谷嘅冰凍手沖都要流動！🏜️',
+      bare: '除晒裝備最輕鬆！簡簡單單大嘴出動！'
     };
 
-    /* 4-curve cubic Bezier body shapes (26 numbers: start x,y + 4 curves * 6) */
     const BODY_SHAPES = {
       PEAR: [
         170, 60,
@@ -2053,13 +2458,55 @@
       ]
     };
 
+    /* Unified Spring Physics Engine for silky-smooth 60/120fps motion */
+    function makeSpring(val = 0, stiffness = 260, damping = 18) {
+      return { x: val, v: 0, target: val, k: stiffness, d: damping };
+    }
+    function stepSpring(sp, dt) {
+      const f = (sp.target - sp.x) * sp.k - sp.v * sp.d;
+      sp.v += f * dt;
+      sp.x += sp.v * dt;
+    }
+
     const game = {
       score: 0, total: 0, combo: 0, bestCombo: 0, swell: 0, afro: false, muted: false, tilt: 1,
-      outfit: 'xmas', activeProp: null, lastQuote: '', lastSlapTime: 0,
-      comboTimer: null, recoverTimer: null, _tier: -1, _sad: false, _pity: false, stageRect: null, _lastSfx: 0, deflateInterval: null, propTimer: null,
-      propSubTimers: [], audioCtx: null,
-      currentBodyPts: BODY_SHAPES.PEAR.slice(), morphRaf: null
+      outfit: 'xmas', activeProp: null, propStartMs: 0, propDurMs: 0,
+      lastQuote: '', lastSlapTime: 0,
+      comboTimer: null, deflateInterval: null, audioCtx: null,
+      currentBodyShape: 'PEAR',
+      currentBodyPts: BODY_SHAPES.PEAR.slice(),
+      targetBodyPts: BODY_SHAPES.PEAR.slice(),
+      bodyDirty: false,
+      /* Springs */
+      rigX: makeSpring(0, 320, 17),
+      rigY: makeSpring(0, 340, 18),
+      rigRot: makeSpring(0, 300, 16),
+      rigSx: makeSpring(1, 360, 18),
+      rigSy: makeSpring(1, 360, 18),
+      hatX: makeSpring(0, 220, 13),
+      hatY: makeSpring(0, 240, 13),
+      hatRot: makeSpring(0, 210, 12),
+      lipSx: makeSpring(1, 380, 15),
+      lipSy: makeSpring(1, 380, 15),
+      lipRot: makeSpring(0, 340, 14),
+      footLY: makeSpring(0, 300, 18),
+      footLRot: makeSpring(0, 300, 18),
+      footRY: makeSpring(0, 300, 18),
+      footRRot: makeSpring(0, 300, 18),
+      scoreScale: makeSpring(1, 420, 20),
+      bubbleScale: makeSpring(1, 380, 18),
+      bubbleX: makeSpring(0, 460, 15),
+      rafId: null,
+      lastFrameMs: 0
     };
+
+    const gDom = {};
+    function cacheGameDom() {
+      ['gameKuchiRig', 'gameMotionWrap', 'gameTrembleWrap', 'gameHatGroup', 'gameLipsGroup',
+       'gameLipsInner', 'lipUpper', 'lipLower', 'lipGloss', 'footL', 'footR', 'groundShadow',
+       'bodyMain', 'armL', 'armR', 'cheekL', 'cheekR', 'gameBodyOutfit', 'gameScore',
+       'gameBubble', 'gameStage'].forEach(id => { gDom[id] = document.getElementById(id); });
+    }
 
     function ptsToPathD(p) {
       return `M ${p[0].toFixed(1)} ${p[1].toFixed(1)} ` +
@@ -2070,69 +2517,227 @@
     }
 
     function applyBodyPts(pts) {
-      game.currentBodyPts = pts;
-      const bodyEl = document.getElementById('bodyMain');
-      if (bodyEl) bodyEl.setAttribute('d', ptsToPathD(pts));
-      // Proportionally shift arms, cheeks & body outfit with live body width (index 6 is right equator x)
+      if (gDom.bodyMain) gDom.bodyMain.setAttribute('d', ptsToPathD(pts));
       const widthDelta = Math.max(0, pts[6] - BODY_SHAPES.PEAR[6]);
       const armShift = widthDelta * 0.72;
       const cheekShift = widthDelta * 0.42;
       const outfitScale = 1 + widthDelta * 0.0026;
-      const aL = document.getElementById('armL');
-      const aR = document.getElementById('armR');
-      const cL = document.getElementById('cheekL');
-      const cR = document.getElementById('cheekR');
-      const bo = document.getElementById('gameBodyOutfit');
-      if (aL) aL.style.transform = `translateX(${(-armShift).toFixed(1)}px)`;
-      if (aR) aR.style.transform = `translateX(${armShift.toFixed(1)}px)`;
-      if (cL) cL.style.transform = `translateX(${(-cheekShift).toFixed(1)}px)`;
-      if (cR) cR.style.transform = `translateX(${cheekShift.toFixed(1)}px)`;
-      if (bo) bo.style.transform = `scale(${outfitScale.toFixed(3)}, 1)`;
+      if (gDom.armL) gDom.armL.style.transform = `translateX(${(-armShift).toFixed(1)}px)`;
+      if (gDom.armR) gDom.armR.style.transform = `translateX(${armShift.toFixed(1)}px)`;
+      if (gDom.cheekL) gDom.cheekL.style.transform = `translateX(${(-cheekShift).toFixed(1)}px)`;
+      if (gDom.cheekR) gDom.cheekR.style.transform = `translateX(${cheekShift.toFixed(1)}px)`;
+      if (gDom.gameBodyOutfit) gDom.gameBodyOutfit.style.transform = `scale(${outfitScale.toFixed(3)}, 1)`;
     }
 
-    function morphBodyTo(shapeKey, durationMs = 380) {
-      const targetPts = BODY_SHAPES[shapeKey] || BODY_SHAPES.PEAR;
-      if (game.morphRaf) { cancelAnimationFrame(game.morphRaf); game.morphRaf = null; }
-      const startPts = game.currentBodyPts.slice();
-      if (durationMs <= 0) { applyBodyPts(targetPts.slice()); return; }
-      const t0 = performance.now();
-      function step(now) {
-        const raw = Math.min(1, (now - t0) / durationMs);
-        const ease = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-        const cur = new Array(startPts.length);
-        for (let i = 0; i < startPts.length; i++) {
-          cur[i] = startPts[i] + (targetPts[i] - startPts[i]) * ease;
+    function setTargetBodyShape(shapeKey) {
+      if (game.currentBodyShape === shapeKey) return;
+      game.currentBodyShape = shapeKey;
+      game.targetBodyPts = (BODY_SHAPES[shapeKey] || BODY_SHAPES.PEAR).slice();
+      game.bodyDirty = true;
+    }
+
+    function smoothstep(a, b, x) {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function startGameLoop() {
+      if (game.rafId) return;
+      game.lastFrameMs = performance.now();
+      const tick = (now) => {
+        if (activeMainTab !== 'game') { game.rafId = null; return; }
+        const dt = Math.min(0.032, Math.max(0.004, (now - game.lastFrameMs) / 1000));
+        game.lastFrameMs = now;
+
+        /* 1. Step all springs smoothly */
+        stepSpring(game.rigX, dt); stepSpring(game.rigY, dt); stepSpring(game.rigRot, dt);
+        stepSpring(game.rigSx, dt); stepSpring(game.rigSy, dt);
+        stepSpring(game.hatX, dt); stepSpring(game.hatY, dt); stepSpring(game.hatRot, dt);
+        stepSpring(game.lipSx, dt); stepSpring(game.lipSy, dt); stepSpring(game.lipRot, dt);
+        stepSpring(game.footLY, dt); stepSpring(game.footLRot, dt);
+        stepSpring(game.footRY, dt); stepSpring(game.footRRot, dt);
+        stepSpring(game.scoreScale, dt); stepSpring(game.bubbleScale, dt); stepSpring(game.bubbleX, dt);
+
+        /* 2. Smooth body shape interpolation (zero sudden snaps) */
+        if (game.bodyDirty) {
+          let maxDiff = 0;
+          const blend = 1 - Math.exp(-10.5 * dt);
+          for (let i = 0; i < game.currentBodyPts.length; i++) {
+            const diff = game.targetBodyPts[i] - game.currentBodyPts[i];
+            game.currentBodyPts[i] += diff * blend;
+            if (Math.abs(diff) > maxDiff) maxDiff = Math.abs(diff);
+          }
+          if (maxDiff < 0.08) {
+            game.currentBodyPts = game.targetBodyPts.slice();
+            game.bodyDirty = false;
+          }
+          applyBodyPts(game.currentBodyPts);
         }
-        applyBodyPts(cur);
-        if (raw < 1) game.morphRaf = requestAnimationFrame(step);
-        else game.morphRaf = null;
-      }
-      game.morphRaf = requestAnimationFrame(step);
+
+        /* 3. Compute procedural motion (Idle breath OR smooth Prop choreography) */
+        let mTx = 0, mTy = 0, mRot = 0, mSx = 1, mSy = 1;
+        let lipInnerSx = 1, lipInnerSy = 1;
+        let shTx = 0, shSx = 1, shSy = 1, shOp = 1;
+
+        if (game.activeProp) {
+          const elapsed = now - game.propStartMs;
+          const p = Math.min(1, elapsed / game.propDurMs);
+          const env = smoothstep(0, 0.14, p) * (1 - smoothstep(0.84, 1, p));
+
+          if (game.activeProp === 'chayen') {
+            const wave = Math.sin(p * Math.PI * 6);
+            mTy = -Math.abs(wave) * 11 * env;
+            mSx = 1 - Math.abs(wave) * 0.025 * env;
+            mSy = 1 + Math.abs(wave) * 0.035 * env;
+            const sip = Math.sin(p * Math.PI * 6);
+            lipInnerSx = 1 - sip * 0.11 * env;
+            lipInnerSy = 1 + sip * 0.1 * env;
+            shSx = 1 - Math.abs(wave) * 0.14 * env;
+            shSy = 1 - Math.abs(wave) * 0.1 * env;
+            shOp = 1 - Math.abs(wave) * 0.22 * env;
+          } else if (game.activeProp === 'massage') {
+            const breath = Math.sin(p * Math.PI * 4) * 1.5;
+            mTx = 30 * env;
+            mTy = (42 + breath) * env;
+            mRot = (-86 - breath * 0.5) * env;
+            mSx = 1 + 0.06 * env;
+            mSy = 1 - 0.19 * env;
+            shTx = 2 * env;
+            shSx = 1 + 0.42 * env;
+            shSy = 1 - 0.08 * env;
+            shOp = 1 - 0.12 * env;
+          } else if (game.activeProp === 'chill') {
+            const floatWave = Math.sin(p * Math.PI * 3);
+            mTy = (-15 + floatWave * 4.5) * env;
+            mRot = Math.sin(p * Math.PI * 2.5) * 2.8 * env;
+            mSx = 1 + 0.035 * env;
+            mSy = 1 + 0.03 * env;
+            shSx = 1 - 0.32 * env;
+            shSy = 1 - 0.28 * env;
+            shOp = 1 - 0.52 * env;
+            if (p > 0.76) setTargetBodyShape('PEAR');
+          } else if (game.activeProp === 'mango') {
+            if (p < 0.45) {
+              const chew = Math.sin(p * Math.PI * 12);
+              mTy = chew * 2.8 * env;
+              mRot = Math.sin(p * Math.PI * 6) * 2.2 * env;
+              mSx = 1 + Math.max(0, -chew) * 0.05 * env;
+              mSy = 1 + Math.max(0, chew) * 0.04 * env;
+              lipInnerSx = 1 + chew * 0.11 * env;
+              lipInnerSy = 1 - chew * 0.15 * env;
+            } else {
+              if (p < 0.76 && game.currentBodyShape !== 'BALLOON') {
+                setTargetBodyShape('BALLOON');
+                setEyes('eyesStarry');
+              } else if (p >= 0.76) {
+                setTargetBodyShape('PEAR');
+              }
+              const hop = Math.abs(Math.sin((p - 0.45) * Math.PI * 4));
+              mTy = -hop * 10 * env;
+              mSx = 1 + 0.04 * env;
+              mSy = 1 + 0.02 * env;
+            }
+          }
+
+          if (p >= 1) {
+            finishActiveProp();
+          }
+        } else {
+          /* Gentle 60fps Idle Breathing */
+          const b = Math.sin(now * 0.0022);
+          mSx = 1 + b * 0.014;
+          mSy = 1 - b * 0.014;
+        }
+
+        /* 4. Subtle high-swell tremble */
+        let trX = 0, trY = 0;
+        if (game.swell >= 75 && !game.activeProp) {
+          trX = Math.sin(now * 0.055) * 1.9;
+          trY = Math.cos(now * 0.068) * 0.8;
+        }
+
+        /* 5. Commit transforms cleanly to GPU compositor */
+        if (gDom.gameKuchiRig) {
+          gDom.gameKuchiRig.style.transform =
+            `translate(${game.rigX.x.toFixed(2)}px, ${game.rigY.x.toFixed(2)}px) rotate(${game.rigRot.x.toFixed(2)}deg) scale(${game.rigSx.x.toFixed(3)}, ${game.rigSy.x.toFixed(3)})`;
+        }
+        if (gDom.gameMotionWrap) {
+          gDom.gameMotionWrap.style.transform =
+            `translate(${mTx.toFixed(2)}px, ${mTy.toFixed(2)}px) rotate(${mRot.toFixed(2)}deg) scale(${mSx.toFixed(3)}, ${mSy.toFixed(3)})`;
+        }
+        if (gDom.gameTrembleWrap) {
+          gDom.gameTrembleWrap.style.transform = (trX || trY) ? `translate(${trX.toFixed(2)}px, ${trY.toFixed(2)}px)` : '';
+        }
+        if (gDom.gameHatGroup) {
+          gDom.gameHatGroup.style.transform =
+            `translate(${game.hatX.x.toFixed(2)}px, ${game.hatY.x.toFixed(2)}px) rotate(${game.hatRot.x.toFixed(2)}deg)`;
+        }
+        if (gDom.gameLipsGroup) {
+          gDom.gameLipsGroup.style.transform =
+            `rotate(${game.lipRot.x.toFixed(2)}deg) scale(${game.lipSx.x.toFixed(3)}, ${game.lipSy.x.toFixed(3)})`;
+        }
+        if (gDom.gameLipsInner) {
+          gDom.gameLipsInner.style.transform =
+            (lipInnerSx !== 1 || lipInnerSy !== 1) ? `scale(${lipInnerSx.toFixed(3)}, ${lipInnerSy.toFixed(3)})` : '';
+        }
+        if (gDom.footL) {
+          gDom.footL.style.transform = `translateY(${game.footLY.x.toFixed(2)}px) rotate(${game.footLRot.x.toFixed(2)}deg)`;
+        }
+        if (gDom.footR) {
+          gDom.footR.style.transform = `translateY(${game.footRY.x.toFixed(2)}px) rotate(${game.footRRot.x.toFixed(2)}deg)`;
+        }
+        if (gDom.groundShadow) {
+          gDom.groundShadow.style.transform = `translateX(${shTx.toFixed(2)}px) scale(${shSx.toFixed(3)}, ${shSy.toFixed(3)})`;
+          gDom.groundShadow.style.opacity = shOp.toFixed(2);
+        }
+        if (gDom.gameScore) {
+          gDom.gameScore.style.transform = `scale(${game.scoreScale.x.toFixed(3)})`;
+        }
+        if (gDom.gameBubble) {
+          gDom.gameBubble.style.transform = `translateX(${game.bubbleX.x.toFixed(2)}px) scale(${game.bubbleScale.x.toFixed(3)})`;
+        }
+
+        game.rafId = requestAnimationFrame(tick);
+      };
+      game.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopGameLoop() {
+      if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; }
     }
 
     function applyOutfit(id, announce = false) {
-      const valid = ['xmas', 'thai', 'muaythai', 'resort', 'doom', 'dune', 'bare'];
+      const valid = ['xmas', 'thai', 'muaythai', 'resort', 'doomsday', 'dune', 'bare'];
       game.outfit = valid.includes(id) ? id : 'xmas';
       saveGame();
       document.querySelectorAll('#outfitBar [data-outfit]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.outfit === game.outfit);
       });
-      ['xmas', 'thai', 'muaythai', 'doom', 'dune'].forEach(k => {
+      ['xmas', 'thai', 'muaythai', 'doomsday', 'dune'].forEach(k => {
         document.getElementById(`hat-${k}`)?.classList.toggle('hidden', game.outfit !== k);
       });
-      ['thai', 'muaythai', 'resort', 'doom', 'dune'].forEach(k => {
+      ['thai', 'muaythai', 'resort', 'doomsday', 'dune'].forEach(k => {
         document.getElementById(`outfit-${k}`)?.classList.toggle('hidden', game.outfit !== k);
       });
-      document.getElementById('duneEyeGlow')?.classList.toggle('hidden', game.outfit !== 'dune');
+      ['doomsday', 'dune'].forEach(k => {
+        document.getElementById(`cloak-${k}`)?.classList.toggle('hidden', game.outfit !== k);
+      });
+      gDom.gameStage?.classList.toggle('doom-tint', game.outfit === 'doomsday');
+      gDom.gameStage?.classList.toggle('dune-tint', game.outfit === 'dune');
+
       if (announce) {
+        haptic(10);
         playPropSfx('chayen');
+        game.rigSy.v += 2.2;
+        game.rigSx.v -= 1.6;
+        game.hatY.v -= 140;
         setSpeech(OUTFIT_QUOTES[game.outfit] || OUTFIT_QUOTES.xmas, false);
       }
     }
 
     function loadGame() {
       try {
-        const raw = localStorage.getItem(GAME_KEY);
+        const raw = localStorage.getItem(GAME_KEY) || localStorage.getItem('bkk_kuchi_slap_v10');
         if (raw) {
           const p = JSON.parse(raw);
           game.total = Number(p.total) || 0;
@@ -2157,19 +2762,18 @@
       if (game.audioCtx && game.audioCtx.state === 'suspended') game.audioCtx.resume().catch(() => {});
       return game.audioCtx;
     }
-    function playSlapSfx(combo, roar = false) {
-      const t0 = performance.now(); if (t0 - (game._lastSfx || 0) < 45) return; game._lastSfx = t0;
+    function playSlapSfx(combo, heavy = false) {
       const ctx = getAudio(); if (!ctx) return;
       try {
         const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
-        const base = roar ? 420 : (240 + Math.min(combo * 14, 220));
-        osc.type = roar ? 'sawtooth' : 'triangle';
+        const base = heavy ? 380 : (240 + Math.min(combo * 14, 210));
+        osc.type = heavy ? 'sawtooth' : 'triangle';
         osc.frequency.setValueAtTime(base, now);
-        osc.frequency.exponentialRampToValueAtTime(base * 1.9, now + 0.06);
-        osc.frequency.exponentialRampToValueAtTime(base * 0.8, now + 0.14);
-        g.gain.setValueAtTime(roar ? 0.14 : 0.18, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.85, now + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.78, now + 0.13);
+        g.gain.setValueAtTime(heavy ? 0.12 : 0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.15);
       } catch (e) {}
     }
     function playPropSfx(type) {
@@ -2180,241 +2784,188 @@
         notes.forEach((hz, i) => {
           const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = type === 'massage' || type === 'chill' ? 'sine' : 'triangle';
-          const t = type === 'massage' ? now : now + i * 0.07;
+          const t = type === 'massage' ? now : now + i * 0.065;
           o.frequency.setValueAtTime(hz, t);
-          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.38);
+          g.gain.setValueAtTime(0.085, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.36);
         });
       } catch (e) {}
     }
 
     const ALL_EYES = ['eyesNormal', 'eyesBlink', 'eyesDeadpan', 'eyesWince', 'eyesTeary', 'eyesDizzy', 'eyesHappy', 'eyesBliss', 'eyesChill', 'eyesStarry'];
-    let _eyesNow = null;
-    function setEyes(id) { if (id === _eyesNow) return; _eyesNow = id; ALL_EYES.forEach(k => document.getElementById(k)?.classList.toggle('hidden', k !== id)); }
+    function setEyes(id) { ALL_EYES.forEach(k => document.getElementById(k)?.classList.toggle('hidden', k !== id)); }
+
     function setSpeech(txt, rage = false) {
-      const b = document.getElementById('gameBubble');
-      const sp = document.getElementById('gameSpeech');
-      if (sp.textContent !== txt) sp.textContent = txt;
-      b.classList.toggle('is-rage', Boolean(rage));
-      if (b.animate) {
-        b.animate(rage
-          ? [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px) rotate(-1.5deg)' }, { transform: 'translateX(4px) rotate(1.5deg)' }, { transform: 'translateX(0)' }]
-          : [{ transform: 'translateY(5px) scale(0.94)', opacity: .75 }, { transform: 'translateY(-2px) scale(1.03)', opacity: 1 }, { transform: 'none', opacity: 1 }],
-          { duration: rage ? 220 : 200, easing: 'ease-out' });
-      }
+      document.getElementById('gameSpeech').textContent = txt;
+      gDom.gameBubble.classList.toggle('is-rage', Boolean(rage));
+      /* Smooth spring pop/shake without forced DOM layout reflow! */
+      game.bubbleScale.v += 2.6;
+      if (rage) game.bubbleX.v += (game.tilt * 190);
     }
+
     function syncGameHud() {
-      document.getElementById('gameScore').textContent = game.score;
+      gDom.gameScore.textContent = game.score;
       document.getElementById('gameBestCombo').textContent = game.bestCombo;
       document.getElementById('gameTotal').textContent = game.total;
       document.getElementById('gameMuteBtn').textContent = game.muted ? '🔇' : '🔊';
     }
-    function syncScoreOnly() {
-      document.getElementById('gameScore').textContent = game.score;
-      document.getElementById('gameBestCombo').textContent = game.bestCombo;
-      document.getElementById('gameTotal').textContent = game.total;
-    }
+
     function setAfro(on) {
       game.afro = on;
-      document.getElementById('gameHatGroup').classList.toggle('hidden', on);
+      gDom.gameHatGroup.classList.toggle('hidden', on);
       document.getElementById('sootSmudges').classList.toggle('hidden', !on);
       const afro = document.getElementById('gameAfroGroup');
       afro.classList.toggle('hidden', !on);
-      if (on) { afro.classList.remove('afro-pop'); afro.getBoundingClientRect(); afro.classList.add('afro-pop'); }
-    }
-    
-    /* ---- Spring physics rig: one rAF loop, no CSS transitions, never gets stuck ---- */
-    const LIP_TIERS = [
-      { sx: 1.00, sy: 1.00, col: '#97BC2E' },
-      { sx: 1.10, sy: 1.16, col: '#CFA17C' },
-      { sx: 1.18, sy: 1.30, col: '#D47276' },
-      { sx: 1.26, sy: 1.44, col: '#C74C54' }
-    ];
-    function mkSpring(rest, k, d) { return { v: rest, t: rest, vel: 0, k, d }; }
-    const SPR = {
-      x: mkSpring(0, 380, 22), y: mkSpring(0, 380, 22), r: mkSpring(0, 340, 20),
-      sx: mkSpring(1, 400, 22), sy: mkSpring(1, 400, 22),
-      hx: mkSpring(0, 300, 15), hy: mkSpring(0, 320, 16), hr: mkSpring(0, 300, 15),
-      fy: mkSpring(0, 420, 24), fr: mkSpring(0, 360, 20),
-      lx: mkSpring(1, 380, 20), ly: mkSpring(1, 380, 20), lr: mkSpring(0, 360, 20)
-    };
-    let sprRaf = null, sprLast = 0, rigEls = null;
-    function getRigEls() {
-      if (!rigEls) rigEls = { rig: document.getElementById('gameKuchiRig'), hat: document.getElementById('gameHatGroup'), fL: document.getElementById('footL'), fR: document.getElementById('footR'), lips: document.getElementById('gameLipsGroup') };
-      return rigEls;
-    }
-    function applyRig() {
-      const e = getRigEls(), S = SPR;
-      e.rig.setAttribute('transform', `translate(${S.x.v.toFixed(2)} ${S.y.v.toFixed(2)}) rotate(${S.r.v.toFixed(2)} 170 250) translate(170 282) scale(${S.sx.v.toFixed(3)} ${S.sy.v.toFixed(3)}) translate(-170 -282)`);
-      e.hat.setAttribute('transform', `translate(${S.hx.v.toFixed(2)} ${S.hy.v.toFixed(2)}) rotate(${S.hr.v.toFixed(2)} 170 66)`);
-      e.fL.setAttribute('transform', `translate(0 ${S.fy.v.toFixed(2)}) rotate(${S.fr.v.toFixed(2)} 125 270)`);
-      e.fR.setAttribute('transform', `translate(0 ${S.fy.v.toFixed(2)}) rotate(${(-S.fr.v * 0.6).toFixed(2)} 215 270)`);
-      e.lips.setAttribute('transform', `translate(170 168) rotate(${S.lr.v.toFixed(2)}) scale(${S.lx.v.toFixed(3)} ${S.ly.v.toFixed(3)}) translate(-170 -168)`);
-    }
-    function stepSprings(now) {
-      const dt = Math.min(0.033, Math.max(0.001, (now - sprLast) / 1000)); sprLast = now;
-      let active = false;
-      const sub = 3, h = dt / sub;
-      for (const k in SPR) {
-        const s = SPR[k];
-        for (let i = 0; i < sub; i++) { s.vel += (-s.k * (s.v - s.t) - s.d * s.vel) * h; s.v += s.vel * h; }
-        if (Math.abs(s.v - s.t) < 0.002 && Math.abs(s.vel) < 0.03) { s.v = s.t; s.vel = 0; } else active = true;
+      if (on) {
+        afro.classList.remove('afro-pop');
+        requestAnimationFrame(() => afro.classList.add('afro-pop'));
       }
-      applyRig();
-      sprRaf = active ? requestAnimationFrame(stepSprings) : null;
     }
-    function wakeSprings() { if (!sprRaf) { sprLast = performance.now(); sprRaf = requestAnimationFrame(stepSprings); } }
-    function kickRig(dir, big) {
-      const S = SPR;
-      S.x.vel = dir * (big ? 210 : 150); S.y.vel = big ? -270 : -170; S.r.vel = dir * (big ? 210 : 130);
-      S.sx.vel = 1.3; S.sy.vel = -1.5;
-      S.hr.vel = -dir * 260; S.hy.vel = -160; S.hx.vel = -dir * 100;
-      S.fy.vel = -130; S.fr.vel = dir * 200;
-      S.lx.vel = 1.6; S.ly.vel = -0.7; S.lr.vel = dir * 90;
-      wakeSprings();
+
+    function getTargetLipScale(s) {
+      if (s >= 80) return 1.52;
+      if (s >= 55) return 1.38;
+      if (s >= 30) return 1.24;
+      if (s >= 12) return 1.12;
+      return 1.0;
     }
-    function setLipTargets(tier) {
-      const t = LIP_TIERS[tier];
-      SPR.lx.t = t.sx; SPR.ly.t = t.sy; wakeSprings();
+
+    function updateSwellVisuals(hitNow = false) {
+      const s = game.swell;
+      let col = '#97BC2E';
+      if (s >= 72) col = '#C74C54';
+      else if (s >= 40) col = '#D47276';
+      else if (s >= 14) col = '#CFA17C';
+      gDom.lipUpper.setAttribute('fill', col);
+      gDom.lipLower.setAttribute('fill', col);
+      gDom.lipGloss.setAttribute('opacity', s >= 38 ? '0.85' : '0');
+      document.getElementById('gameCheekFlush').setAttribute('opacity', s >= 12 ? '0.9' : '0');
+      document.getElementById('gameSweat').setAttribute('opacity', s >= 12 ? '1' : '0');
+      document.getElementById('gameDizzyStars').classList.toggle('hidden', s < 75);
+
+      const targetScale = getTargetLipScale(s);
+      game.lipSx.target = targetScale;
+      game.lipSy.target = targetScale;
+      if (hitNow) {
+        /* Juicy thick-lip squish impulse via spring velocity (stays thick lips!) */
+        game.lipSx.v += 5.2;
+        game.lipSy.v -= 6.0;
+        game.lipRot.v += game.tilt * 115;
+      }
     }
-    function swellTier(s) { return s >= 75 ? 3 : s >= 42 ? 2 : s >= 15 ? 1 : 0; }
-    function updateSwellVisuals() {
-      const tier = swellTier(game.swell);
-      if (tier === game._tier) return;
-      game._tier = tier;
-      const col = LIP_TIERS[tier].col;
-      document.getElementById('lipUpper').setAttribute('fill', col);
-      document.getElementById('lipLower').setAttribute('fill', col);
-      document.getElementById('lipGloss').setAttribute('opacity', tier >= 2 ? '0.8' : '0');
-      document.getElementById('gameCheekFlush').setAttribute('opacity', tier >= 1 ? '0.9' : '0');
-      document.getElementById('gameSweat').setAttribute('opacity', tier >= 1 ? '1' : '0');
-      document.getElementById('gameDizzyStars').classList.toggle('hidden', tier < 3);
-      document.getElementById('gameTrembleWrap').classList.toggle('trembling', tier >= 3);
-      setLipTargets(tier);
-    }
-    let fxSavedTimer = null;
-    function queueSaveGame() { clearTimeout(fxSavedTimer); fxSavedTimer = setTimeout(saveGame, 500); }
-    function refreshStageRect() { const st = document.getElementById('gameStage'); if (st) game.stageRect = st.getBoundingClientRect(); }
-    window.addEventListener('resize', refreshStageRect);
-    window.addEventListener('orientationchange', () => setTimeout(refreshStageRect, 250));
+
     function spawnTapFx(clientX, clientY, combo) {
-      const layer = document.getElementById('gameFxLayer');
-      if (!game.stageRect) refreshStageRect();
-      const r = game.stageRect;
+      const stage = gDom.gameStage, layer = document.getElementById('gameFxLayer');
+      const r = stage.getBoundingClientRect();
       const x = clientX ? clientX - r.left : r.width / 2;
       const y = clientY ? clientY - r.top : r.height * 0.54;
-      while (layer.childElementCount > 8) layer.firstElementChild.remove();
       const sp = document.createElement('div');
       sp.className = 'fx-spark'; sp.style.left = `${x}px`; sp.style.top = `${y}px`;
       sp.innerHTML = `<svg viewBox="0 0 80 80" width="72" height="72"><polygon points="40,6 47,26 68,18 55,36 75,44 54,50 64,69 44,57 38,76 32,57 12,67 24,49 5,41 25,35 14,16 34,26" fill="#FFFDF9" fill-opacity="0.9" stroke="${combo >= 20 ? '#C74C54' : '#9A5B4A'}" stroke-width="3.2"/></svg>`;
-      layer.appendChild(sp); setTimeout(() => sp.remove(), 350);
+      layer.appendChild(sp); setTimeout(() => sp.remove(), 330);
       const pop = document.createElement('div');
       pop.className = 'fx-pop'; pop.style.left = `${x + (Math.random() * 24 - 12)}px`; pop.style.top = `${y - 16}px`;
       pop.style.fontSize = combo >= 20 ? '22px' : '19px';
       pop.style.color = combo >= 20 ? '#C74C54' : '#1F3A32';
       pop.textContent = combo % 3 === 0 ? '啪! +1 💥' : '+1';
-      layer.appendChild(pop); setTimeout(() => pop.remove(), 660);
+      layer.appendChild(pop); setTimeout(() => pop.remove(), 630);
     }
-    function resetRigTransforms() {
-      for (const k in SPR) { SPR[k].v = SPR[k].t; SPR[k].vel = 0; }
-      SPR.lx.v = SPR.lx.t; SPR.ly.v = SPR.ly.t;
-      applyRig();
-    }
-    
+
     function syncActivePropButtons() {
       document.querySelectorAll('.prop-btn[data-prop]').forEach(btn => {
         btn.classList.toggle('is-active', btn.dataset.prop === game.activeProp);
       });
     }
-    function clearAllProps(smoothReturnMs = 0) {
-      clearTimeout(game.propTimer);
-      game.propTimer = null;
-      game.propSubTimers.forEach(t => clearTimeout(t));
-      game.propSubTimers = [];
-      game.activeProp = null;
-      syncActivePropButtons();
 
+    function hideAllPropOverlays() {
       ['propChaYen', 'propMassage', 'propChill', 'propMango'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.add('hidden');
-        el.classList.remove('prop-anim', 'prop-anim-long');
-      });
-      ['gameRoarMouth', 'gameRunnyNose'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
       });
-      morphBodyTo('PEAR', smoothReturnMs);
-
-      document.getElementById('gameLipsGroup')?.classList.remove('hidden');
-      document.getElementById('gameLipsInner')?.classList.remove('anim-lip-sip', 'anim-lip-chew');
-      document.getElementById('gameStage')?.classList.remove('chill-tint');
-
-      const mw = document.getElementById('gameMotionWrap');
-      mw.classList.remove('anim-tiptoe', 'anim-flop', 'anim-chill', 'anim-chew');
-      mw.classList.add('idle-breath');
-
-      const sh = document.getElementById('groundShadow');
-      sh.classList.remove('shadow-bounce', 'shadow-melt', 'shadow-float');
-      sh.style.transform = '';
-      sh.style.opacity = '';
+      gDom.gameStage?.classList.remove('chill-tint');
     }
+
+    function finishActiveProp() {
+      game.activeProp = null;
+      syncActivePropButtons();
+      hideAllPropOverlays();
+      setTargetBodyShape('PEAR');
+      if (game.swell === 0) setEyes('eyesNormal');
+    }
+
     function ensureAutoDeflateLoop() {
       if (game.deflateInterval) return;
       game.deflateInterval = setInterval(() => {
         if (game.swell <= 0) { clearInterval(game.deflateInterval); game.deflateInterval = null; return; }
-        if (Date.now() - game.lastSlapTime < 1500) return;
-        const wasSwollen = game.swell >= 15;
-        game.swell = Math.max(0, game.swell - 4);
-        updateSwellVisuals();
-        if (game.swell === 0) {
-          document.getElementById('gameRunnyNose').classList.add('hidden');
-          setEyes('eyesNormal');
-          setAfro(false);
-          game._sad = false; game._pity = false;
-          if (wasSwollen) setSpeech(pickQuote(RECOVER_QUOTES), false);
-          clearInterval(game.deflateInterval); game.deflateInterval = null;
-        } else {
-          if (!game._sad) {
-            game._sad = true;
+        if (Date.now() - game.lastSlapTime >= 2000) {
+          const wasSwollen = game.swell >= 15;
+          game.swell = Math.max(0, game.swell - 25);
+          updateSwellVisuals(false);
+          if (game.swell === 0) {
+            document.getElementById('gameRunnyNose').classList.add('hidden');
+            setEyes('eyesNormal');
+            if (wasSwollen) setSpeech(pickQuote(RECOVER_QUOTES), false);
+            clearInterval(game.deflateInterval); game.deflateInterval = null;
+          } else {
             document.getElementById('gameRunnyNose').classList.remove('hidden');
             setEyes('eyesTeary');
+            if (game.swell <= 50 && game.swell > 20) setSpeech(pickQuote(PITIFUL_QUOTES), false);
           }
-          if (!game._pity && game.swell <= 50 && game.swell > 20) { game._pity = true; setSpeech(pickQuote(PITIFUL_QUOTES), false); }
         }
-      }, 120);
+      }, 850);
     }
+
     function onSlap(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      if (game.activeProp) clearAllProps(180);
-      const now = Date.now();
-      if (now - game.lastSlapTime > 1800) game.combo = 0;
-      game.lastSlapTime = now;
-      game.score += 1; game.total += 1; game.combo += 1;
+      if (e) e.preventDefault();
+      if (game.activeProp) finishActiveProp();
+      document.getElementById('gameRunnyNose').classList.add('hidden');
+
+      haptic(12);
+      game.lastSlapTime = Date.now();
+      game.score += 1;
+      game.total += 1;
+      game.combo += 1;
       if (game.combo > game.bestCombo) game.bestCombo = game.combo;
       game.swell = Math.min(100, game.swell + 6.5);
       game.tilt *= -1;
-      game._sad = false; game._pity = false;
-      queueSaveGame();
-      syncScoreOnly();
+      saveGame();
+      syncGameHud();
 
-      const scEl = document.getElementById('gameScore');
-      if (scEl.animate) scEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 170 });
-
-      const isRoar = game.combo >= 20 && game.combo < 40;
-      playSlapSfx(game.combo, isRoar);
+      const isHeavy = game.combo >= 20;
+      playSlapSfx(game.combo, isHeavy);
       spawnTapFx(e ? e.clientX : 0, e ? e.clientY : 0, game.combo);
-      kickRig(game.tilt, game.combo >= 20);
 
-      document.getElementById('gameRunnyNose').classList.add('hidden');
+      /* Silky-smooth Spring Impulses (NO setTimeout fighting, NO forced layout reflow!) */
+      const power = isHeavy ? 1.32 : 1.0;
+      game.rigX.v += game.tilt * 165 * power;
+      game.rigY.v -= 195 * power;
+      game.rigRot.v += game.tilt * 145 * power;
+      game.rigSx.v += 1.9 * power;
+      game.rigSy.v -= 2.1 * power;
+
+      /* Delayed playful hat secondary bounce */
+      game.hatX.v -= game.tilt * 155 * power;
+      game.hatY.v -= 210 * power;
+      game.hatRot.v -= game.tilt * 260 * power;
+
+      /* Little feet kick */
+      game.footLY.v -= 130;
+      game.footRY.v -= 130;
+      game.footLRot.v += (game.tilt > 0 ? -360 : 220);
+      game.footRRot.v += (game.tilt > 0 ? -220 : 360);
+
+      /* Score bump via spring */
+      game.scoreScale.v += 4.2;
+
+      /* ALWAYS keep signature thick lips visible! Never open mouth wide */
       if (game.score > 0 && game.score % 50 === 0) {
         setAfro(true); setEyes('eyesDizzy');
         setSpeech('BELL 整完個頭都畀你打散晒啦！！💥', true);
       } else if (game.combo >= 40) {
         setEyes('eyesDizzy');
         if (game.combo % 3 === 0) setSpeech('見…見到星星…仲以為係 One Bangkok 聖誕燈…', true);
-      } else if (isRoar) {
+      } else if (game.combo >= 20) {
         setEyes('eyesWince');
-        if (game.combo === 20 || game.combo % 4 === 0) setSpeech(pickQuote(ROAR_QUOTES), true);
+        if (game.combo === 20 || game.combo % 4 === 0) setSpeech(pickQuote(HEAVY_SLAP_QUOTES), true);
       } else if (game.combo >= 11) {
         setEyes('eyesWince');
         if (game.combo === 11 || game.combo % 3 === 0) setSpeech(pickQuote(FOOD_PANIC_QUOTES), false);
@@ -2422,111 +2973,124 @@
         setEyes('eyesDeadpan');
         if (game.combo === 1 || game.combo % 3 === 0) setSpeech(pickQuote(DEADPAN_QUOTES), false);
       }
-      updateSwellVisuals();
+
+      updateSwellVisuals(true);
+      clearTimeout(game.comboTimer);
+      game.comboTimer = setTimeout(() => { game.combo = 0; }, 1800);
       ensureAutoDeflateLoop();
     }
+
     function triggerProp(type) {
-      clearAllProps(0);
-      resetRigTransforms();
+      haptic(10);
       clearTimeout(game.comboTimer);
       game.comboTimer = null;
       if (game.deflateInterval) { clearInterval(game.deflateInterval); game.deflateInterval = null; }
 
+      hideAllPropOverlays();
+      document.getElementById('gameRunnyNose').classList.add('hidden');
       setAfro(false);
       playPropSfx(type);
-      game.swell = 0; game.combo = 0; game._sad = false; game._pity = false;
+
+      game.swell = 0;
+      game.combo = 0;
       game.activeProp = type;
+      game.propStartMs = performance.now();
+      game.propDurMs = type === 'chayen' ? 2150 : 2450;
+
       syncActivePropButtons();
-      updateSwellVisuals();
+      updateSwellVisuals(false);
       setSpeech(pickQuote(PROP_QUOTES[type] || PROP_QUOTES.chayen), false);
 
-      const mw = document.getElementById('gameMotionWrap');
-      const lipsIn = document.getElementById('gameLipsInner');
-      const sh = document.getElementById('groundShadow');
-
-      mw.classList.remove('idle-breath');
-      mw.getBoundingClientRect();
-      lipsIn.getBoundingClientRect();
-      sh.getBoundingClientRect();
-
-      let duration = 2400;
-
       if (type === 'chayen') {
-        duration = 2100;
         setEyes('eyesStarry');
-        mw.classList.add('anim-tiptoe');
-        lipsIn.classList.add('anim-lip-sip');
-        sh.classList.add('shadow-bounce');
-        const el = document.getElementById('propChaYen');
-        el.classList.remove('hidden'); el.getBoundingClientRect(); el.classList.add('prop-anim');
+        setTargetBodyShape('PEAR');
+        document.getElementById('propChaYen').classList.remove('hidden');
       } else if (type === 'massage') {
-        duration = 2400;
         setEyes('eyesBliss');
-        mw.classList.add('anim-flop');
-        sh.classList.add('shadow-melt');
-        const el = document.getElementById('propMassage');
-        el.classList.remove('hidden'); el.getBoundingClientRect(); el.classList.add('prop-anim-long');
+        setTargetBodyShape('PEAR');
+        document.getElementById('propMassage').classList.remove('hidden');
       } else if (type === 'chill') {
-        duration = 2400;
         setEyes('eyesChill');
-        document.getElementById('gameStage').classList.add('chill-tint');
-        mw.classList.add('anim-chill');
-        sh.classList.add('shadow-float');
-        const el = document.getElementById('propChill');
-        el.classList.remove('hidden'); el.getBoundingClientRect(); el.classList.add('prop-anim-long');
-        morphBodyTo('BALLOON', 420);
-        game.propSubTimers.push(setTimeout(() => morphBodyTo('PEAR', 520), 1820));
+        gDom.gameStage.classList.add('chill-tint');
+        document.getElementById('propChill').classList.remove('hidden');
+        setTargetBodyShape('BALLOON');
       } else if (type === 'mango') {
-        duration = 2400;
         setEyes('eyesHappy');
-        mw.classList.add('anim-chew');
-        lipsIn.classList.add('anim-lip-chew');
-        const el = document.getElementById('propMango');
-        el.classList.remove('hidden'); el.getBoundingClientRect(); el.classList.add('prop-anim-long');
-        morphBodyTo('CHEW', 280);
-        game.propSubTimers.push(setTimeout(() => {
-          morphBodyTo('BALLOON', 380);
-          setEyes('eyesStarry');
-        }, 950));
-        game.propSubTimers.push(setTimeout(() => {
-          morphBodyTo('PEAR', 520);
-        }, 1820));
+        document.getElementById('propMango').classList.remove('hidden');
+        setTargetBodyShape('CHEW');
       }
-
-      game.propTimer = setTimeout(() => {
-        clearAllProps(0);
-        if (game.swell === 0) setEyes('eyesNormal');
-      }, duration);
     }
 
     /* =========================================================================
-       7. MASTER CONTROLLER & EVENT DELEGATION
+       7. SWIPE-TO-DISMISS BOTTOM SHEETS
        ========================================================================= */
-    function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify({ tab: activeMainTab, day: dayFilter })); } catch (e) {} }
-    function switchMainTab(tab, silent) {
-      const prev = activeMainTab;
-      activeMainTab = tab;
-      const ids = { hotel: 'tab-hotel', itinerary: 'tab-itinerary', overview: 'tab-overview', game: 'tab-game' };
-      document.querySelectorAll('[data-main-tab]').forEach(b => b.classList.toggle('active', b.dataset.mainTab === tab));
-      Object.keys(ids).forEach(k => document.getElementById(ids[k]).classList.toggle('hidden', k !== tab));
-      const cur = document.getElementById(ids[tab]);
-      if (!silent && prev !== tab) { cur.classList.remove('tab-enter'); void cur.offsetWidth; cur.classList.add('tab-enter'); if (navigator.vibrate) { try { navigator.vibrate(5); } catch (e) {} } }
-      if (tab === 'itinerary') { if (itDirty) renderItineraryTab(false); }
-      else if (tab === 'overview') renderOverviewTab();
-      else if (tab === 'game') { syncGameHud(); refreshStageRect(); }
-      saveUi();
+    function bindSheetSwipeDismiss() {
+      document.querySelectorAll('.sheet-backdrop').forEach(bd => {
+        let startY = 0, curY = 0, dragging = false;
+        bd.addEventListener('pointerdown', (e) => {
+          if (!e.target.closest('.sheet-grab-zone') && !e.target.closest('.sheet-head')) return;
+          const sheet = bd.querySelector('.bottom-sheet');
+          if (!sheet) return;
+          dragging = true;
+          startY = e.clientY;
+          curY = 0;
+          sheet.style.transition = 'none';
+        });
+        bd.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dy = Math.max(0, e.clientY - startY);
+          curY = dy;
+          const sheet = bd.querySelector('.bottom-sheet');
+          if (sheet) sheet.style.transform = `translateY(${dy}px)`;
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          const sheet = bd.querySelector('.bottom-sheet');
+          if (!sheet) return;
+          if (curY > 85) {
+            sheet.style.transition = 'transform 0.18s ease-out';
+            sheet.style.transform = 'translateY(100%)';
+            setTimeout(() => { bd.classList.add('hidden'); sheet.style.transform = ''; sheet.style.transition = ''; }, 180);
+          } else {
+            sheet.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
+            sheet.style.transform = 'translateY(0)';
+          }
+        };
+        bd.addEventListener('pointerup', endDrag);
+        bd.addEventListener('pointercancel', endDrag);
+      });
     }
-    function updateTripChip() {
-      const el = document.getElementById('tripChip'); if (!el) return;
-      const n = new Date(), d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-      const diff = Math.round((new Date(2026, 11, 22) - d0) / 864e5);
-      let t;
-      if (diff > 0) t = `出發倒數 ${diff} 日`;
-      else if (diff === 0) t = '今晚出發 ✈️';
-      else if (-diff <= 5) t = `Day ${-diff}`;
-      else t = '旅程完結';
-      el.textContent = t;
-      return diff;
+
+    /* =========================================================================
+       8. MASTER CONTROLLER & EVENT DELEGATION
+       ========================================================================= */
+    function switchMainTab(tab) {
+      if (activeMainTab === tab) return;
+      haptic(6);
+      activeMainTab = tab;
+
+      const meta = TAB_META[tab] || TAB_META.itinerary;
+      document.getElementById('topNavTitle').textContent = meta.title;
+      document.getElementById('topNavSub').textContent = meta.sub;
+
+      document.querySelectorAll('[data-main-tab]').forEach(b => b.classList.toggle('active', b.dataset.mainTab === tab));
+      ['hotel', 'itinerary', 'overview', 'game'].forEach(k => {
+        document.getElementById(`tab-${k}`)?.classList.toggle('hidden', k !== tab);
+      });
+
+      /* Preserve Map DOM & Scroll Position on tab switch — NO destructive rebuilds! */
+      if (tab === 'itinerary') {
+        if (!mapInitialized) renderItineraryTab(true);
+        else requestAnimationFrame(() => applyCamImmediate(cam.x, cam.y, cam.scale));
+      } else if (tab === 'overview') {
+        renderOverviewTab();
+      } else if (tab === 'game') {
+        syncGameHud();
+        startGameLoop();
+      }
+
+      if (tab !== 'game') stopGameLoop();
     }
 
     document.addEventListener('click', (e) => {
@@ -2539,8 +3103,8 @@
 
       const dayChip = e.target.closest('[data-day-filter]');
       if (dayChip) {
+        haptic(6);
         dayFilter = dayChip.dataset.dayFilter;
-        saveUi();
         const stops = getAllVisibleStops();
         selectedStopId = stops[0]?.id || null;
         renderItineraryTab(dayFilter === 'all');
@@ -2550,28 +3114,15 @@
 
       const modeBtn = e.target.closest('[data-map-mode]');
       if (modeBtn) {
+        haptic(6);
         mapMode = modeBtn.dataset.mapMode;
         document.querySelectorAll('[data-map-mode]').forEach(b => b.classList.toggle('active', b.dataset.mapMode === mapMode));
         document.getElementById('svgHost').classList.toggle('hidden', mapMode !== 'svg');
         document.getElementById('mapResetBtn').classList.toggle('hidden', mapMode !== 'svg');
-        document.getElementById('mapZoomGroup').classList.toggle('hidden', mapMode !== 'svg');
         document.getElementById('gmapHost').classList.toggle('hidden', mapMode !== 'gmap');
         if (mapMode === 'gmap') {
           const found = findStopById(selectedStopId);
           if (found) updateGoogleIframe(found.stop);
-        }
-        return;
-      }
-
-      const mapPin = e.target.closest('[data-map-pin]');
-      if (mapPin) {
-        const sid = mapPin.dataset.mapPin;
-        const found = findStopById(sid);
-        if (found) {
-          selectedStopId = sid;
-          document.querySelectorAll('.place-card').forEach(c => c.classList.toggle('is-selected', c.dataset.cardId === sid));
-          updateMapSelectionInPlace(found.stop, true);
-          scrollCardIntoView(sid);
         }
         return;
       }
@@ -2582,20 +3133,22 @@
         const sid = card.dataset.cardId;
         const found = findStopById(sid);
         if (!found) return;
+        haptic(6);
         if (selectedStopId === sid) {
           openPlaceDetailSheet(sid);
         } else {
           selectedStopId = sid;
           document.querySelectorAll('.place-card').forEach(c => c.classList.toggle('is-selected', c.dataset.cardId === sid));
-          updateMapSelectionInPlace(found.stop, true);
+          updateMapSelectionInPlace(found.stop, !mapCollapsed);
         }
         return;
       }
 
-      if (e.target.id === 'ovHotelCardBtn') { switchMainTab('hotel'); return; }
+      if (e.target.id === 'ovGoHotelBtn') { switchMainTab('hotel'); return; }
 
       const bkBtn = e.target.closest('[data-toggle-bk]');
       if (bkBtn) {
+        haptic(10);
         const bk = state.bookings.find(b => b.id === bkBtn.dataset.toggleBk);
         if (bk) {
           bk.confirmed = !bk.confirmed;
@@ -2614,20 +3167,6 @@
         return;
       }
 
-      const delBtn = e.target.closest('[data-delete-stop]');
-      if (delBtn) {
-        const sid = delBtn.dataset.deleteStop;
-        const found = findStopById(sid);
-        if (found) {
-          state.days[found.dayId].stops = state.days[found.dayId].stops.filter(s => s.id !== sid);
-          saveState();
-          closeSheet('sheetDetail');
-          renderItineraryTab(false);
-          showToast('已刪除自訂地點');
-        }
-        return;
-      }
-
       const propBtn = e.target.closest('[data-prop]');
       if (propBtn) { triggerProp(propBtn.dataset.prop); return; }
 
@@ -2641,6 +3180,7 @@
         if (found) { found.stop.memo = e.target.value; saveState(); }
       }
     });
+
     document.addEventListener('change', (e) => {
       if (e.target.classList.contains('detail-done-chk')) {
         const found = findStopById(e.target.dataset.doneId);
@@ -2652,11 +3192,37 @@
       }
     });
 
-        document.getElementById('copyHotelBtn').addEventListener('click', () => {
+    /* Hotel actions */
+    document.getElementById('copyHotelBtn').addEventListener('click', () => {
       copyTextSafe('โอ๊ควูด สตูดิโอส์ สุขุมวิท กรุงเทพฯ (ซอย 36) 28 ซอยสุขุมวิท 36 (ซอยนภาศัพท์) แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110', '已複製泰文地址');
     });
-    document.getElementById('mapResetBtn').addEventListener('click', () => animateVbTo(BASE_VB, 360));
+    document.getElementById('copyHotelEnBtn').addEventListener('click', () => {
+      copyTextSafe('Oakwood Studios Sukhumvit Bangkok, 28 Sukhumvit Soi 36, Khlong Tan, Khlong Toei, Bangkok 10110', '已複製英文地址');
+    });
+    document.getElementById('driverFsBtn').addEventListener('click', () => {
+      haptic(8);
+      document.getElementById('driverFullscreen').classList.remove('hidden');
+    });
+    document.getElementById('closeDriverFsBtn').addEventListener('click', () => {
+      document.getElementById('driverFullscreen').classList.add('hidden');
+    });
+    document.getElementById('closeDriverFsBottomBtn').addEventListener('click', () => {
+      document.getElementById('driverFullscreen').classList.add('hidden');
+    });
 
+    /* Map collapse & reset */
+    function setMapCollapsed(collapsed) {
+      mapCollapsed = collapsed;
+      document.getElementById('mapFrame').classList.toggle('is-collapsed', collapsed);
+      if (!collapsed) {
+        setTimeout(() => applyCamImmediate(cam.x, cam.y, cam.scale), 290);
+      }
+    }
+    document.getElementById('mapCollapseBtn').addEventListener('click', () => { haptic(6); setMapCollapsed(true); });
+    document.getElementById('mapCollapsedBar').addEventListener('click', () => { haptic(6); setMapCollapsed(false); });
+    document.getElementById('mapResetBtn').addEventListener('click', () => { haptic(6); resetMapOverview(true); });
+
+    /* Backup actions */
     document.getElementById('copyBackupBtn').addEventListener('click', () => {
       try {
         const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
@@ -2673,7 +3239,8 @@
         state = parsed;
         saveState();
         closeSheet('sheetBackup');
-        itDirty = true; switchMainTab(activeMainTab, true);
+        renderItineraryTab(false);
+        renderOverviewTab();
         showToast('已成功還原行程！');
       } catch (e) { showToast('備份碼格式不正確'); }
     });
@@ -2683,77 +3250,45 @@
       saveState();
       resetConfirmPending = false;
       closeSheet('sheetBackup');
-      itDirty = true; switchMainTab(activeMainTab, true);
+      renderItineraryTab(true);
+      renderOverviewTab();
       showToast('已重設為預設五日行程');
     });
 
+    /* Game controls */
     const tapArea = document.getElementById('gameTapArea');
-    tapArea.addEventListener('pointerdown', onSlap, { passive: false });
+    tapArea.addEventListener('pointerdown', onSlap);
     tapArea.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') onSlap(e); });
     document.getElementById('gameMuteBtn').addEventListener('click', () => {
       game.muted = !game.muted; saveGame(); syncGameHud(); showToast(game.muted ? '已靜音' : '已開啟音效');
     });
     document.getElementById('gameResetBtn').addEventListener('click', () => {
+      haptic(8);
       game.score = 0; game.combo = 0; game.swell = 0;
-      clearAllProps(0); game._tier = -1; updateSwellVisuals(); resetRigTransforms(); setAfro(false); syncGameHud();
+      finishActiveProp(); setAfro(false); syncGameHud(); updateSwellVisuals(false);
+      document.getElementById('gameRunnyNose').classList.add('hidden');
       setEyes('eyesNormal'); setSpeech('過嚟呀！拍兩下當熱身，陣間仲要去 Nana Ari 飲手沖！', false);
       showToast('已重設本局分數');
     });
 
+    /* Natural idle blink */
     setInterval(() => {
       if (activeMainTab !== 'game' || game.swell > 0 || game.activeProp) return;
       const n = document.getElementById('eyesNormal');
       if (n && !n.classList.contains('hidden')) {
         setEyes('eyesBlink');
-        setTimeout(() => { if (game.swell === 0 && !game.activeProp && !document.getElementById('eyesBlink').classList.contains('hidden')) setEyes('eyesNormal'); }, 150);
+        setTimeout(() => { if (game.swell === 0 && !game.activeProp && !document.getElementById('eyesBlink').classList.contains('hidden')) setEyes('eyesNormal'); }, 140);
       }
     }, 3600);
 
-    document.getElementById('mapZoomIn').addEventListener('click', () => zoomMap(0.7));
-    document.getElementById('mapZoomOut').addEventListener('click', () => zoomMap(1.4));
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') document.querySelectorAll('.sheet-backdrop:not(.hidden)').forEach(b => b.classList.add('hidden'));
-    });
-    document.addEventListener('pointerdown', (e) => {
-      const g = e.target.closest('.sheet-grab, .sheet-head');
-      if (!g || e.target.closest('button')) return;
-      const sheet = g.closest('.bottom-sheet'), back = g.closest('.sheet-backdrop');
-      if (!sheet || !back) return;
-      const y0 = e.clientY; let dy = 0;
-      sheet.style.animation = 'none'; sheet.style.transition = 'none';
-      const mv = (ev) => { dy = Math.max(0, ev.clientY - y0); sheet.style.transform = `translateY(${dy}px)`; };
-      const up = () => {
-        window.removeEventListener('pointermove', mv);
-        window.removeEventListener('pointercancel', up);
-        sheet.style.transition = 'transform .2s ease-out';
-        if (dy > 90) { sheet.style.transform = 'translateY(100%)'; setTimeout(() => { back.classList.add('hidden'); sheet.style.cssText = ''; }, 200); }
-        else { sheet.style.transform = ''; setTimeout(() => { sheet.style.cssText = ''; }, 220); }
-      };
-      window.addEventListener('pointermove', mv);
-      window.addEventListener('pointerup', up, { once: true });
-      window.addEventListener('pointercancel', up, { once: true });
-    });
-
     window.addEventListener('DOMContentLoaded', () => {
+      cacheGameDom();
       loadGame();
       applyOutfit(game.outfit, false);
       applyBodyPts(BODY_SHAPES.PEAR);
-      applyRig();
-      game._tier = -1; updateSwellVisuals();
       bindMapGestures();
-      try {
-        const ui = JSON.parse(localStorage.getItem(UI_KEY) || 'null');
-        if (ui && ['hotel', 'itinerary', 'overview', 'game'].includes(ui.tab)) activeMainTab = ui.tab;
-        if (ui && (ui.day === 'all' || DAY_ORDER.includes(ui.day))) dayFilter = ui.day;
-      } catch (e) {}
-      const diff = updateTripChip();
-      if (diff <= -1 && diff >= -5) dayFilter = DAY_ORDER[-diff - 1];
-      selectedStopId = getAllVisibleStops()[0]?.id || null;
+      bindSheetSwipeDismiss();
       renderItineraryTab(true);
-      switchMainTab(activeMainTab, true);
-      setInterval(updateTripChip, 600000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) updateTripChip(); });
     });
   </script>
 </body>
